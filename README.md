@@ -6,7 +6,7 @@ Two pages, one feel: both scroll through a continuous 3D world with smooth scrol
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | The main school site, in the paper-and-ink style: torn-paper opening (logo draws itself, star lands, counter to 100, the sheet tears open) → hero with the full-width CLARUS word and a framed photo → class staircase with a climbing star → Junior and Senior campuses → placeholder uniforms + casual uniform → Clarus Junior, principal, teachers, school life, admissions, footer. |
+| `index.html` | The main school site, in the paper-and-ink style: torn-paper opening (logo draws itself, star lands, counter to 100, the sheet tears open) → hero with the full-width CLARUS word and a framed photo → class staircase with a climbing star → Junior and Senior campuses → uniform → Clarus Junior, principal, teachers, school life, admissions, footer. |
 | `junior.html` | Clarus Junior: the playful 3D walk through Nursery, KG, Class 1 and Class 2. |
 
 ## Run it
@@ -61,8 +61,7 @@ Main page photos (`classroom-sun`, `books-light`, `junior-room`, `hallway`, `pen
 - Type: Archivo Wide 900 caps for headings, Archivo Wide 700 for labels, Archivo for text, a handwritten face for notes.
 - Paper/ink textures and torn edges are in `assets/tex/`.
 - Buttons are square slabs (no pill shapes).
-- Uniforms are SVG placeholders drawn in the page (white shirt, crimson pinafore/tie, navy blazer with the gold crest); replace them once the school confirms its uniform.
-- Casual uniform: full-width card under the two uniforms, using the mockup photo `assets/photos/pt-kit.webp` (phones get `pt-kit-m.webp`): navy, sky blue, red and yellow polos with denim drawstring trousers and white trainers. Swap the photo (same file names) if the design changes.
+- Uniform: one full-width card in the uniform section, using the mockup photo `assets/photos/pt-kit.webp` (phones get `pt-kit-m.webp`): navy, sky blue, red and yellow polos with denim drawstring trousers and white trainers. Swap the photo (same file names) if the design changes.
 - `js/home.js`, `js/world-home.js` and `js/sound.js` belonged to the old main page and are no longer used; they can be deleted.
 
 ## Sharing, icons and hosting
