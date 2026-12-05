@@ -110,7 +110,7 @@ const CARDS = '.val, .way-step, .step, .stage-list li, .approach li, .assoc-card
 let dlg = null;
 function build() {
   dlg = document.createElement('dialog');
-  dlg.className = 'pop';
+  dlg.className = 'cpop';
   dlg.setAttribute('aria-labelledby', 'pop-t');
   dlg.innerHTML = '<div class="pop-in"><button class="pop-x" type="button" aria-label="Close"><span></span></button><div class="pop-body" id="pop-body"></div></div>';
   document.body.appendChild(dlg);
@@ -213,4 +213,52 @@ wire(document);
 // cards drawn later by scripts (houses, floor plan) get wired too
 const main = document.getElementById('main') || document.body;
 let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; wire(main); }); }).observe(main, { childList: true, subtree: true });
+
+/* ═════════ themed dropdowns: every <select> in a form gets a Clarus list in place of the system one.
+   The real select stays in the form (hidden), so the value, "required" and the form code all work as before. ═════════ */
+let uid = 0;
+function themeSelect(sel) {
+  if (sel.dataset.themed) return; sel.dataset.themed = '1';
+  const id = 'cs' + (++uid);
+  const box = document.createElement('div'); box.className = 'csel';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'csel-btn';
+  btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id);
+  const list = document.createElement('ul'); list.className = 'csel-list'; list.id = id; list.setAttribute('role', 'listbox'); list.tabIndex = -1;
+  sel.parentNode.insertBefore(box, sel); box.append(btn, list, sel);
+  sel.classList.add('csel-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+  const label = sel.closest('label') && sel.closest('label').querySelector('.lbl');
+  if (label) btn.setAttribute('aria-label', label.textContent.trim());
+  let active = 0;
+  const opts = () => [...sel.options];
+  const draw = () => {
+    list.innerHTML = opts().map((o, i) => `<li role="option" id="${id}-${i}" data-i="${i}" class="${o.value === '' ? 'is-ph ' : ''}${i === sel.selectedIndex ? 'on' : ''}" aria-selected="${i === sel.selectedIndex}">${esc(o.textContent)}</li>`).join('');
+    const o = sel.options[sel.selectedIndex];
+    btn.innerHTML = `<span class="${!o || o.value === '' ? 'is-ph' : ''}">${esc(o ? o.textContent : 'Choose')}</span><i aria-hidden="true"></i>`;
+  };
+  const mark = i => { active = Math.max(0, Math.min(opts().length - 1, i)); $$('li', list).forEach((li, j) => li.classList.toggle('act', j === active)); const li = list.children[active]; if (li) { btn.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); } };
+  const openL = () => { document.querySelectorAll('.csel.open').forEach(c => c !== box && c.classList.remove('open')); draw(); box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); mark(Math.max(0, sel.selectedIndex)); };
+  const closeL = () => { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.removeAttribute('aria-activedescendant'); };
+  const pick = i => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); sel.dispatchEvent(new Event('input', { bubbles: true })); draw(); closeL(); btn.focus(); };
+  btn.addEventListener('click', () => box.classList.contains('open') ? closeL() : openL());
+  btn.addEventListener('keydown', e => {
+    const isOpen = box.classList.contains('open');
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); if (!isOpen) openL(); else mark(active + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); isOpen ? pick(active) : openL(); }
+    else if (e.key === 'Escape' && isOpen) { e.preventDefault(); e.stopPropagation(); closeL(); }
+    else if (e.key === 'Tab') closeL();
+    else if (e.key.length === 1) { const k = e.key.toLowerCase(); const j = opts().findIndex((o, n) => n > active && o.textContent.toLowerCase().startsWith(k)); const f = j >= 0 ? j : opts().findIndex(o => o.textContent.toLowerCase().startsWith(k)); if (f >= 0) { if (!isOpen) openL(); mark(f); } }
+  });
+  list.addEventListener('pointerdown', e => e.preventDefault());
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(+li.dataset.i); });
+  list.addEventListener('pointermove', e => { const li = e.target.closest('li'); if (li) mark(+li.dataset.i); });
+  document.addEventListener('click', e => { if (!box.contains(e.target)) closeL(); });
+  sel.addEventListener('change', draw);
+  new MutationObserver(draw).observe(sel, { childList: true });
+  // a validation outline on the real select shows on the themed button
+  sel.addEventListener('invalid', () => box.classList.add('bad'));
+  draw();
+}
+const themeAll = () => $$('form select').forEach(themeSelect);
+themeAll();
+addEventListener('load', themeAll);
 })();

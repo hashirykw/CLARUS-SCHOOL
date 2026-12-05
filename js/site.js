@@ -26,7 +26,7 @@ document.addEventListener('click', e => {
   if (!h.startsWith('#') || h.length < 2) return;
   const el = $(h); if (!el) return;
   e.preventDefault(); closeMenu();
-  if (a.dataset.campus) { const sel = $('#enq-campus'); if (sel) sel.value = a.dataset.campus; }
+  if (a.dataset.campus) { const sel = $('#enq-campus'); if (sel) { sel.value = a.dataset.campus; sel.dispatchEvent(new Event('change', { bubbles: true })); } }
   scrollToEl(el);
 });
 
