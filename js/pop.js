@@ -105,7 +105,7 @@ const MORE = {
 });
 
 /* the cards: selector → how to read it */
-const CARDS = '.val, .way-step, .step, .stage-list li, .approach li, .assoc-card, .prog, .clubs li, .house, .evlist li, .process li, .roles li, .symbols li, .tcard, .vm-card, .anat li, .story-tl li, .cl, .adm-steps li, .bey-progs li, .portal-list li';
+const CARDS = '.val, .way-step, .step, .stage-list li, .approach li, .assoc-card, .prog, .clubs li, .house, .evlist li, .process li, .roles li, .symbols li, .tcard, .vm-card, .anat li, .story-tl li, .cl, .adm-steps li, .bey-progs li, .portal-list li, .c3';
 
 let dlg = null;
 function build() {

@@ -19,6 +19,9 @@ const CAMPUSES = [
     photo: 'assets/photos/junior-room.webp', w: 1400, h: 934, alt: 'A bright early-years room with small tables and star-shaped chairs', note: 'little ones start here' },
   { id: 'sr', name: 'Clarus Rise', mark: 'Rise', classes: 'Class I to V', status: 'Open 2026', href: '/academics#rise', address: '', hours: '', map: '',
     photo: 'assets/photos/hallway.webp', w: 760, h: 1600, alt: 'A long, sunlit school corridor with wooden floors' },
+  { id: 'pk', name: 'Clarus Peak', mark: 'Peak', classes: 'Class VI to O Levels', status: 'Opening year by year', href: '/academics#peak', address: '', hours: '', map: '', soon: true,
+    photo: 'assets/photos/campus-peak.webp', w: 1600, h: 900, alt: 'Concept model of the Clarus Peak campus: a three-storey block, a tower with a dome and a sports court', note: 'the summit',
+    points: ['Specialist subject teachers', 'Science and computer labs', 'Sports court and library', 'Cambridge O Levels and AKU-EB Matric'] },
 ];
 const WHATSAPP = ((window.CLARUS && window.CLARUS.whatsapp) || '').replace(/\D/g, '');   // set it in js/school.js
 // School life events. Set date as 'YYYY-MM-DDTHH:MM' (Pakistan time) and the pop-up shows a live countdown; leave '' while it is to be announced.
@@ -64,7 +67,7 @@ clsList.innerHTML = CLASSES.map((c, i) => `
     <span class="cl-s lbl">${c.open ? 'Open 2026' : 'Planned'}</span>
   </li>`).join('');
 
-$('#campus-pair').innerHTML = CAMPUSES.map((c, i) => `
+$('#campus-pair').innerHTML = CAMPUSES.filter(c => !c.soon).map((c, i) => `
   <article class="campus campus-${c.id} ${i ? 'ink' : 'paper'}" aria-labelledby="cp-${c.id}">
     ${c.note ? `<p class="hand c-note" aria-hidden="true">${esc(c.note)}</p>` : ''}
     <figure class="campus-ph"><img class="ph-photo" src="${c.photo}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}" loading="lazy" decoding="async"><canvas class="ph-model" id="model-${c.id}" role="img" aria-label="Concept model of the ${esc(c.name)}, turning"></canvas><span class="lbl ph-tag">Concept model</span></figure>
@@ -85,7 +88,23 @@ $('#campus-pair').innerHTML = CAMPUSES.map((c, i) => `
   </article>`).join('');
 
 const campusSel = $('#enq-campus');
-campusSel.innerHTML = CAMPUSES.map(c => `<option>${esc(c.name)}</option>`).join('');
+campusSel.innerHTML = CAMPUSES.filter(c => !c.soon).map(c => `<option>${esc(c.name)}</option>`).join('');
+// Clarus Peak: the third campus, shown wide under the pair with its own turning model
+const pk = CAMPUSES.find(c => c.soon), pkBox = $('#campus-peak');
+if (pk && pkBox) pkBox.innerHTML = `
+  <article class="campus campus-${pk.id} campus-wide" aria-labelledby="cp-${pk.id}">
+    <figure class="campus-ph"><img class="ph-photo" src="${pk.photo}" width="${pk.w}" height="${pk.h}" alt="${esc(pk.alt)}" loading="lazy" decoding="async"><canvas class="ph-model" id="model-${pk.id}" role="img" aria-label="Concept model of ${esc(pk.name)}, turning"></canvas><span class="lbl ph-tag">Concept model</span><p class="hand c-note" aria-hidden="true">${esc(pk.note)}</p></figure>
+    <div class="campus-txt">
+      <div class="campus-k"><span class="lbl">Campus 03</span><span class="lbl c-status c-soon">${esc(pk.status)}</span></div>
+      <h3 id="cp-${pk.id}">Clarus <mark>${esc(pk.mark)}</mark></h3>
+      <p class="c-cls">${esc(pk.classes)}</p>
+      <ul class="c-points">${pk.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="campus-act">
+        <a class="btn" href="${esc(pk.href)}">About ${esc(pk.name)}${ARW}</a>
+        <a class="link" href="/academics">All three steps</a>
+      </div>
+    </div>
+  </article>`;
 
 /* ═════════ fit the giant words to the column ═════════ */
 const hw = $('.hw'), fw = $('.foot-word');
@@ -273,7 +292,7 @@ async function load3D() {
       }, { timeout: 4000 });
     }).catch(e => console.warn('3D objects unavailable', e));
     idle(async () => {
-      for (const [id, kind, start, speed] of [['jr', 'junior', -.5, 1], ['sr', 'senior', 2.2, .85]]) {
+      for (const [id, kind, start, speed] of [['jr', 'junior', -.5, 1], ['sr', 'senior', 2.2, .85], ['pk', 'peak', .6, .9]]) {
         const cv = $('#model-' + id); if (!cv) continue;
         await m.campusLive(cv, kind, { start, speed });
         cv.closest('.campus-ph').classList.add('has-model');

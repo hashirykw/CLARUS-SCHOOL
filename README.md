@@ -38,6 +38,8 @@ The site structure follows the Academus School website (menus, sections, admissi
 | Inner page styles | `css/pages.css` (tokens at the top, on top of `css/clarus.css`) |
 | Inner page behaviour (smooth scroll, reveals, houses, floor plan, visit form) | `js/pages.js` (the plan's rooms are in `ROOMS`) |
 | Navbar dropdowns | `src/nav.html` (desktop panels + the phone menu's folding groups); one opens at a time (`js/site.js`) |
+| Card look (rounded, raised, round "+" badge, equal heights) | the CARD SYSTEM block at the end of `css/pages.css`, after the MFM site's cards |
+| Campus 3D models | `js/campus3d.js`: `juniorStages` (Clarus EYES), `seniorStages` (Clarus Rise), `peakStages` (Clarus Peak). Stills in `assets/photos/campus-eyes.webp`, `campus-rise.webp`, `campus-peak*.webp` |
 | Pop-ups on every card | `js/pop.js`: `CARDS` lists which cards open one, `MORE` holds the extra detail for each card (keyed by its title) |
 | Campuses | `CAMPUSES` in `js/clarus.js`: Clarus EYES and Clarus Rise cards, plus the Clarus Peak banner in `src/index.template.html` |
 | Partner logos | `assets/partners/` (Cambridge, AKU-EB, Jolly Phonics, LEGO education, VEX Robotics), shown on white tiles |

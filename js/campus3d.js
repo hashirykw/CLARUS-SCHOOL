@@ -271,7 +271,7 @@ export function juniorStages(M) {
     k.cyl('frame', .02, .02, 1.3, -2.3, 0, 1.45, 6); k.cyl('frame', .02, .02, 1.3, -1.1, 0, 1.45, 6);
     k.box('card', 1.1, 1.9, 1.3, -1.7, 0, .2);
   }, [0, B, -1.3]);
-  const sign = signTexture('CLARUS JUNIOR', 768, 96);
+  const sign = signTexture('CLARUS EYES', 768, 96);
   const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .2), new THREE.MeshStandardMaterial({ map: sign, roughness: .85 }));
   sg.position.set(-1.7, 1.62, .87); stages[1].add(sg);
   stage('play', k => {
@@ -287,6 +287,63 @@ export function juniorStages(M) {
     for (let i = 0; i < 14; i++) k.sphere(i % 2 ? 'bloom' : 'sand', .065, -5.4 + i * .28, .07, 2.75, 1);
     for (let i = 0; i < 26; i++) k.box('card', .05, .32, .05, -5.75 + i * .46, 0, 4.15);
     k.box('card', 12, .04, .04, 0, .22, 4.15); k.box('card', 12, .04, .04, 0, .1, 4.15);
+  }, [0, B, 0]);
+  return stages;
+}
+
+/* ───────── Clarus Peak: the secondary campus (concept) — a modern three-storey block with glass bands,
+   a tower with an observatory dome, a sports court and a flagpole ───────── */
+export function peakStages(M) {
+  const stages = [];
+  const stage = (name, fn, anchor = [0, 0, 0], kind = 'rise') => { const k = new Kit(); fn(k); const g = k.build(M); g.name = name; g.userData.kind = kind; g.position.set(...anchor); stages.push(g); return g; };
+  const T = .42, B = T + .03;
+  stage('board', k => {
+    k.rbox('board', 13, .32, 9.4, 0, .1, 0, .08); k.box('edge', 13.02, .1, 9.42, 0, 0, 0);
+    k.box('lawn', 12.3, .03, 8.7, 0, T, 0);
+    k.box('stone', 2.2, .035, 3.4, -1.2, T, 2.75); k.box('stone', 10.6, .035, 1.1, 0, T, .9);
+    // the sports court with white lines
+    k.box('crimson', 4.6, .03, 2.9, 3.6, T + .005, 2.75);
+    k.box('card', 4.4, .012, .04, 3.6, T + .04, 1.42); k.box('card', 4.4, .012, .04, 3.6, T + .04, 4.08);
+    k.box('card', .04, .012, 2.7, 1.42, T + .04, 2.75); k.box('card', .04, .012, 2.7, 5.78, T + .04, 2.75); k.box('card', .04, .012, 2.7, 3.6, T + .04, 2.75);
+    const ring = new THREE.TorusGeometry(.55, .02, 6, 40); ring.rotateX(Math.PI / 2); ring.translate(3.6, T + .045, 2.75); k.geo('card', ring);
+  }, [0, 0, 0], 'none');
+  stage('block', k => {
+    const W = 7.2, D = 2.6, H = 3.3, X = -1.9, Z = -1.9;
+    k.box('card', W, H, D, X, 0, Z);
+    for (const y of [1.08, 2.18]) k.box('trim', W + .08, .08, D + .08, X, y, Z);
+    k.box('trim', W + .2, .16, D + .2, X, H, Z);
+    // three storeys of windows, front and back
+    for (const y of [.3, 1.4, 2.5]) for (let i = 0; i < 7; i++) { const x = X - W / 2 + .55 + i * 1.02; windowAt(k, .7, .56, x, y, Z + D / 2 + .02); windowAt(k, .7, .56, x, y, Z - D / 2 - .02); }
+    for (const y of [.3, 1.4, 2.5]) { windowAt(k, .6, .56, X - W / 2 - .02, y, Z, '-x'); }
+    // the entrance: a tall glass bay with a crimson fin and canopy
+    k.box('glass', 1.3, 2.9, .08, X + 1.2, 0, Z + D / 2 + .06);
+    for (let j = 0; j < 4; j++) k.box('frame', .03, 2.9, .1, X + .6 + j * .4, 0, Z + D / 2 + .07);
+    k.box('crimson', .22, 3.5, .5, X + .42, 0, Z + D / 2 + .1);
+    k.box('frame', 1.9, .08, .9, X + 1.2, 1.05, Z + D / 2 + .45);
+    // the tower and its observatory dome
+    k.box('card', 1.7, 4.7, 1.7, 3.2, 0, -2.0);
+    k.box('trim', 1.8, .14, 1.8, 3.2, 4.7, -2.0);
+    for (const y of [.5, 1.6, 2.7]) { windowAt(k, .34, .7, 3.2, y, -2.0 + .87); windowAt(k, .34, .7, 3.2 - .87, y, -2.0, '-x'); }
+    const dome = new THREE.SphereGeometry(.74, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2); dome.translate(3.2, 4.84, -2.0); k.geo('marble', dome);
+    k.box('frame', .12, .9, .02, 3.2, 4.9, -1.3);
+    k.geo('gold', (() => { const g = new THREE.CylinderGeometry(.32, .32, .04, 32); g.rotateX(Math.PI / 2); g.translate(3.2, 3.95, -2.0 + .88); return g; })());
+    // a low link to the tower
+    k.box('card', 1.3, 1.1, 1.6, 1.9, 0, -2.0); windowAt(k, .8, .5, 1.9, .35, -2.0 + .82);
+  }, [0, B, 0]);
+  const sign = signTexture('CLARUS PEAK', 768, 96);
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .2), new THREE.MeshStandardMaterial({ map: sign, roughness: .85 }));
+  sg.position.set(-.7, 3.12, -.44); stages[1].add(sg);
+  stage('court', k => {
+    for (const x of [1.55, 5.65]) { k.cyl('frame', .035, .035, 1.25, x, 0, 2.75, 8); k.box('card', .06, .36, .52, x + (x < 3 ? .08 : -.08), 1.1, 2.75); }
+    for (let i = 0; i < 5; i++) k.rbox('wood', .9, .14, .3, -5.2 + i * 1.05, 0, 3.9, .04);
+  }, [0, B, 0]);
+  stage('flag', k => {
+    k.cyl('frame', .03, .04, 2.6, -5.4, 0, .9, 8); k.box('crimson', .7, .42, .02, -5.03, 2.1, .9);
+    k.cyl('stone', .3, .34, .08, -5.4, 0, .9, 20);
+  }, [0, B, 0]);
+  stage('trees', k => {
+    for (const [x, z, s] of [[-5.7, -3.5, 1], [-4.4, 2.3, .8], [5.7, -3.4, 1.05], [5.8, -1.2, .8], [-5.6, 3.6, .9], [.6, 3.9, .75], [-2.6, 3.7, .7]]) treeAt(k, x, z, s);
+    for (const x of [-4.6, -3.2, -1.8, -.4, 1.0]) k.rbox('leaf', .9, .22, .3, x, 0, .2, .1);
   }, [0, B, 0]);
   return stages;
 }
@@ -397,14 +454,14 @@ export async function heroModel(canvas, { onReady } = {}) {
 export async function campusLive(canvas, kind, { start = 0, speed = 1 } = {}) {
   if (document.fonts) { try { await document.fonts.load('900 48px "Archivo Wide"'); } catch (e) {} }
   const M = makeMaterials();
-  const stages = kind === 'junior' ? juniorStages(M) : seniorStages(M);
+  const stages = kind === 'junior' ? juniorStages(M) : kind === 'peak' ? peakStages(M) : seniorStages(M);
   const renderer = makeRenderer(canvas, Math.min(devicePixelRatio || 1, SMALL() ? 1.25 : 1.5));
   renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   const { scene } = stageScene(renderer, stages, { shadowSize: 1024, span: kind === 'junior' ? 9 : 11 });
   const camera = new THREE.PerspectiveCamera(24, 1.5, .5, 120);
   const size = () => { const r = canvas.getBoundingClientRect(); renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); };
   size(); addEventListener('resize', size);
-  const d = kind === 'junior' ? 28 : 30, look = kind === 'junior' ? 1.1 : 1.4;
+  const d = kind === 'junior' ? 28 : 30, look = kind === 'junior' ? 1.1 : kind === 'peak' ? 1.7 : 1.4;
   if (!REDUCE) {
     const tl = assemble(window.gsap.timeline({ paused: true, onUpdate: () => { renderer.shadowMap.needsUpdate = true; }, onComplete: () => { renderer.shadowMap.needsUpdate = true; } }), stages, { scatter: true });
     tl.progress(0);
