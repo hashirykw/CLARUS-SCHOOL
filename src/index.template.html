@@ -88,7 +88,7 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
 <section class="hero paper" id="top">
   <div class="hero-labels" aria-hidden="true">
     <span class="lbl">Est. 2026</span>
-    <span class="lbl">Montessori <b>→</b> O Levels</span>
+    <span class="lbl">EYES <b>→</b> Rise <b>→</b> Peak</span>
     <span class="lbl">Admissions 2026</span>
   </div>
 
@@ -142,17 +142,34 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
 </div>
 
 <!-- ═══════════ 2 · PROMISE ═══════════ -->
-<section class="promise paper" id="promise">
-  <div class="wrap promise-in">
-    <p class="lbl sec-k"><i></i>Our promise</p>
-    <p class="promise-t" id="promise-t">At Clarus, we see potential in every child, nurture the spark within and provide the light to help them discover how far they can go.</p>
-    <div class="promise-foot">
-      <figure class="frame promise-ph reveal-img">
-        <img src="assets/photos/books-light.webp" width="1000" height="1210" alt="Two stacks of books in soft morning light" loading="lazy" decoding="async">
-        <figcaption class="lbl"><span>Fig. 01</span><span>Sample photo</span></figcaption>
+<section class="promise paper" id="promise" aria-labelledby="promise-k">
+  <div class="wrap">
+    <div class="promise-in">
+      <div class="promise-main">
+        <p class="lbl sec-k" id="promise-k"><i></i>Our promise</p>
+        <p class="promise-t" id="promise-t">At Clarus, we see potential in every child, nurture the spark within and provide the light to help them discover how far they can go.</p>
+        <div class="promise-sig">
+          <svg class="promise-mark" viewBox="14 6 465 398" aria-hidden="true"><use href="#cmark"/></svg>
+          <div><p class="lbl">The Clarus School</p><p class="hand">every child has a spark</p></div>
+        </div>
+      </div>
+      <figure class="promise-art">
+        <div class="frame promise-ph reveal-img">
+          <img src="assets/photos/books-light.webp" width="1000" height="1210" alt="Two stacks of books in soft morning light" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="promise-cap">
+          <span class="lbl">Ignite curiosity</span>
+          <span class="lbl">Illuminate possibilities</span>
+        </figcaption>
+        <svg class="promise-star" viewBox="152 76 188.5 188" aria-hidden="true"><use href="#cstar"/></svg>
       </figure>
-      <p class="hand promise-sign">— the Clarus way</p>
     </div>
+    <ol class="promise-way" aria-label="The Clarus Way">
+      <li><button type="button" class="pw" data-pop="way-spark"><span class="lbl">01</span><b>Spark</b><span>Ignite curiosity</span></button></li>
+      <li><button type="button" class="pw" data-pop="way-discover"><span class="lbl">02</span><b>Discover</b><span>Explore knowledge</span></button></li>
+      <li><button type="button" class="pw" data-pop="way-illuminate"><span class="lbl">03</span><b>Illuminate</b><span>Create clarity</span></button></li>
+      <li><button type="button" class="pw" data-pop="way-shine"><span class="lbl">04</span><b>Shine</b><span>Unlock possibilities</span></button></li>
+    </ol>
   </div>
 </section>
 
@@ -172,19 +189,18 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
   </div>
 </section>
 
-<!-- ═══════════ 3b · CLARUS STEPS ═══════════ -->
-<section class="home-steps paper" id="steps" aria-labelledby="hs-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="lbl sec-k"><i></i>Clarus Steps</p>
-      <h2 class="h2" id="hs-h"><span class="ln"><span>Three steps.</span></span><span class="ln"><span>One <em>journey.</em></span></span></h2>
-    </div>
-    <ol class="steps">
-      <li class="step step-1"><a href="/academics#eyes"><span class="step-no" aria-hidden="true">01</span><p class="lbl">Step one · Early years</p><h3>Clarus EYES</h3><p class="step-cls">Montessori to KG</p><p class="step-d">Play, phonics and first friendships, in rooms built for small hands.</p><span class="lbl step-s is-open">Open 2026</span></a></li>
-      <li class="step step-2"><a href="/academics#rise"><span class="step-no" aria-hidden="true">02</span><p class="lbl">Step two · Primary</p><h3>Clarus Rise</h3><p class="step-cls">Class I to V</p><p class="step-d">Reading, numbers and ideas take root, alongside robotics, music and life skills.</p><span class="lbl step-s is-open">Class 1 &amp; 2 open 2026</span></a></li>
-      <li class="step step-3"><a href="/academics#peak"><span class="step-no" aria-hidden="true">03</span><p class="lbl">Step three · Secondary</p><h3>Clarus Peak</h3><p class="step-cls">Class VI to O Levels</p><p class="step-d">Subjects deepen and the road to O Levels and Matric comes into view.</p><span class="lbl step-s">Opening year by year</span></a></li>
-    </ol>
-    <a class="link home-steps-more" href="/academics">Explore academics</a>
+
+<!-- ═══════════ associations ═══════════ -->
+<section class="assoc-band paper" aria-label="Associations">
+  <div class="wrap assoc-band-in">
+    <p class="lbl">Associated with</p>
+    <ul>
+      <li><button type="button" data-pop="cambridge" aria-label="Cambridge"><img src="assets/partners/cambridge.webp" width="269" height="217" alt="Cambridge" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" data-pop="aga khan university examination board" aria-label="Aga Khan University Examination Board"><img src="assets/partners/aku.webp" width="221" height="220" alt="Aga Khan University Examination Board" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" data-pop="jolly phonics" aria-label="Jolly Phonics"><img src="assets/partners/jolly-phonics.webp" width="286" height="288" alt="Jolly Phonics" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" data-pop="robotics" aria-label="LEGO"><img src="assets/partners/lego-education.webp" width="116" height="169" alt="LEGO education" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" data-pop="robotics" aria-label="VEX Robotics"><img class="wide" src="assets/partners/vex-robotics.webp" width="421" height="184" alt="VEX Robotics" loading="lazy" decoding="async"></button></li>
+    </ul>
   </div>
 </section>
 
@@ -193,10 +209,18 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
   <div class="campus-head paper">
     <div class="wrap">
       <p class="lbl sec-k"><i></i>Campuses</p>
-      <h2 class="h2" id="campus-h"><span class="ln"><span>Two campuses.</span></span><span class="ln"><span><em>One</em> Clarus.</span></span></h2>
+      <h2 class="h2" id="campus-h"><span class="ln"><span>Three steps.</span></span><span class="ln"><span><em>One</em> Clarus.</span></span></h2>
+      <p class="sec-p">Each step of Clarus has a campus of its own: Clarus EYES for the early years, Clarus Rise for the primary years, and Clarus Peak for the secondary years as the school grows.</p>
     </div>
   </div>
   <div class="campus-pair" id="campus-pair"></div>
+  <a class="campus-peak paper" href="/academics#peak">
+    <span class="lbl">Campus 03</span>
+    <span class="cp-name">Clarus <b>Peak</b></span>
+    <span class="cp-cls lbl">Class VI to O Levels</span>
+    <span class="cp-s lbl">Opening year by year</span>
+    <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  </a>
 </section>
 
 <!-- ═══════════ 5 · UNIFORM ═══════════ -->
@@ -226,6 +250,20 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ═══════════ houses ═══════════ -->
+<section class="home-houses paper" id="houses" aria-labelledby="hh-h">
+  <div class="wrap">
+    <div class="sec-head sec-head-row">
+      <div>
+        <p class="lbl sec-k"><i></i>The four houses</p>
+        <h2 class="h2" id="hh-h"><span class="ln"><span>Four houses.</span></span><span class="ln"><span>One <em>family.</em></span></span></h2>
+      </div>
+      <p class="sec-p">Every child joins a house on their first day, each with its own colour and its own firefly. Tap a house to meet it.</p>
+    </div>
+    <ul class="houses" id="houses-list"></ul>
   </div>
 </section>
 
@@ -299,7 +337,7 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
       <div>
         <p class="lbl sec-k"><i></i>Beyond the book</p>
         <h3>Robots, music <em>and reading.</em></h3>
-        <p class="sec-p">Every week has room for building, singing, reading for joy, sport and art, and every child belongs to one of four houses.</p>
+        <p class="sec-p">Every week has room for building robots with LEGO and VEX kits, singing, reading for joy in DEAR Time, sport and art.</p>
         <a class="link" href="/life">Life at Clarus</a>
       </div>
       <div>
@@ -311,14 +349,6 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path class="g" d="m24 15 8 6-3 9h-10l-3-9z"/></svg>Sports</li>
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C13 6 5 14 5 24c0 9 7 14 14 12 3-1 3-5 6-6 4-1 7 6 14 2 4-2 5-8 4-12C42 12 34 6 24 6z"/><circle class="g" cx="16" cy="20" r="3"/><circle class="g" cx="30" cy="16" r="3"/></svg>Art</li>
         </ul>
-        <div class="bey-logos">
-          <span class="lbl">Associated with</span>
-          <figure class="logo-tile"><img src="assets/partners/cambridge.webp" width="289" height="237" alt="Cambridge" loading="lazy" decoding="async"></figure>
-          <figure class="logo-tile"><img src="assets/partners/aku.webp" width="241" height="240" alt="Aga Khan University Examination Board" loading="lazy" decoding="async"></figure>
-          <figure class="logo-tile"><img src="assets/partners/jolly-phonics.webp" width="306" height="308" alt="Jolly Phonics" loading="lazy" decoding="async"></figure>
-          <figure class="logo-tile"><img src="assets/partners/lego-education.webp" width="136" height="189" alt="LEGO education" loading="lazy" decoding="async"></figure>
-          <figure class="logo-tile logo-tile-wide"><img src="assets/partners/vex-robotics.webp" width="441" height="204" alt="VEX Robotics" loading="lazy" decoding="async"></figure>
-        </div>
       </div>
     </div>
   </div>
@@ -374,5 +404,6 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
 <script src="js/school.js"></script>
 <script src="js/site.js"></script>
 <script src="js/clarus.js"></script>
+<script src="js/pop.js"></script>
 </body>
 </html>

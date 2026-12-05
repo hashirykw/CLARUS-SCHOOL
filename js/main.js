@@ -4,11 +4,11 @@ import { createWorld, SPACING } from './world.js';
 
 /* ---- content: edit class names and wording here ---- */
 const CLASSES = [
-  { label:'Class 1 of 4', title:'Nursery',  text:'Play, songs, stories and first friends. A gentle start where little ones learn by doing.', btn:'Explore more' },
-  { label:'Class 2 of 4', title:'KG',       text:'Letters, sounds and numbers come alive through picture books, rhymes and plenty of hands-on play.', btn:'Explore more' },
-  { label:'Class 3 of 4', title:'Class 1',  text:'First real reading and writing, number work, and small experiments that turn "why?" into "let me try".', btn:'Explore more' },
-  { label:'Class 4 of 4', title:'Class 2',  text:'Confident readers start working in teams, presenting ideas and exploring the wider world.', btn:'Explore more' },
-  { label:'What comes next', title:'Beyond Junior', text:'Clarus grows with its children, with classes planned all the way to Matric.', btn:'See the main school', href:'/' },
+  { label:'Clarus EYES · 1 of 4', title:'Nursery',  text:'Play, songs, stories and first friends. A gentle start where little ones learn by doing.', btn:'Explore more' },
+  { label:'Clarus EYES · 2 of 4', title:'KG',       text:'Letters, sounds and numbers come alive through picture books, rhymes and plenty of hands-on play.', btn:'Explore more' },
+  { label:'Clarus Rise · 3 of 4', title:'Class 1',  text:'First real reading and writing, number work, and small experiments that turn "why?" into "let me try".', btn:'Explore more' },
+  { label:'Clarus Rise · 4 of 4', title:'Class 2',  text:'Confident readers start working in teams, presenting ideas and exploring the wider world.', btn:'Explore more' },
+  { label:'What comes next', title:'Clarus Peak', text:'Clarus grows with its children: Clarus Rise up to Class V, then Clarus Peak all the way to O Levels and Matric.', btn:'See the three steps', href:'/academics' },
 ];
 const HOLD = .22;   // share of each step where the camera rests on a scene before and after moving
 

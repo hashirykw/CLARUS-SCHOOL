@@ -83,23 +83,50 @@ document.addEventListener('click', e => {
 addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving'); });
 if (root.classList.contains('arrive')) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('arrived')));
 
-/* ═════════ desktop dropdowns: hover or focus opens; a tap or click toggles; Escape closes ═════════ */
+/* ═════════ desktop dropdowns: only one open at a time ═════════
+ * Hover opens a panel (closing any other at once); leaving closes it after a short pause, so the pointer can travel
+ * into the panel. Click or Enter toggles; Escape closes and returns focus to the button. */
 const dds = $$('.dd');
-const shut = (except) => dds.forEach(d => { if (d !== except) { d.classList.remove('open'); $('.dd-btn', d).setAttribute('aria-expanded', 'false'); } });
+let ddTimer = 0;
+const setOpen = (d, on) => { if (!d) return; d.classList.toggle('open', on); $('.dd-btn', d).setAttribute('aria-expanded', String(on)); };
+const shut = except => dds.forEach(d => { if (d !== except) setOpen(d, false); });
+const openDd = d => { clearTimeout(ddTimer); shut(d); setOpen(d, true); };
 dds.forEach(d => {
   const b = $('.dd-btn', d);
-  b.addEventListener('click', e => { e.stopPropagation(); const on = !d.classList.contains('open'); shut(d); d.classList.toggle('open', on); b.setAttribute('aria-expanded', String(on)); });
-  d.addEventListener('mouseenter', () => b.setAttribute('aria-expanded', 'true'));
-  d.addEventListener('mouseleave', () => { if (!d.classList.contains('open')) b.setAttribute('aria-expanded', 'false'); });
-  d.addEventListener('focusout', e => { if (!d.contains(e.relatedTarget)) { d.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
-  $$('a', d).forEach(a => a.addEventListener('click', () => { shut(); d.blur && document.activeElement && document.activeElement.blur(); }));
+  b.addEventListener('click', e => { e.stopPropagation(); const fresh = Date.now() - (+d.dataset.hoverAt || 0) < 600; const on = fresh ? true : !d.classList.contains('open'); clearTimeout(ddTimer); shut(d); setOpen(d, on); });
+  d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { if (!d.classList.contains('open')) d.dataset.hoverAt = Date.now(); openDd(d); } });
+  d.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; clearTimeout(ddTimer); ddTimer = setTimeout(() => setOpen(d, false), 220); });
+  d.addEventListener('focusin', () => { if (!d.classList.contains('open')) { shut(d); } });
+  d.addEventListener('focusout', e => { if (!d.contains(e.relatedTarget)) setOpen(d, false); });
+  $$('.dd-panel a', d).forEach(a => a.addEventListener('click', () => { clearTimeout(ddTimer); shut(); }));
+  b.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); openDd(d); const f = $('.dd-panel a', d); f && f.focus(); } });
 });
 document.addEventListener('click', e => { if (!e.target.closest('.dd')) shut(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && dds.some(d => d.classList.contains('open'))) { const o = dds.find(d => d.classList.contains('open')); shut(); $('.dd-btn', o).focus(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { const o = dds.find(d => d.classList.contains('open')); if (o) { shut(); $('.dd-btn', o).focus(); } } });
+addEventListener('scroll', () => { if (dds.some(d => d.classList.contains('open')) && scrollY > 200) shut(); }, { passive: true });
 
 /* ═════════ school details from js/school.js (address in the footer, etc.) ═════════ */
 const S = window.CLARUS || {};
 $$('[data-school]').forEach(el => { const v = S[el.dataset.school]; if (v) el.textContent = v; });
+
+/* ═════════ the four houses (home + Life at Clarus) and the house fireflies ═════════ */
+const FF = c => `<svg class="house-ff" viewBox="0 0 64 64" aria-hidden="true" style="--hc:${c}"><circle class="hf-glow" cx="32" cy="40" r="20"/><ellipse class="hf-w" cx="22" cy="24" rx="10" ry="5.5" transform="rotate(-30 22 24)"/><ellipse class="hf-w" cx="42" cy="24" rx="10" ry="5.5" transform="rotate(30 42 24)"/><ellipse class="hf-b" cx="32" cy="29" rx="5" ry="7"/><ellipse class="hf-t" cx="32" cy="41" rx="6" ry="8"/><circle class="hf-b" cx="32" cy="19" r="4"/></svg>`;
+const HL = $('#houses-list');
+if (HL && S.houses) {
+  HL.innerHTML = S.houses.map((h, i) => `
+    <li class="house" style="--hc:${h.hex}">
+      <span class="house-band" aria-hidden="true"></span>
+      ${FF(h.hex)}
+      <p class="lbl house-n">House 0${i + 1} · ${esc(h.colour)}</p>
+      <h3>${esc(h.name)}</h3>
+      <p class="house-m">${esc(h.meaning)}</p>
+      <p>${esc(h.stands)}</p>
+    </li>`).join('');
+}
+const orbit = $('#ff-orbit');
+if (orbit && S.houses) {
+  orbit.innerHTML = S.houses.map((h, i) => `<button type="button" class="ff-mini ff-m${i + 1}" data-pop="${esc(h.name.toLowerCase())}" style="--hc:${h.hex}" aria-label="${esc(h.name)} house firefly">${FF(h.hex)}<span class="lbl">${esc(h.name)}</span></button>`).join('');
+}
 
 /* ═════════ dropdown menu (a small panel, never full screen) ═════════ */
 const menuBtn = $('#menu-btn'), pop = $('#menu-pop');
@@ -134,7 +161,7 @@ const KB = [
   { k: ['age', 'old', 'years old', 'eligib'],
     a: 'The school will talk you through the right class for your child on your visit. Leave your details and they will call you back.', l: BOOK },
   { k: ['campus', 'campuses', 'location', 'address', 'where', 'branch', 'located'],
-    a: 'Clarus has a Junior Campus (Nursery and KG) and a Senior Campus (Class 1 onwards). The addresses will be announced soon.', l: { label: 'See the campuses', href: '/#campuses' } },
+    a: 'Each step of Clarus has its own campus: Clarus EYES (Montessori to KG), Clarus Rise (Class I to V) and, as the school grows, Clarus Peak (Class VI to O Levels). The addresses will be announced soon.', l: { label: 'See the campuses', href: '/#campuses' } },
   { k: ['time', 'timing', 'timings', 'hours', 'schedule', 'start', 'off', 'chutti'],
     a: 'School hours will be announced soon. You can ask the school directly when they call you back about your visit.' },
   { k: ['uniform', 'dress', 'shirt', 'polo', 'jeans', 'denim', 'shoes', 'trainers'],
@@ -157,10 +184,26 @@ const KB = [
     a: 'Every child joins one of four houses: Luma, Nova, Sophia or Solar. The school mascot is the firefly, the spark of curiosity.', l: { label: 'The houses', href: '/life#houses' } },
   { k: ['job', 'jobs', 'career', 'careers', 'vacancy', 'hiring', 'teach here', 'cv'],
     a: 'Clarus is building its founding team of teachers and staff. See the open roles on the careers section.', l: { label: 'Careers', href: '/contact#careers' } },
+  { k: ['vision', 'mission', 'aim', 'goal', 'purpose'],
+    a: 'Our vision: to illuminate a world of possibilities by nurturing curious minds, confident individuals and compassionate global citizens. Our mission: to ignite the natural curiosity of every child.', l: { label: 'Vision & mission', href: '/about#vision' } },
+  { k: ['values', 'value', 'core values', 'principles'],
+    a: 'Six core values: Curiosity, Clarity, Creativity, Confidence, Compassion and Excellence.', l: { label: 'Core values', href: '/about#values' } },
+  { k: ['tagline', 'motto', 'slogan', 'ignite', 'illuminate', 'philosophy', 'spark'],
+    a: 'Ignite Curiosity. Illuminate Possibilities. We believe every child carries an inner spark, and the Clarus Way (Spark, Discover, Illuminate, Shine) helps it become a light that guides their future.', l: { label: 'The Clarus Way', href: '/about#way' } },
+  { k: ['logo', 'meaning', 'name', 'clarus mean', 'why clarus'],
+    a: 'Clarus is Latin for clear and bright. The logo is a C rising from the pages of an open book, with a star inside it: the spark in every child.', l: { label: 'Our identity', href: '/about#identity' } },
+  { k: ['eyes', 'rise', 'peak', 'steps', 'stage', 'primary', 'secondary', 'early years'],
+    a: 'Clarus Steps: Clarus EYES (Montessori to KG), Clarus Rise (Class I to V) and Clarus Peak (Class VI to O Levels).', l: { label: 'Academics', href: '/academics' } },
+  { k: ['document', 'documents', 'papers', 'birth certificate', 'form b', 'cnic'],
+    a: 'Bring your child\'s birth certificate or Form B, photographs, both parents\' CNIC copies, and the previous school report if any.', l: { label: 'Policy & documents', href: '/admissions#documents' } },
+  { k: ['pt', 'pe kit', 'sports kit', 'pt kit'],
+    a: 'On PT days children wear the black Clarus PT kit, with the firefly emblem in their house colour.', l: { label: 'The houses', href: '/life#houses' } },
+  { k: ['portal', 'login', 'attendance', 'report', 'result'],
+    a: 'The parent and student portal opens with the first term: attendance alerts, progress reports, notes and notices.', l: { label: 'Portal', href: '/portal' } },
   { k: ['thank', 'thanks', 'shukriya', 'jazak'],
     a: 'You\'re welcome! Anything else about Clarus?' },
 ];
-const QUICK = ['Admissions', 'Classes', 'Programs', 'Houses', 'Campuses', 'Uniform'];
+const QUICK = ['Admissions', 'Clarus Steps', 'Programs', 'Houses', 'Values', 'Documents'];
 const chatBtn = $('#chat-btn'), chatPop = $('#chat-pop'), log = $('#chat-log'), form = $('#chat-form'), input = $('#chat-in'), quick = $('#chat-quick');
 
 function answer(q) {

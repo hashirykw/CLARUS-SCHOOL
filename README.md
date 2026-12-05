@@ -37,7 +37,9 @@ The site structure follows the Academus School website (menus, sections, admissi
 | Inner page titles and descriptions | `META` in `src/build.py` |
 | Inner page styles | `css/pages.css` (tokens at the top, on top of `css/clarus.css`) |
 | Inner page behaviour (smooth scroll, reveals, houses, floor plan, visit form) | `js/pages.js` (the plan's rooms are in `ROOMS`) |
-| Navbar dropdowns | `src/nav.html` (desktop panels + the phone menu's folding groups) |
+| Navbar dropdowns | `src/nav.html` (desktop panels + the phone menu's folding groups); one opens at a time (`js/site.js`) |
+| Pop-ups on every card | `js/pop.js`: `CARDS` lists which cards open one, `MORE` holds the extra detail for each card (keyed by its title) |
+| Campuses | `CAMPUSES` in `js/clarus.js`: Clarus EYES and Clarus Rise cards, plus the Clarus Peak banner in `src/index.template.html` |
 | Partner logos | `assets/partners/` (Cambridge, AKU-EB, Jolly Phonics, LEGO education, VEX Robotics), shown on white tiles |
 | Class names and wording on the main page | `CLASSES` at the top of `js/clarus.js` |
 | Campus names, classes, address, hours, map links | `CAMPUSES` at the top of `js/clarus.js` (empty address/hours show "To be announced") |
@@ -62,7 +64,7 @@ The older shapes (`cb1`–`cb4`, `cstar`) stay in `defs.html` because the decora
 
 ## Placeholders still to replace
 
-- Campus names and details (Flagship / Junior / Next are placeholders)
+- Campus addresses and hours (Clarus EYES, Clarus Rise; Clarus Peak opens later)
 - WhatsApp number for the form (until then it says online booking opens soon)
 - Principal's photo, name and message (`src/index.template.html`, section `.msg`, marked PLACEHOLDER)
 - Teachers' names, photos and classes (section `.staff`)

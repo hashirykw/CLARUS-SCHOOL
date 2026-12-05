@@ -5,19 +5,19 @@
 
 /* ═════════ content ═════════ */
 const CLASSES = [
-  { title: 'Nursery',     open: true,  text: 'Where it all begins.' },
-  { title: 'KG',          open: true,  text: 'Letters, numbers, first stories.' },
-  { title: 'Class 1',     open: true,  text: 'Reading and writing with confidence.' },
-  { title: 'Class 2',     open: true,  text: 'Thinking, speaking, sharing ideas.' },
-  { title: 'Classes 3–5', open: false, text: 'Clarus Rise, opening year by year.' },
-  { title: 'Classes 6–8', open: false, text: 'Clarus Peak, opening year by year.' },
-  { title: 'O Levels', open: false, text: 'O Levels and Matric: where the staircase leads.' },
+  { title: 'Nursery',     stage: 'EYES', open: true,  text: 'Where it all begins: play, phonics and first friends.' },
+  { title: 'KG',          stage: 'EYES', open: true,  text: 'Letters, numbers and first stories.' },
+  { title: 'Class 1',     stage: 'Rise', open: true,  text: 'Reading and writing with confidence.' },
+  { title: 'Class 2',     stage: 'Rise', open: true,  text: 'Thinking, speaking and sharing ideas.' },
+  { title: 'Classes 3–5', stage: 'Rise', open: false, text: 'Opening one class a year.' },
+  { title: 'Classes 6–8', stage: 'Peak', open: false, text: 'Opening one class a year.' },
+  { title: 'O Levels',    stage: 'Peak', open: false, text: 'O Levels and Matric: where the staircase leads.' },
 ];
 // PLACEHOLDER campuses: fill in real details. Empty address/hours show "To be announced"; an empty map hides Directions.
 const CAMPUSES = [
-  { id: 'jr', name: 'Junior Campus', mark: 'Junior', classes: 'Nursery and KG', status: 'Open', address: '', hours: '', map: '',
+  { id: 'jr', name: 'Clarus EYES', mark: 'EYES', classes: 'Montessori to KG', status: 'Open 2026', href: '/academics#eyes', address: '', hours: '', map: '',
     photo: 'assets/photos/junior-room.webp', w: 1400, h: 934, alt: 'A bright early-years room with small tables and star-shaped chairs', note: 'little ones start here' },
-  { id: 'sr', name: 'Senior Campus', mark: 'Senior', classes: 'Class 1 onwards, growing to O Levels', status: 'Open', address: '', hours: '', map: '',
+  { id: 'sr', name: 'Clarus Rise', mark: 'Rise', classes: 'Class I to V', status: 'Open 2026', href: '/academics#rise', address: '', hours: '', map: '',
     photo: 'assets/photos/hallway.webp', w: 760, h: 1600, alt: 'A long, sunlit school corridor with wooden floors' },
 ];
 const WHATSAPP = ((window.CLARUS && window.CLARUS.whatsapp) || '').replace(/\D/g, '');   // set it in js/school.js
@@ -59,6 +59,7 @@ clsList.innerHTML = CLASSES.map((c, i) => `
     <span class="cl-node" aria-hidden="true"></span>
     <span class="cl-n">${String(i + 1).padStart(2, '0')}</span>
     <h3 class="cl-t">${esc(c.title)}${i === NOW ? '<span class="cl-now lbl">We are here</span>' : ''}</h3>
+    <span class="cl-stage lbl cl-st-${c.stage.toLowerCase()}">Clarus ${esc(c.stage)}</span>
     <p class="cl-d">${esc(c.text)}</p>
     <span class="cl-s lbl">${c.open ? 'Open 2026' : 'Planned'}</span>
   </li>`).join('');
@@ -69,7 +70,7 @@ $('#campus-pair').innerHTML = CAMPUSES.map((c, i) => `
     <figure class="campus-ph"><img class="ph-photo" src="${c.photo}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}" loading="lazy" decoding="async"><canvas class="ph-model" id="model-${c.id}" role="img" aria-label="Concept model of the ${esc(c.name)}, turning"></canvas><span class="lbl ph-tag">Concept model</span></figure>
     <div class="campus-txt">
       <div class="campus-k"><span class="lbl">Campus 0${i + 1}</span><span class="lbl c-status">${esc(c.status)}</span></div>
-      <h3 id="cp-${c.id}">${c.id === 'jr' ? `<mark>${esc(c.mark)}</mark> Campus` : esc(c.name)}</h3>
+      <h3 id="cp-${c.id}">Clarus ${c.id === 'jr' ? `<mark>${esc(c.mark)}</mark>` : esc(c.mark)}</h3>
       <p class="c-cls">${esc(c.classes)}</p>
       <dl>
         <dt>Address</dt><dd>${esc(c.address || 'To be announced')}</dd>
@@ -77,6 +78,7 @@ $('#campus-pair').innerHTML = CAMPUSES.map((c, i) => `
       </dl>
       <div class="campus-act">
         <a class="btn${i ? ' btn-paper' : ''}" href="#admissions" data-campus="${esc(c.name)}">Book a visit${ARW}</a>
+        <a class="link" href="${esc(c.href)}">About ${esc(c.name)}</a>
         ${c.map ? `<a class="link" href="${esc(c.map)}" target="_blank" rel="noopener">Directions</a>` : ''}
       </div>
     </div>
@@ -136,7 +138,7 @@ if (mq) {
 /* ═════════ promise: words light up as you read ═════════ */
 const pt = $('#promise-t');
 if (pt) {
-  const HL = ['every', 'child,', 'Matric.'];
+  const HL = ['potential', 'spark', 'light', 'far'];
   pt.innerHTML = pt.textContent.trim().split(/\s+/).map(w => `<span class="w${HL.includes(w) ? ' hl-w' : ''}">${esc(w)}</span>`).join(' ');
   const words = $$('.w', pt); let lastN = 0;
   if (REDUCE) words.forEach(w => w.classList.add('on', ...(w.classList.contains('hl-w') ? ['hl'] : [])));
@@ -170,7 +172,7 @@ function reveals() {
 function classes() {
   const rows = $$('.cl'), fill = $('#cls-fill'), list = $('#cls');
   if (REDUCE) { fill.style.transform = 'scaleY(1)'; return; }
-  rows.forEach(r => gsap.from($$('.cl-n, .cl-t, .cl-d, .cl-s', r), { y: 26, opacity: 0, duration: .9, ease: 'expo.out', stagger: .05,
+  rows.forEach(r => gsap.from($$('.cl-n, .cl-t, .cl-stage, .cl-d, .cl-s', r), { y: 26, opacity: 0, duration: .9, ease: 'expo.out', stagger: .05,
     scrollTrigger: { trigger: r, start: 'top 88%', toggleActions: 'play none none none' } }));
   const nowRow = rows[NOW];
   let H = 1, nodes = [], target = 1, lit = -1;

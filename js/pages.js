@@ -38,19 +38,6 @@ $$('[data-school-link]').forEach(el => { const k = el.dataset.schoolLink, base =
 $$('[data-school-hide]').forEach(el => { if (S[el.dataset.schoolHide]) el.hidden = true; });
 $$('[data-school-or]').forEach(el => { const v = S[el.dataset.schoolOr]; if (v) el.textContent = v; });
 
-/* ═════════ the four houses (Life at Clarus) ═════════ */
-const hl = $('#houses-list');
-if (hl && S.houses) {
-  hl.innerHTML = S.houses.map((h, i) => `
-    <li class="house" style="--hc:${h.hex}">
-      <span class="house-band" aria-hidden="true"></span>
-      <svg class="house-ff" viewBox="0 0 64 64" aria-hidden="true"><circle class="hf-glow" cx="32" cy="40" r="20"/><ellipse class="hf-w" cx="22" cy="24" rx="10" ry="5.5" transform="rotate(-30 22 24)"/><ellipse class="hf-w" cx="42" cy="24" rx="10" ry="5.5" transform="rotate(30 42 24)"/><ellipse class="hf-b" cx="32" cy="29" rx="5" ry="7"/><ellipse class="hf-t" cx="32" cy="41" rx="6" ry="8"/><circle class="hf-b" cx="32" cy="19" r="4"/></svg>
-      <p class="lbl house-n">House 0${i + 1} · ${esc(h.colour)}</p>
-      <h3>${esc(h.name)}</h3>
-      <p class="house-m">${esc(h.meaning)}</p>
-      <p>${esc(h.stands)}</p>
-    </li>`).join('');
-}
 
 /* ═════════ campus floor plan (About) ═════════ */
 // Rooms traced from the ground-floor plan. Coordinates are on a 1000 × 600 board.
