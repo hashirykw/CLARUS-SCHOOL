@@ -118,3 +118,9 @@ Main page photos (`classroom-sun`, `books-light`, `junior-room`, `hallway`, `pen
 | Embedded cards (transparent, hairlines fade at the sides): Clarus Way strip, approach, process, symbols, class lists | `css/pages.css`, "embedded cards" |
 | Compact cards on phones: two to a row, text cut to three lines, full detail in the pop-up | `css/pages.css`, "compact cards on phones" |
 | Recognised standards: three logo cards in one row on phones | `css/pages.css` + `.abbr` in `src/academics.template.html` |
+
+### Type and sound (Dec 2026)
+| What | Where |
+|---|---|
+| Fonts follow the proposal PDF: Cambria headings, Calibri text. Shipped as Caladea and Carlito (SIL OFL, metric twins) | `fonts/caladea-*`, `fonts/carlito-*`, `@font-face` at the top of `css/clarus.css` |
+| Interface sounds: tap, tick, open, close, panel, done (Kenney Interface Sounds, CC0, cleaned and levelled) | `assets/sfx/*.mp3`, `js/sfx.js`; speaker button in the navbar turns them off |

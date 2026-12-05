@@ -113,7 +113,7 @@ function signTexture(text, w = 1024, h = 96) {
   const x = c.getContext('2d');
   x.fillStyle = '#E3DCCD'; x.fillRect(0, 0, w, h);
   x.fillStyle = '#1C2338'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = `900 ${Math.round(h * .5)}px "Archivo Wide", "Arial Black", sans-serif`;
+  x.font = `900 ${Math.round(h * .5)}px "Clarus Serif", Cambria, Georgia, serif`;
   if ('letterSpacing' in x) x.letterSpacing = `${Math.round(h * .12)}px`;
   x.fillText(text, w / 2, h * .54);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
@@ -408,7 +408,7 @@ function liveLoop(canvas, renderer, scene, camera, frame) {
 
 /* ───────── hero ───────── */
 export async function heroModel(canvas, { onReady } = {}) {
-  if (document.fonts) { try { await document.fonts.load('900 48px "Archivo Wide"'); } catch (e) {} }
+  if (document.fonts) { try { await document.fonts.load('900 48px "Clarus Serif"'); } catch (e) {} }
   const M = makeMaterials();
   const stages = seniorStages(M);
   const renderer = makeRenderer(canvas, Math.min(devicePixelRatio || 1, SMALL() ? 1.3 : 1.6));
@@ -452,7 +452,7 @@ export async function heroModel(canvas, { onReady } = {}) {
 
 /* ───────── campus cards: each model turns a full circle while its card is on screen ───────── */
 export async function campusLive(canvas, kind, { start = 0, speed = 1 } = {}) {
-  if (document.fonts) { try { await document.fonts.load('900 48px "Archivo Wide"'); } catch (e) {} }
+  if (document.fonts) { try { await document.fonts.load('900 48px "Clarus Serif"'); } catch (e) {} }
   const M = makeMaterials();
   const stages = kind === 'junior' ? juniorStages(M) : kind === 'peak' ? peakStages(M) : seniorStages(M);
   const renderer = makeRenderer(canvas, Math.min(devicePixelRatio || 1, SMALL() ? 1.25 : 1.5));

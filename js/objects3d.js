@@ -54,11 +54,11 @@ function spineLabel(title, num, open) {
   const x = c.getContext('2d');
   const ink = open ? '#E3B85A' : '#1C2338';
   x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '700 20px "Archivo Wide", "Arial Black", sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '4px';
+  x.font = '700 20px "Clarus Serif", Cambria, Georgia, serif'; if ('letterSpacing' in x) x.letterSpacing = '4px';
   x.fillText(num, 256, 30);
   const t = title.toUpperCase(); let size = 46;
-  x.font = `900 ${size}px "Archivo Wide", "Arial Black", sans-serif`;
-  while (x.measureText(t).width > 440 && size > 20) { size -= 2; x.font = `900 ${size}px "Archivo Wide", "Arial Black", sans-serif`; }
+  x.font = `900 ${size}px "Clarus Serif", Cambria, Georgia, serif`;
+  while (x.measureText(t).width > 440 && size > 20) { size -= 2; x.font = `900 ${size}px "Clarus Serif", Cambria, Georgia, serif`; }
   x.fillText(t, 256, 76);
   x.fillRect(150, 108, 212, 2);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; return tex;
@@ -68,11 +68,11 @@ function coverLabel(title, num, open) {
   const x = c.getContext('2d'), ink = open ? '#E3B85A' : '#7A5A2A';
   x.strokeStyle = ink; x.lineWidth = 4; x.strokeRect(22, 22, 596, 356); x.lineWidth = 1.5; x.strokeRect(36, 36, 568, 328);
   x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '700 30px "Archivo Wide", "Arial Black", sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '8px';
+  x.font = '700 30px "Clarus Serif", Cambria, Georgia, serif'; if ('letterSpacing' in x) x.letterSpacing = '8px';
   x.fillText(num, 320, 110);
   const t = title.toUpperCase(); let size = 78;
-  x.font = `900 ${size}px "Archivo Wide", "Arial Black", sans-serif`; if ('letterSpacing' in x) x.letterSpacing = '2px';
-  while (x.measureText(t).width > 520 && size > 30) { size -= 2; x.font = `900 ${size}px "Archivo Wide", "Arial Black", sans-serif`; }
+  x.font = `900 ${size}px "Clarus Serif", Cambria, Georgia, serif`; if ('letterSpacing' in x) x.letterSpacing = '2px';
+  while (x.measureText(t).width > 520 && size > 30) { size -= 2; x.font = `900 ${size}px "Clarus Serif", Cambria, Georgia, serif`; }
   x.fillText(t, 320, 205);
   x.fillRect(250, 285, 140, 3);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; return tex;
@@ -92,7 +92,7 @@ function volume(W, h, D, leather, pages, gilt, label, coverTex) {
 }
 
 export async function books(canvas, classes) {
-  if (document.fonts) { try { await document.fonts.load('900 40px "Archivo Wide"'); await document.fonts.load('700 20px "Archivo Wide"'); } catch (e) {} }
+  if (document.fonts) { try { await document.fonts.load('900 40px "Clarus Serif"'); await document.fonts.load('700 20px "Clarus Serif"'); } catch (e) {} }
   const scene = lightScene(null, { span: 7, key: [-6, 10, 8], env: .65 });
   const leather = {
     navy: std(0x1E2742, { roughness: .42, metalness: .05, envMapIntensity: 1.2 }),

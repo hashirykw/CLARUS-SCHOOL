@@ -1,6 +1,6 @@
 /* Hallmark · macrostructure: Scroll Journey (inner pages share the home page's system) · tone: classical ink + paper · anchor hue: crimson 20 / star gold 80
  * pages.css — About, Academics, Life at Clarus, Admissions, Contact, Portal, and the new home-page blocks.
- * Built on css/clarus.css: same tokens, paper & ink surfaces, torn edges, square slabs, Archivo Wide caps.
+ * Built on css/clarus.css: same tokens, paper & ink surfaces, torn edges, square slabs, Cambria-style (Caladea) caps.
  * Colours and fonts come only from the tokens in clarus.css. */
 
 /* ───────── tokens (on top of clarus.css) ───────── */
@@ -23,7 +23,7 @@
 .inline:hover{color:var(--crimson)}
 .ink .inline{text-decoration-color:var(--gold)}
 .ink .inline:hover{color:var(--gold)}
-.ph-note{margin-top:1.2rem;font:700 .62rem/1.3 var(--font-display);text-transform:uppercase;letter-spacing:.12em;color:var(--crimson)}
+.ph-note{margin-top:1.2rem;font:700 .62rem/1.3 var(--font-label);text-transform:uppercase;letter-spacing:.12em;color:var(--crimson)}
 .ph-note-ink{color:var(--gold)}
 .sec{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .sec.tear-t{padding-top:clamp(5rem,10vw,8rem)}
@@ -48,7 +48,7 @@
 .pg-ctas{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;margin-top:2rem}
 .pg-index{border-top:1.5px solid var(--ink);padding-top:.9rem}
 .pg-index .lbl{color:var(--ink-3);margin-bottom:.4rem}
-.pg-index a{display:flex;align-items:baseline;gap:.8rem;padding:.62rem 0;border-bottom:1px solid var(--rule);font:700 .74rem/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.08em;transition:color .2s,padding .3s var(--ease-out)}
+.pg-index a{display:flex;align-items:baseline;gap:.8rem;padding:.62rem 0;border-bottom:1px solid var(--rule);font:700 .74rem/1.1 var(--font-label);text-transform:uppercase;letter-spacing:.08em;transition:color .2s,padding .3s var(--ease-out)}
 .pg-index a:hover{color:var(--crimson);padding-left:.3rem}
 .pg-index b{font-size:.58rem;color:var(--crimson);letter-spacing:.1em}
 
@@ -57,12 +57,12 @@
 .story-head{display:flex;flex-direction:column;gap:0}
 .lex{position:relative;margin-top:clamp(2rem,4vw,3rem);padding:1.6rem 1.6rem 1.4rem;background:var(--paper-hi);border-left:4px solid var(--crimson);box-shadow:0 1px 0 var(--hair),0 26px 50px -34px var(--shadow);cursor:pointer;transition:transform .4s var(--ease-out)}
 .lex:hover{transform:translateY(-3px)}
-.lex::after{content:"+";position:absolute;right:1rem;top:1rem;font:700 1rem/1 var(--font-display);color:var(--crimson)}
+.lex::after{content:"+";position:absolute;right:1rem;top:1rem;font:700 1rem/1 var(--font-label);color:var(--crimson)}
 .lex-w{font:900 clamp(2.2rem,1.4rem + 2.4vw,3.4rem)/1 var(--font-display);text-transform:lowercase;letter-spacing:.01em}
 .lex-g{margin-top:.5rem;color:var(--ink-3)}
 .lex-m{margin-top:1rem;border-top:1.5px solid var(--ink);counter-reset:m}
 .lex-m li{counter-increment:m;display:flex;gap:.8rem;padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.98rem}
-.lex-m li::before{content:counter(m) ".";font:700 .7rem/1.6 var(--font-display);color:var(--crimson)}
+.lex-m li::before{content:counter(m) ".";font:700 .7rem/1.6 var(--font-label);color:var(--crimson)}
 .lex-n{margin-top:.9rem;font-size:1.45rem;color:var(--crimson);rotate:-2deg}
 .story-tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(1rem,2.4vw,2rem);margin-top:clamp(3.5rem,7vw,5.5rem);padding-top:2.2rem}
 .story-tl::before{content:"";position:absolute;left:0;right:0;top:.55rem;height:2px;background:linear-gradient(90deg,var(--crimson),var(--gold-deep) 70%,var(--rule))}
@@ -98,7 +98,7 @@
 .val:hover .val-ic{transform:translateY(-3px) rotate(-4deg)}
 .val-n{position:absolute;top:clamp(1.4rem,2.6vw,2.2rem);right:clamp(1.4rem,2.6vw,2.2rem);color:var(--ink-3)}
 .val h3{font-size:clamp(1.4rem,1rem + 1.2vw,2.1rem)}
-.val-t{font:700 .66rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.12em;color:var(--crimson)}
+.val-t{font:700 .66rem/1.2 var(--font-label);text-transform:uppercase;letter-spacing:.12em;color:var(--crimson)}
 .val p:last-child{color:var(--ink-2);font-size:.98rem;margin-top:.3rem}
 
 /* ───────── about: the Clarus Way ───────── */
@@ -124,7 +124,7 @@
 .ident-txt>p:not(.ident-tag){color:var(--ink-2);font-size:1.05rem}
 .ident-list{display:grid;gap:0;border-top:1.5px solid var(--ink)}
 .ident-list div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--rule)}
-.ident-list dt{font:700 .7rem/1.3 var(--font-display);text-transform:uppercase;letter-spacing:.1em}
+.ident-list dt{font:700 .7rem/1.3 var(--font-label);text-transform:uppercase;letter-spacing:.1em}
 .ident-list dd{color:var(--ink-2);font-size:.95rem}
 .symbols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);margin-top:clamp(3rem,6vw,5rem)}
 .symbols li{display:flex;flex-direction:column;gap:.5rem;padding-top:1.1rem;border-top:1.5px solid var(--ink)}
@@ -159,7 +159,7 @@
 .pl-room:hover rect,.pl-room:focus-visible rect{fill:var(--ink-hover)}
 .pl-room:focus-visible rect{stroke:var(--gold);stroke-width:3}
 .pl-room.on rect{fill:var(--gold-wash);stroke:var(--gold);stroke-width:3}
-.pl-lab{fill:var(--on-ink-2);font:700 13px/1 var(--font-display);text-transform:uppercase;letter-spacing:.06em;text-anchor:middle;pointer-events:none}
+.pl-lab{fill:var(--on-ink-2);font:700 13px/1 var(--font-label);text-transform:uppercase;letter-spacing:.06em;text-anchor:middle;pointer-events:none}
 .pl-room.on .pl-lab{fill:var(--on-ink)}
 .pl-exit-t{fill:var(--on-ink-3);font-size:11px}
 .plan-info{position:sticky;top:calc(var(--nav-h) + 1.5rem);padding:clamp(1.4rem,2.6vw,2rem);background:var(--paper-hi);color:var(--ink);border-top:6px solid var(--gold);min-height:16rem}
@@ -179,7 +179,7 @@
 .step-no{position:absolute;right:.2em;top:.12em;font:900 clamp(3.6rem,2.4rem + 3vw,5.4rem)/1 var(--font-display);color:transparent;-webkit-text-stroke:1.5px var(--rule);pointer-events:none}
 .step .lbl{position:relative;color:var(--ink-3);max-width:58%}
 .step h3{position:relative;font-size:clamp(1.6rem,1rem + 1.9vw,2.8rem);margin-top:2.2rem}
-.step-cls{position:relative;font:700 .78rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.1em;color:var(--crimson)}
+.step-cls{position:relative;font:700 .78rem/1 var(--font-label);text-transform:uppercase;letter-spacing:.1em;color:var(--crimson)}
 .step-d{position:relative;color:var(--ink-2);margin-bottom:1.2rem}
 .step-s{margin-top:auto;align-self:flex-start;padding:.45rem .6rem;border:1.5px solid var(--ink-3);color:var(--ink-3)!important}
 .step-s.is-open{border-color:var(--crimson);color:var(--crimson)!important}
@@ -245,7 +245,7 @@
 .dear-big{font:900 clamp(1.15rem,.85rem + 1.1vw,1.9rem)/1.15 var(--font-display);text-transform:uppercase;max-width:30ch}
 .dear-txt>p:not(.dear-big){color:var(--on-ink-2);font-size:1.05rem}
 .dear-acr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1.2rem;border-top:1px solid var(--rule-ink)}
-.dear-acr li{padding:1rem .2rem 0;font:700 .62rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--on-ink-2);min-width:0;overflow-wrap:anywhere}
+.dear-acr li{padding:1rem .2rem 0;font:700 .62rem/1.2 var(--font-label);text-transform:uppercase;letter-spacing:.08em;color:var(--on-ink-2);min-width:0;overflow-wrap:anywhere}
 .dear-acr b{display:block;font:900 clamp(2.6rem,1.6rem + 3vw,4.6rem)/.9 var(--font-display);color:var(--gold);margin-bottom:.5rem}
 
 /* ───────── life: houses ───────── */
@@ -259,7 +259,7 @@
 .hf-t{fill:var(--hc)}
 .house-n{color:var(--ink-3)}
 .house h3{font-size:clamp(1.6rem,1rem + 1.8vw,2.6rem)}
-.house-m{font:700 .7rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
+.house-m{font:700 .7rem/1 var(--font-label);text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
 .house p:last-child{color:var(--ink-2);font-size:.96rem}
 
 /* ───────── life: firefly ───────── */
@@ -311,7 +311,7 @@
 .faq details{border-bottom:1px solid var(--rule-ink)}
 .faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 0;cursor:pointer;list-style:none;font:900 clamp(.95rem,.8rem + .5vw,1.2rem)/1.15 var(--font-display);text-transform:uppercase;letter-spacing:-.003em}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:2rem;height:2rem;border:1.5px solid var(--on-ink-3);font:700 1rem/1 var(--font-display);color:var(--gold);transition:rotate .3s var(--ease-out),background .3s}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:2rem;height:2rem;border:1.5px solid var(--on-ink-3);font:700 1rem/1 var(--font-label);color:var(--gold);transition:rotate .3s var(--ease-out),background .3s}
 .faq details[open] summary::after{rotate:45deg;background:var(--gold-tint)}
 .faq summary:hover{color:var(--gold)}
 .faq details p{padding:0 3rem 1.3rem 0;color:var(--on-ink-2)}
@@ -343,7 +343,7 @@
 .portal-top .lbl{color:var(--ink-3)}
 .portal-list{border-top:1.5px solid var(--ink)}
 .portal-list li{display:flex;flex-direction:column;gap:.3rem;padding:.9rem 0;border-bottom:1px solid var(--rule)}
-.portal-list b{font:700 .74rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.08em}
+.portal-list b{font:700 .74rem/1.2 var(--font-label);text-transform:uppercase;letter-spacing:.08em}
 .portal-list span{color:var(--ink-2);font-size:.95rem}
 
 /* ───────── home: Clarus Steps + beyond the book ───────── */
@@ -356,7 +356,7 @@
 .beyond .sec-p{margin-top:1rem}
 .beyond .link{margin-top:1.6rem}
 .bey-progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-ink);border-left:1px solid var(--rule-ink)}
-.bey-progs li{display:flex;align-items:center;gap:.8rem;padding:1rem;border-right:1px solid var(--rule-ink);border-bottom:1px solid var(--rule-ink);font:700 .72rem/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.08em}
+.bey-progs li{display:flex;align-items:center;gap:.8rem;padding:1rem;border-right:1px solid var(--rule-ink);border-bottom:1px solid var(--rule-ink);font:700 .72rem/1.15 var(--font-label);text-transform:uppercase;letter-spacing:.08em}
 .bey-progs svg{width:1.8rem;height:1.8rem;flex:none;fill:none;stroke:var(--on-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .bey-progs svg .g{stroke:var(--gold)}
 .bey-logos{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
@@ -419,13 +419,13 @@
 .ident-logo figcaption{margin-top:clamp(1.2rem,3vw,2rem);padding-top:1rem;border-top:1px solid var(--rule)}
 .anat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.4rem;counter-reset:a}
 .anat li{display:flex;flex-direction:column;gap:.25rem;padding-left:1.7rem;position:relative;counter-increment:a}
-.anat li::before{content:counter(a);position:absolute;left:0;top:.05rem;display:grid;place-items:center;width:1.15rem;height:1.15rem;background:var(--ink);color:var(--paper-hi);font:700 .55rem/1 var(--font-display)}
-.anat b{font:700 .68rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.1em}
+.anat li::before{content:counter(a);position:absolute;left:0;top:.05rem;display:grid;place-items:center;width:1.15rem;height:1.15rem;background:var(--ink);color:var(--paper-hi);font:700 .55rem/1 var(--font-label)}
+.anat b{font:700 .68rem/1.2 var(--font-label);text-transform:uppercase;letter-spacing:.1em}
 .anat span{font-size:.86rem;line-height:1.4;color:var(--ink-2)}
 .depts{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:2rem;align-items:baseline;margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:1.3rem;border-top:1.5px solid var(--ink)}
 .depts .lbl{color:var(--ink-3)}
 .depts ul{display:flex;flex-wrap:wrap;gap:.6rem}
-.depts li{padding:.55rem .8rem;border:1px solid var(--rule);background:var(--paper-hi);font:700 .66rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.08em}
+.depts li{padding:.55rem .8rem;border:1px solid var(--rule);background:var(--paper-hi);font:700 .66rem/1 var(--font-label);text-transform:uppercase;letter-spacing:.08em}
 .assess{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;margin-top:clamp(2.5rem,5vw,3.5rem);padding:clamp(1.4rem,3vw,2.2rem);background:var(--paper-hi);border-left:4px solid var(--crimson)}
 .assess .lbl{color:var(--crimson)}
 .assess h3{font-size:clamp(1.15rem,.9rem + .8vw,1.7rem);margin-top:.6rem}
@@ -467,7 +467,7 @@
 
 /* ───────── pop-ups: every card opens one ───────── */
 .poppable{cursor:pointer;position:relative}
-.poppable:not(a):not(button)::after{content:"+";position:absolute;right:.9rem;bottom:.8rem;display:grid;place-items:center;width:1.7rem;height:1.7rem;border:1.5px solid currentColor;font:700 .9rem/1 var(--font-display);opacity:.28;transition:opacity .3s,rotate .4s var(--ease-out),background .3s,color .3s}
+.poppable:not(a):not(button)::after{content:"+";position:absolute;right:.9rem;bottom:.8rem;display:grid;place-items:center;width:1.7rem;height:1.7rem;border:1.5px solid currentColor;font:700 .9rem/1 var(--font-label);opacity:.28;transition:opacity .3s,rotate .4s var(--ease-out),background .3s,color .3s}
 .poppable:hover::after,.poppable:focus-visible::after{opacity:1;rotate:90deg}
 .paper .poppable:hover::after{color:var(--crimson)}
 .ink .poppable:hover::after{color:var(--gold)}
@@ -500,7 +500,7 @@ html.pop-open{overflow:hidden}
 .pop-ic .house-ff{width:3.6rem;height:3.6rem}
 .pop-img{flex:none;height:4.4rem;width:auto;padding:.35rem;background:var(--paper-hi);border-radius:4px}
 .pop-t{font-size:clamp(1.7rem,1rem + 2.4vw,2.8rem);line-height:.95;color:var(--on-ink)}
-.pop-sub{margin-top:.45rem;font:700 .7rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.12em;color:var(--on-ink-2)}
+.pop-sub{margin-top:.45rem;font:700 .7rem/1.2 var(--font-label);text-transform:uppercase;letter-spacing:.12em;color:var(--on-ink-2)}
 .pop-x{position:absolute;right:.9rem;top:.9rem;z-index:3;width:2.6rem;height:2.6rem;display:grid;place-items:center;border:1.5px solid var(--on-ink-3);color:var(--on-ink);background:transparent;transition:background .25s,color .25s,border-color .25s,rotate .4s var(--ease-out)}
 .pop-x span,.pop-x span::before{position:relative;display:block;width:1rem;height:2px;background:currentColor;rotate:45deg}
 .pop-x span::before{content:"";position:absolute;inset:0;rotate:90deg}
@@ -713,7 +713,7 @@ html.pop-open{overflow:hidden}
 .lg-img{display:grid;place-items:center;height:clamp(6.5rem,8vw,8rem);padding:1rem 1.2rem}
 .lg-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .lg-cap{display:flex;flex-direction:column;gap:.2rem;padding:.75rem .8rem .9rem;border-top:1px solid var(--card-line);background:var(--paper)}
-.lg-cap b{font:700 .66rem/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.1em}
+.lg-cap b{font:700 .66rem/1.2 var(--font-label);text-transform:uppercase;letter-spacing:.1em}
 .lg-cap small{font-size:.78rem;color:var(--ink-3)}
 .assoc-sub{display:block}
 .assoc-sub>.lbl{margin-bottom:1rem}
@@ -769,7 +769,7 @@ html.menu-open .nav,html.menu-open .nav.is-solid{background:var(--paper-hi);-web
 .menu-pop details[open]{padding-bottom:0}
 .menu-pop summary{display:grid;grid-template-columns:2.4rem minmax(0,1fr) 2.3rem;align-items:center;column-gap:.4rem;padding:1.05rem 0;font:inherit;text-transform:none;letter-spacing:0;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .menu-pop summary::after{content:none}
-.menu-pop summary small{font:700 .62rem/1 var(--font-display);letter-spacing:.12em;color:var(--crimson);align-self:start;padding-top:.32rem}
+.menu-pop summary small{font:700 .62rem/1 var(--font-label);letter-spacing:.12em;color:var(--crimson);align-self:start;padding-top:.32rem}
 .mp-t{display:flex;flex-direction:column;gap:.38rem;min-width:0}
 .mp-t b{font:900 1.12rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
 .mp-t em{font-style:normal;font-size:.8rem;line-height:1.2;color:var(--ink-3)}
@@ -944,3 +944,15 @@ html body .promise-way .pw{position:relative}
   .step a p:not(.step-s){font-size:.85rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
   .step-no{font-size:2.2rem}
 }
+
+/* ═════ TYPE (Dec 2026): set from the Clarus proposal PDF ═════
+   Headings: Cambria Bold in capitals with a little air between letters (Caladea here).
+   Statements (vision, mission, promise): Cambria regular. Text and small labels: Calibri (Carlito here). */
+h1,h2,h3,.h2,.pg-title{letter-spacing:.012em}
+.lbl{letter-spacing:.14em}
+.vm-card p,.promise-block,.lex .lex-d,.stage-head p.lead,.pg-hero p.lead{font-family:var(--font-display);font-weight:400}
+.vm-card p{font-size:1.06rem;line-height:1.55}
+/* long statements read like the proposal's mission text: Cambria regular, sentence case */
+.story-big,.msg-q p,.dear-big,.dear p.big{font-family:var(--font-display);font-weight:400;text-transform:none;letter-spacing:0;line-height:1.3}
+.story-big{font-size:clamp(1.35rem,1rem + 1.2vw,2rem)}
+.msg-q p{font-size:clamp(1.2rem,.95rem + .9vw,1.7rem)}

@@ -175,12 +175,12 @@ function open(d, from) {
   if (!dlg) build();
   render(d); opener = from || null;
   window.__lenis && window.__lenis.stop();
-  dlg.showModal(); document.documentElement.classList.add('pop-open');
+  dlg.showModal(); document.documentElement.classList.add('pop-open'); window.SFX && window.SFX.play('open');
   requestAnimationFrame(() => dlg.classList.add('on'));
 }
 function close(now) {
   if (!dlg || !dlg.open) return;
-  dlg.classList.remove('on');
+  dlg.classList.remove('on'); window.SFX && window.SFX.play('close');
   setTimeout(() => { dlg.close(); document.documentElement.classList.remove('pop-open'); window.__lenis && window.__lenis.start(); opener && opener.focus && opener.focus({ preventScroll: true }); }, now === true || REDUCE ? 0 : 260);
 }
 window.clarusPop = { open, close, MORE };
