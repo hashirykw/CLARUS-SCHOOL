@@ -180,25 +180,30 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-pop" aria-label="Open menu"><span class="lbl">Menu</span><i></i></button>
   </div>
   <i class="nav-prog" id="nav-prog" aria-hidden="true"></i>
-  <div class="menu-pop" id="menu-pop" hidden>
-    <nav aria-label="Menu">
-      <details><summary><small>01</small>About</summary>
-        <a href="/about#story">Our story</a><a href="/about#vision">Vision &amp; mission</a><a href="/about#values">Core values</a><a href="/about#way">The Clarus Way</a><a href="/about#identity">Our identity</a><a href="/about#leadership">Leadership &amp; faculty</a><a href="/about#campus">Our campus</a>
+  <div class="menu-pop" id="menu-pop" hidden data-lenis-prevent>
+    <div class="mp-head"><p class="lbl">Menu</p><p class="lbl mp-tag">Ignite curiosity · Illuminate possibilities</p></div>
+    <nav aria-label="Menu" class="mp-nav">
+      <details name="mp"><summary><small>01</small><span class="mp-t"><b>About</b><em>Story, values and people</em></span><i class="mp-ch" aria-hidden="true"></i></summary>
+        <ul class="mp-list"><li><a href="/about#story"><span>Our story</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/about#vision"><span>Vision &amp; mission</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/about#values"><span>Core values</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/about#way"><span>The Clarus Way</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/about#identity"><span>Our identity</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/about#leadership"><span>Leadership &amp; faculty</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/about#campus"><span>Our campus</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li></ul>
       </details>
-      <details><summary><small>02</small>Academics</summary>
-        <a href="/academics#steps">Clarus Steps</a><a href="/academics#eyes">Clarus EYES</a><a href="/academics#rise">Clarus Rise</a><a href="/academics#peak">Clarus Peak</a><a href="/academics#associations">Associations</a><a href="/junior">Clarus Junior in 3D</a>
+      <details name="mp"><summary><small>02</small><span class="mp-t"><b>Academics</b><em>EYES, Rise and Peak</em></span><i class="mp-ch" aria-hidden="true"></i></summary>
+        <ul class="mp-list"><li><a href="/academics#steps"><span>Clarus Steps</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/academics#eyes"><span>Clarus EYES</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/academics#rise"><span>Clarus Rise</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/academics#peak"><span>Clarus Peak</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/academics#associations"><span>Associations</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/junior"><span>Clarus Junior in 3D</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li></ul>
       </details>
-      <details><summary><small>03</small>Life at Clarus</summary>
-        <a href="/life#programs">Programs</a><a href="/life#clubs">Clubs &amp; societies</a><a href="/life#dear">DEAR Time</a><a href="/life#houses">The four houses</a><a href="/life#firefly">Our mascot</a><a href="/life#events">Events</a><a href="/#uniform">Uniform</a>
+      <details name="mp"><summary><small>03</small><span class="mp-t"><b>Life at Clarus</b><em>Programs, houses and events</em></span><i class="mp-ch" aria-hidden="true"></i></summary>
+        <ul class="mp-list"><li><a href="/life#programs"><span>Programs</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/life#clubs"><span>Clubs &amp; societies</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/life#dear"><span>DEAR Time</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/life#houses"><span>The four houses</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/life#firefly"><span>Our mascot</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/life#events"><span>Events</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/#uniform"><span>Uniform</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li></ul>
       </details>
-      <details><summary><small>04</small>Admissions</summary>
-        <a href="/admissions#process">How to join</a><a href="/admissions#documents">Policy &amp; documents</a><a href="/admissions#visit">Book a visit</a><a href="/admissions#faq">Questions parents ask</a>
+      <details name="mp"><summary><small>04</small><span class="mp-t"><b>Admissions</b><em>Join, visit and documents</em></span><i class="mp-ch" aria-hidden="true"></i></summary>
+        <ul class="mp-list"><li><a href="/admissions#process"><span>How to join</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/admissions#documents"><span>Policy &amp; documents</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/admissions#visit"><span>Book a visit</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/admissions#faq"><span>Questions parents ask</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li></ul>
       </details>
-      <details><summary><small>05</small>Contact</summary>
-        <a href="/contact#reach">Get in touch</a><a href="/contact#careers">Careers</a><a href="/portal">Parent portal</a>
+      <details name="mp"><summary><small>05</small><span class="mp-t"><b>Contact</b><em>Reach us and careers</em></span><i class="mp-ch" aria-hidden="true"></i></summary>
+        <ul class="mp-list"><li><a href="/contact#reach"><span>Get in touch</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/contact#careers"><span>Careers</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li><li><a href="/portal"><span>Parent portal</span><svg class="mp-arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li></ul>
       </details>
     </nav>
-    <a class="btn btn-wide" href="/admissions#visit">Book a visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <div class="mp-foot">
+      <a class="btn btn-wide" href="/admissions#visit">Book a visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <div class="mp-row"><a class="link" href="/portal">Parent portal</a><a class="link" href="/contact#reach">Get in touch</a></div>
+      <p class="lbl mp-motto">Learn anywhere, succeed everywhere</p>
+    </div>
   </div>
 </header>
 

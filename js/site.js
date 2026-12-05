@@ -134,14 +134,21 @@ function openMenu() {
   pop.hidden = false; requestAnimationFrame(() => pop.classList.add('open'));
   menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.setAttribute('aria-label', 'Close menu');
   root.classList.add('menu-open'); nav.classList.remove('is-hidden');
+  lenis() && lenis().stop();
 }
 function closeMenu() {
   if (!pop || pop.hidden) return;
   pop.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu');
-  root.classList.remove('menu-open');
+  root.classList.remove('menu-open'); lenis() && lenis().start();
   setTimeout(() => { if (!pop.classList.contains('open')) pop.hidden = true; }, 320);
 }
 window.closeMenu = closeMenu;
+/* one group open at a time in the phone menu (the name attribute does this in new browsers) */
+pop && $$('details', pop).forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) $$('details', pop).forEach(o => { if (o !== d) o.open = false; });
+}));
+/* open the group for the page you are on */
+pop && $$('details', pop).forEach(d => { if ($$('a', d).some(a => a.pathname.replace(/\.html$/, '').replace(/\/$/, '') === location.pathname.replace(/\.html$/, '').replace(/\/$/, '') && location.pathname.length > 1)) d.open = true; });
 menuBtn && menuBtn.addEventListener('click', e => { e.stopPropagation(); pop.hidden ? openMenu() : closeMenu(); });
 document.addEventListener('click', e => { if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== menuBtn) closeMenu(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeChat(); } });

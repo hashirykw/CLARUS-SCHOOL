@@ -110,3 +110,11 @@ Main page photos (`classroom-sun`, `books-light`, `junior-room`, `hallway`, `pen
 - The logo's star is an eight-point compass star (src/defs.html), replacing the long-armed four-point star.
 - Sounds play only after the visitor's first tap, and can be switched off from the side controls.
 - Vendors are local: Three.js r187 (minified to `vendor/three/three.min.js`), GSAP 3.15, Lenis 1.3. Fonts are self-hosted: Cinzel (logo wordmark), Playfair Display (headings) and Poppins (text), plus Jost for the 3D labels on the junior page. Clarus Junior shares the main page's nav, buttons and footer (`js/chrome.js`) and is built from `src/junior.template.html` by `python3 src/build.py`.
+
+### Phone pass (Dec 2026)
+| What | Where |
+|---|---|
+| Phone menu: a compact solid panel, one group open at a time | `src/nav.html` (`.menu-pop`), styles at the end of `css/pages.css` |
+| Embedded cards (transparent, hairlines fade at the sides): Clarus Way strip, approach, process, symbols, class lists | `css/pages.css`, "embedded cards" |
+| Compact cards on phones: two to a row, text cut to three lines, full detail in the pop-up | `css/pages.css`, "compact cards on phones" |
+| Recognised standards: three logo cards in one row on phones | `css/pages.css` + `.abbr` in `src/academics.template.html` |
