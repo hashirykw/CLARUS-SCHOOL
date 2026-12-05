@@ -6,6 +6,12 @@ Two pages, one feel: both scroll through a continuous 3D world with smooth scrol
 
 | Page | What it is |
 | --- | --- |
+| `about.html` | About: story, vision & mission (with the 7 commitments), six core values, the Clarus Way, identity (logo piece by piece, tagline, firefly, houses), brand promise, leadership chain + team cards, how the school runs, and the interactive ground-floor plan. |
+| `academics.html` | Clarus Steps: EYES (Montessori–KG), Rise (Class I–V), Peak (Class VI–O Levels), how we teach + assessment, associations (Cambridge, AKU-EB, Jolly Phonics) and robotics kits (LEGO, VEX). |
+| `life.html` | Programs (Robotics, Life Skills, Music, DEAR Time, Sports, Art, Montessori), clubs & societies, DEAR Time, the four houses, the firefly mascot, the year at Clarus. |
+| `admissions.html` | Five steps, admission policy, documents to bring, downloads (coming soon), visit form, FAQ. No fees and no age limits, on purpose. |
+| `contact.html` | WhatsApp, phone, email, campus, careers (open roles). |
+| `portal.html` | Parent & student portal: what families will see, opening with term one. |
 | `index.html` | The main school site, in the paper-and-ink style: torn-paper opening (logo draws itself, star lands, counter to 100, the sheet tears open) → hero with the full-width CLARUS word and a framed photo → class staircase with a climbing star → Junior and Senior campuses → uniform → Clarus Junior, principal, teachers, school life, admissions, footer. |
 | `junior.html` | Clarus Junior: the playful 3D walk through Nursery, KG, Class 1 and Class 2. |
 
@@ -21,8 +27,18 @@ Open http://localhost:8000. On Vercel it works as-is: static files, no build on 
 
 ## Editing
 
+The site structure follows the Academus School website (menus, sections, admissions path, life at school), in Clarus's own paper-and-ink design.
+
 | What | Where |
 | --- | --- |
+| School phone, WhatsApp, email, address, hours, map link | `js/school.js` (every page reads it; empty values show "To be announced" and hide their buttons) |
+| House names, meanings and colours | `houses` in `js/school.js` |
+| Inner pages (About, Academics, Life, Admissions, Contact, Portal) | `src/<page>.template.html`, then `python3 src/build.py` |
+| Inner page titles and descriptions | `META` in `src/build.py` |
+| Inner page styles | `css/pages.css` (tokens at the top, on top of `css/clarus.css`) |
+| Inner page behaviour (smooth scroll, reveals, houses, floor plan, visit form) | `js/pages.js` (the plan's rooms are in `ROOMS`) |
+| Navbar dropdowns | `src/nav.html` (desktop panels + the phone menu's folding groups) |
+| Partner logos | `assets/partners/` (Cambridge, AKU-EB, Jolly Phonics, LEGO education, VEX Robotics), shown on white tiles |
 | Class names and wording on the main page | `CLASSES` at the top of `js/clarus.js` |
 | Campus names, classes, address, hours, map links | `CAMPUSES` at the top of `js/clarus.js` (empty address/hours show "To be announced") |
 | School WhatsApp number for the visit form | `WHATSAPP` at the top of `js/clarus.js` |
@@ -38,7 +54,11 @@ Open http://localhost:8000. On Vercel it works as-is: static files, no build on 
 
 ## Logo
 
-The mark (book pages + four-point star) is re-drawn as a vector from the sample logo (19 Nov 2026), so it is crisp at any size and the pages can animate separately. Files: `assets/clarus-mark.svg`, `assets/favicon.svg`. If the final logo changes, replace the four page shapes `cb1`–`cb4` in `src/defs.html` and the star points in `js/home.js`, then rebuild.
+The final logo (5 Dec 2026: the C rising from open book pages, the gold star inside it, THE CLARUS SCHOOL with the dotted A) is traced to vectors:
+- `assets/clarus-logo.svg`: the full colour logo with its tagline line (used in About → Our identity)
+- `assets/clarus-mark.svg`, `assets/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/icon-*.png`: the mark
+- `src/defs.html`: `clp1`–`clp5` (the mark's parts, drawn one by one in the opening), `cl-star`, `cl-word` (the wordmark used in the navbar and footer) and the `cmark` symbol used everywhere.
+The older shapes (`cb1`–`cb4`, `cstar`) stay in `defs.html` because the decorative compass stars and 3D models still use them.
 
 ## Placeholders still to replace
 
@@ -46,7 +66,13 @@ The mark (book pages + four-point star) is re-drawn as a vector from the sample 
 - WhatsApp number for the form (until then it says online booking opens soon)
 - Principal's photo, name and message (`src/index.template.html`, section `.msg`, marked PLACEHOLDER)
 - Teachers' names, photos and classes (section `.staff`)
-- Fee schedule figures (section `.fees`, shows "To be announced")
+- School contact details: `js/school.js`
+- Leadership names and photos, Hira's title (About → Leadership)
+- The school's own founding story (About → Our story)
+- Clubs' names, assessment policy, admission policy and document list (marked "Placeholder" on the pages)
+- Prospectus and registration form downloads (Admissions, "Coming soon")
+- Clarus Peak: confirm the exact classes (shown as Class VI to O Levels)
+- Fees and age limits are deliberately left off the website
 - Event dates (section `.life`, shows "Date to be announced")
 - Footer: campus address and school hours
 - Clarus Junior: the four number tiles (00)

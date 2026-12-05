@@ -1,32 +1,121 @@
-<!-- shared navbar: the same bar on every page (built in by src/build.py) -->
-<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="14 6 465 398"><use href="#cmark"/></svg><span class="lbl">Clarus School</span></div>
+<!-- shared navbar: the same bar on every page (built in by src/build.py).
+     Desktop: five dropdowns, modelled on a full school site (About, Academics, Life, Admissions, Contact).
+     Phones: the Menu button opens the same links grouped in folding sections. -->
+<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="14 6 465 398"><use href="#cmark"/></svg><span class="lbl">The Clarus School</span></div>
 <header class="nav" id="nav">
-  <a class="brand" href="/" aria-label="Clarus School, home">
+  <a class="brand" href="/" aria-label="The Clarus School, home">
     <svg class="brand-mark" viewBox="14 6 465 398" aria-hidden="true"><use href="#cmark"/></svg>
-    <span class="brand-word">Clarus<small>School</small></span>
+    <svg class="brand-type" viewBox="50 668 1198 94" aria-hidden="true"><use href="#cl-word"/></svg>
   </a>
   <nav class="links" aria-label="Main">
-    <a href="/#classes" data-sec="classes">Classes</a>
-    <a href="/#campuses" data-sec="campuses">Campuses</a>
-    <a href="/#uniform" data-sec="uniform">Uniform</a>
-    <a href="/#life" data-sec="life">School life</a>
-    <a href="/junior" data-page="junior">Clarus Junior</a>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-about" data-page="about">About<i aria-hidden="true"></i></button>
+      <div class="dd-panel" id="dd-about">
+        <div class="dd-intro">
+          <p class="lbl">About Clarus</p>
+          <p class="dd-line">Every child carries an inner spark.</p>
+          <a class="link" href="/about">Read our story</a>
+        </div>
+        <ul class="dd-list">
+          <li><a href="/about#story"><b>Our story</b><span>Why Clarus began</span></a></li>
+          <li><a href="/about#vision"><b>Vision &amp; mission</b><span>What we are here to do</span></a></li>
+          <li><a href="/about#values"><b>Core values</b><span>Six ideas we teach by</span></a></li>
+          <li><a href="/about#way"><b>The Clarus Way</b><span>Spark, discover, illuminate, shine</span></a></li>
+          <li><a href="/about#identity"><b>Our identity</b><span>The logo, the tagline, the firefly</span></a></li>
+          <li><a href="/about#leadership"><b>Leadership &amp; faculty</b><span>The people behind Clarus</span></a></li>
+          <li><a href="/about#campus"><b>Our campus</b><span>A walk through the building</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-acad" data-page="academics">Academics<i aria-hidden="true"></i></button>
+      <div class="dd-panel" id="dd-acad">
+        <div class="dd-intro">
+          <p class="lbl">Clarus Steps</p>
+          <p class="dd-line">Three steps, one journey, from Montessori to O Levels.</p>
+          <a class="link" href="/academics">See the steps</a>
+        </div>
+        <ul class="dd-list">
+          <li><a href="/academics#eyes"><b>Clarus EYES</b><span>Montessori to KG</span></a></li>
+          <li><a href="/academics#rise"><b>Clarus Rise</b><span>Class I to V</span></a></li>
+          <li><a href="/academics#peak"><b>Clarus Peak</b><span>Class VI to O Levels</span></a></li>
+          <li><a href="/academics#approach"><b>How we teach</b><span>Learning that makes sense</span></a></li>
+          <li><a href="/academics#associations"><b>Associations</b><span>Cambridge, AKU-EB, Jolly Phonics</span></a></li>
+          <li><a href="/junior" data-page="junior"><b>Clarus Junior in 3D</b><span>Walk the early-years rooms</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-life" data-page="life">Life at Clarus<i aria-hidden="true"></i></button>
+      <div class="dd-panel" id="dd-life">
+        <div class="dd-intro">
+          <p class="lbl">Beyond the book</p>
+          <p class="dd-line">Robotics, music, reading time, sport and the four houses.</p>
+          <a class="link" href="/life">Explore school life</a>
+        </div>
+        <ul class="dd-list">
+          <li><a href="/life#programs"><b>Programs</b><span>Robotics, life skills, music, art</span></a></li>
+          <li><a href="/life#clubs"><b>Clubs &amp; societies</b><span>Stage, STEAM, readers, Clarus Cares</span></a></li>
+          <li><a href="/life#dear"><b>DEAR Time</b><span>Drop everything and read</span></a></li>
+          <li><a href="/life#houses"><b>The four houses</b><span>Luma, Nova, Sophia, Solar</span></a></li>
+          <li><a href="/life#firefly"><b>Our mascot</b><span>The Clarus firefly</span></a></li>
+          <li><a href="/life#events"><b>The year at Clarus</b><span>Events, days and celebrations</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-adm" data-page="admissions">Admissions<i aria-hidden="true"></i></button>
+      <div class="dd-panel" id="dd-adm">
+        <div class="dd-intro">
+          <p class="lbl">Admissions 2026</p>
+          <p class="dd-line">Come and see the school before you decide.</p>
+          <a class="link" href="/admissions#visit">Book a visit</a>
+        </div>
+        <ul class="dd-list">
+          <li><a href="/admissions#process"><b>How to join</b><span>Five simple steps</span></a></li>
+          <li><a href="/admissions#documents"><b>Policy &amp; documents</b><span>What to bring</span></a></li>
+          <li><a href="/admissions#visit"><b>Book a visit</b><span>The school calls you back</span></a></li>
+          <li><a href="/about#campus"><b>Campus tour</b><span>See the rooms first</span></a></li>
+          <li><a href="/#uniform"><b>Uniform</b><span>Four colours, one uniform</span></a></li>
+          <li><a href="/admissions#faq"><b>Questions parents ask</b><span>Straight answers</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-contact" data-page="contact">Contact<i aria-hidden="true"></i></button>
+      <div class="dd-panel dd-panel-sm" id="dd-contact">
+        <ul class="dd-list">
+          <li><a href="/contact#reach"><b>Get in touch</b><span>Phone, WhatsApp, address</span></a></li>
+          <li><a href="/contact#careers"><b>Careers</b><span>Join the founding team</span></a></li>
+          <li><a href="/portal" data-page="portal"><b>Parent portal</b><span>Opens with the first term</span></a></li>
+        </ul>
+      </div>
+    </div>
   </nav>
   <div class="nav-end">
-    <p class="lbl nav-open"><i class="live"></i>Admissions open</p>
-    <a class="btn nav-cta" href="/#admissions">Book a visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="lbl nav-portal" href="/portal" data-page="portal">Portal</a>
+    <a class="btn nav-cta" href="/admissions#visit">Book a visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-pop" aria-label="Open menu"><span class="lbl">Menu</span><i></i></button>
   </div>
   <i class="nav-prog" id="nav-prog" aria-hidden="true"></i>
   <div class="menu-pop" id="menu-pop" hidden>
     <nav aria-label="Menu">
-      <a href="/#classes"><small>01</small>Classes</a>
-      <a href="/#campuses"><small>02</small>Campuses</a>
-      <a href="/#uniform"><small>03</small>Uniform</a>
-      <a href="/#life"><small>04</small>School life</a>
-      <a href="/#admissions"><small>05</small>Admissions</a>
-      <a href="/junior" data-page="junior"><small>06</small>Clarus Junior</a>
+      <details><summary><small>01</small>About</summary>
+        <a href="/about#story">Our story</a><a href="/about#vision">Vision &amp; mission</a><a href="/about#values">Core values</a><a href="/about#way">The Clarus Way</a><a href="/about#identity">Our identity</a><a href="/about#leadership">Leadership &amp; faculty</a><a href="/about#campus">Our campus</a>
+      </details>
+      <details><summary><small>02</small>Academics</summary>
+        <a href="/academics#steps">Clarus Steps</a><a href="/academics#eyes">Clarus EYES</a><a href="/academics#rise">Clarus Rise</a><a href="/academics#peak">Clarus Peak</a><a href="/academics#associations">Associations</a><a href="/junior">Clarus Junior in 3D</a>
+      </details>
+      <details><summary><small>03</small>Life at Clarus</summary>
+        <a href="/life#programs">Programs</a><a href="/life#clubs">Clubs &amp; societies</a><a href="/life#dear">DEAR Time</a><a href="/life#houses">The four houses</a><a href="/life#firefly">Our mascot</a><a href="/life#events">Events</a><a href="/#uniform">Uniform</a>
+      </details>
+      <details><summary><small>04</small>Admissions</summary>
+        <a href="/admissions#process">How to join</a><a href="/admissions#documents">Policy &amp; documents</a><a href="/admissions#visit">Book a visit</a><a href="/admissions#faq">Questions parents ask</a>
+      </details>
+      <details><summary><small>05</small>Contact</summary>
+        <a href="/contact#reach">Get in touch</a><a href="/contact#careers">Careers</a><a href="/portal">Parent portal</a>
+      </details>
     </nav>
-    <a class="btn btn-wide" href="/#admissions">Book a visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="btn btn-wide" href="/admissions#visit">Book a visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
 </header>

@@ -1,1 +1,23 @@
-[{"date":"2026-11-19","macrostructure":"Scroll Journey (continuous 3D, sticky chapters)","theme":"custom","theme_axes":"light+dark / classical-serif / warm-brass","vibe":"classical ink, brass, ivory, glass","enrichment":"3D world (Three.js)","nav":"N5 floating pill","footer":"Ft5 statement","brief":"Clarus School main site"}]
+[
+{
+"date": "2026-12-05",
+"macrostructure": "Scroll Journey (inner pages share the home system)",
+"theme": "custom",
+"theme_axes": "light+dark / wide-grotesk caps / crimson + gold",
+"enrichment": "interactive floor plan (hand-built SVG)",
+"nav": "N11 mega-menu",
+"footer": "Ft5 statement",
+"brief": "Clarus School: About, Academics, Life, Admissions, Contact, Portal, modelled on the Academus site structure"
+},
+{
+"date": "2026-11-19",
+"macrostructure": "Scroll Journey (continuous 3D, sticky chapters)",
+"theme": "custom",
+"theme_axes": "light+dark / classical-serif / warm-brass",
+"vibe": "classical ink, brass, ivory, glass",
+"enrichment": "3D world (Three.js)",
+"nav": "N5 floating pill",
+"footer": "Ft5 statement",
+"brief": "Clarus School main site"
+}
+]

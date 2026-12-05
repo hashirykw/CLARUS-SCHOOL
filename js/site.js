@@ -21,6 +21,8 @@ document.addEventListener('click', e => {
   let h = a.getAttribute('href');
   if (h === '/' && PAGE === 'home') { e.preventDefault(); closeMenu(); scrollToEl(body); return; }
   if (h.startsWith('/#') && PAGE === 'home') h = h.slice(1);
+  const m = h.match(/^\/([a-z]+)(#.+)$/);                      // /about#story while already on /about
+  if (m && m[1] === PAGE) h = m[2];
   if (!h.startsWith('#') || h.length < 2) return;
   const el = $(h); if (!el) return;
   e.preventDefault(); closeMenu();
@@ -65,8 +67,10 @@ const otherPage = a => {
   if (a.target === '_blank' || a.hasAttribute('download')) return false;
   const u = new URL(a.href, location.href);
   if (u.origin !== location.origin) return false;
-  const to = /\/junior(\.html)?$/.test(u.pathname) ? 'junior' : (u.pathname === '/' || u.pathname.endsWith('/index.html')) ? 'home' : null;
-  return to && to !== PAGE;
+  const p = u.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+  const to = (p === '' || p === '/index') ? 'home' : p.slice(1);
+  if (!/^[a-z]+$/.test(to) || /\.(pdf|jpg|png|webp|svg|zip)$/i.test(u.pathname)) return false;
+  return to !== PAGE;
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
@@ -78,6 +82,24 @@ document.addEventListener('click', e => {
 }, true);
 addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving'); });
 if (root.classList.contains('arrive')) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('arrived')));
+
+/* ═════════ desktop dropdowns: hover or focus opens; a tap or click toggles; Escape closes ═════════ */
+const dds = $$('.dd');
+const shut = (except) => dds.forEach(d => { if (d !== except) { d.classList.remove('open'); $('.dd-btn', d).setAttribute('aria-expanded', 'false'); } });
+dds.forEach(d => {
+  const b = $('.dd-btn', d);
+  b.addEventListener('click', e => { e.stopPropagation(); const on = !d.classList.contains('open'); shut(d); d.classList.toggle('open', on); b.setAttribute('aria-expanded', String(on)); });
+  d.addEventListener('mouseenter', () => b.setAttribute('aria-expanded', 'true'));
+  d.addEventListener('mouseleave', () => { if (!d.classList.contains('open')) b.setAttribute('aria-expanded', 'false'); });
+  d.addEventListener('focusout', e => { if (!d.contains(e.relatedTarget)) { d.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+  $$('a', d).forEach(a => a.addEventListener('click', () => { shut(); d.blur && document.activeElement && document.activeElement.blur(); }));
+});
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) shut(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && dds.some(d => d.classList.contains('open'))) { const o = dds.find(d => d.classList.contains('open')); shut(); $('.dd-btn', o).focus(); } });
+
+/* ═════════ school details from js/school.js (address in the footer, etc.) ═════════ */
+const S = window.CLARUS || {};
+$$('[data-school]').forEach(el => { const v = S[el.dataset.school]; if (v) el.textContent = v; });
 
 /* ═════════ dropdown menu (a small panel, never full screen) ═════════ */
 const menuBtn = $('#menu-btn'), pop = $('#menu-pop');
@@ -99,18 +121,18 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeC
 addEventListener('resize', () => { if (innerWidth > 1080) closeMenu(); });
 
 /* ═════════ chat assistant ═════════ */
-const BOOK = { label: 'Book a visit', href: '/#admissions' };
+const BOOK = { label: 'Book a visit', href: '/admissions#visit' };
 const KB = [
   { k: ['salam', 'assalam', 'aoa', 'hello', 'hi', 'hey', 'salaam', 'good morning', 'good evening'],
-    a: 'Wa Alaikum Assalam! I can help with admissions, classes, fees, campuses, the uniform and school life. What would you like to know?' },
+    a: 'Wa Alaikum Assalam! I can help with admissions, classes, campuses, programs, the uniform and school life. What would you like to know?' },
   { k: ['admission', 'admissions', 'enrol', 'enroll', 'register', 'registration', 'apply', 'seat', 'join'],
-    a: 'Admissions for 2026 are open for Nursery, KG, Class 1 and Class 2. Book a visit with the short form and the school will call you back to arrange it.', l: BOOK },
+    a: 'Admissions for 2026 are open for Nursery, KG, Class 1 and Class 2. Book a visit with the short form and the school will call you back to arrange it.', l: { label: 'How to join', href: '/admissions#process' } },
   { k: ['fee', 'fees', 'cost', 'charges', 'price', 'monthly', 'tuition', 'kitni', 'paisay'],
-    a: 'The fee schedule has not been announced yet. The school will share it with families before admissions close, and can go through it with you on your visit.', l: BOOK },
+    a: 'Fee details are shared directly with each family. Book a visit and the school will go through everything with you.', l: BOOK },
   { k: ['class', 'classes', 'grade', 'nursery', 'kg', 'matric', 'prep', 'level'],
-    a: 'This year Clarus opens Nursery, KG, Class 1 and Class 2. After that a new class opens every year, all the way to Matric.', l: { label: 'See the classes', href: '/#classes' } },
+    a: 'Clarus grows in three steps: Clarus EYES (Montessori to KG), Clarus Rise (Class I to V) and Clarus Peak (Class VI to O Levels). This year Nursery, KG, Class 1 and Class 2 open, and a new class opens every year after.', l: { label: 'See the steps', href: '/academics' } },
   { k: ['age', 'old', 'years old', 'eligib'],
-    a: 'The school will confirm the age for each class when you visit. Leave your details and they will call you back.', l: BOOK },
+    a: 'The school will talk you through the right class for your child on your visit. Leave your details and they will call you back.', l: BOOK },
   { k: ['campus', 'campuses', 'location', 'address', 'where', 'branch', 'located'],
     a: 'Clarus has a Junior Campus (Nursery and KG) and a Senior Campus (Class 1 onwards). The addresses will be announced soon.', l: { label: 'See the campuses', href: '/#campuses' } },
   { k: ['time', 'timing', 'timings', 'hours', 'schedule', 'start', 'off', 'chutti'],
@@ -118,19 +140,27 @@ const KB = [
   { k: ['uniform', 'dress', 'shirt', 'polo', 'jeans', 'denim', 'shoes', 'trainers'],
     a: 'The Clarus uniform is a polo with a striped collar and cuffs and the Clarus mark on the chest, in navy, sky blue, red or yellow, worn with blue drawstring denim and white trainers.', l: { label: 'See the uniform', href: '/#uniform' } },
   { k: ['event', 'events', 'sports', 'science', 'show', 'colour', 'color', 'function', 'activities'],
-    a: 'Events planned for the first year: Science Week, Sports Day, the Annual Show and Colour Day. Dates will be shared with families.', l: { label: 'See school life', href: '/#life' } },
+    a: 'Events planned for the first year: Science Week, Sports Day, the Annual Show and Colour Day. Dates will be shared with families.', l: { label: 'See school life', href: '/life#events' } },
   { k: ['contact', 'phone', 'number', 'whatsapp', 'call', 'email', 'reach'],
-    a: 'The school\'s contact number will be added here soon. Until then, leave your number in the visit form and the school will call you.', l: BOOK },
+    a: 'The school\'s contact details will be added here soon. Until then, leave your number in the visit form and the school will call you.', l: { label: 'Contact page', href: '/contact' } },
   { k: ['teacher', 'teachers', 'staff', 'principal', 'faculty'],
-    a: 'The principal and class teachers will be introduced on the website soon.' },
+    a: 'The leadership team and class teachers will be introduced on the website soon.', l: { label: 'Leadership', href: '/about#leadership' } },
   { k: ['junior', '3d', 'walk', 'tour', 'virtual'],
     a: 'You can walk through the early-years classrooms in 3D on the Clarus Junior page.', l: { label: 'Open the walk', href: '/junior' } },
   { k: ['transport', 'van', 'bus', 'pick', 'drop'],
     a: 'Transport has not been announced yet. Ask the school about it when they call you back.' },
+  { k: ['robotics', 'robot', 'lego', 'vex', 'music', 'life skills', 'dear', 'reading', 'art', 'program', 'programs', 'clubs'],
+    a: 'Beyond the classroom, Clarus offers Robotics (with LEGO and VEX kits), Life Skills, Music, DEAR Time (drop everything and read), Sports and Art.', l: { label: 'See the programs', href: '/life#programs' } },
+  { k: ['cambridge', 'aga khan', 'aku', 'board', 'curriculum', 'syllabus', 'jolly', 'phonics', 'montessori', 'o level', 'olevel'],
+    a: 'Clarus is associated with Cambridge, the Aga Khan University Examination Board and Jolly Phonics. The early years follow a Montessori approach.', l: { label: 'Academics', href: '/academics#associations' } },
+  { k: ['house', 'houses', 'luma', 'nova', 'sophia', 'solar', 'firefly', 'mascot', 'jugnu'],
+    a: 'Every child joins one of four houses: Luma, Nova, Sophia or Solar. The school mascot is the firefly, the spark of curiosity.', l: { label: 'The houses', href: '/life#houses' } },
+  { k: ['job', 'jobs', 'career', 'careers', 'vacancy', 'hiring', 'teach here', 'cv'],
+    a: 'Clarus is building its founding team of teachers and staff. See the open roles on the careers section.', l: { label: 'Careers', href: '/contact#careers' } },
   { k: ['thank', 'thanks', 'shukriya', 'jazak'],
     a: 'You\'re welcome! Anything else about Clarus?' },
 ];
-const QUICK = ['Admissions', 'Fees', 'Classes', 'Campuses', 'Uniform', 'Timings'];
+const QUICK = ['Admissions', 'Classes', 'Programs', 'Houses', 'Campuses', 'Uniform'];
 const chatBtn = $('#chat-btn'), chatPop = $('#chat-pop'), log = $('#chat-log'), form = $('#chat-form'), input = $('#chat-in'), quick = $('#chat-quick');
 
 function answer(q) {
@@ -163,7 +193,7 @@ function openChat() {
   chatBtn.setAttribute('aria-expanded', 'true'); root.classList.add('chat-open');
   if (!greeted) {
     greeted = true;
-    bubble('Assalam o Alaikum! I\'m the Clarus help desk. Ask me anything about admissions, classes, fees, campuses or the uniform.', 'bot');
+    bubble('Assalam o Alaikum! I\'m the Clarus help desk. Ask me anything about admissions, classes, programs, campuses or the uniform.', 'bot');
     quick.innerHTML = QUICK.map(x => `<button type="button">${x}</button>`).join('');
   }
   setTimeout(() => input.focus({ preventScroll: true }), 250);

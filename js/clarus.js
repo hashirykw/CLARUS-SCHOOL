@@ -9,18 +9,18 @@ const CLASSES = [
   { title: 'KG',          open: true,  text: 'Letters, numbers, first stories.' },
   { title: 'Class 1',     open: true,  text: 'Reading and writing with confidence.' },
   { title: 'Class 2',     open: true,  text: 'Thinking, speaking, sharing ideas.' },
-  { title: 'Classes 3–5', open: false, text: 'Opening year by year.' },
-  { title: 'Classes 6–8', open: false, text: 'Opening year by year.' },
-  { title: 'Matric',      open: false, text: 'Where the staircase leads.' },
+  { title: 'Classes 3–5', open: false, text: 'Clarus Rise, opening year by year.' },
+  { title: 'Classes 6–8', open: false, text: 'Clarus Peak, opening year by year.' },
+  { title: 'O Levels', open: false, text: 'O Levels and Matric: where the staircase leads.' },
 ];
 // PLACEHOLDER campuses: fill in real details. Empty address/hours show "To be announced"; an empty map hides Directions.
 const CAMPUSES = [
   { id: 'jr', name: 'Junior Campus', mark: 'Junior', classes: 'Nursery and KG', status: 'Open', address: '', hours: '', map: '',
     photo: 'assets/photos/junior-room.webp', w: 1400, h: 934, alt: 'A bright early-years room with small tables and star-shaped chairs', note: 'little ones start here' },
-  { id: 'sr', name: 'Senior Campus', mark: 'Senior', classes: 'Class 1 onwards, growing to Matric', status: 'Open', address: '', hours: '', map: '',
+  { id: 'sr', name: 'Senior Campus', mark: 'Senior', classes: 'Class 1 onwards, growing to O Levels', status: 'Open', address: '', hours: '', map: '',
     photo: 'assets/photos/hallway.webp', w: 760, h: 1600, alt: 'A long, sunlit school corridor with wooden floors' },
 ];
-const WHATSAPP = '';
+const WHATSAPP = ((window.CLARUS && window.CLARUS.whatsapp) || '').replace(/\D/g, '');   // set it in js/school.js
 // School life events. Set date as 'YYYY-MM-DDTHH:MM' (Pakistan time) and the pop-up shows a live countdown; leave '' while it is to be announced.
 const EVENTS = [
   { title: 'Science Week', date: '', place: '', text: 'Small hands, big questions. A week of experiments every child can try, from floating and sinking to growing seeds in the classroom.' },
