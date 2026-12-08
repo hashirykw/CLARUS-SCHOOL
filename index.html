@@ -89,8 +89,8 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
 <div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 591 521"><use href="#cmark-c"/></svg><span class="lbl">The Clarus School</span></div>
 <header class="nav" id="nav">
   <a class="brand" href="/" aria-label="The Clarus School, home">
-    <svg class="brand-mark" viewBox="0 0 591 521" aria-hidden="true"><use href="#cmark-c"/></svg>
-    <svg class="brand-type" viewBox="50 668 1198 94" aria-hidden="true"><use href="#cl-word"/></svg>
+    <span class="brand-badge"><svg class="brand-mark" viewBox="0 0 591 521" aria-hidden="true"><use href="#cmark-c"/></svg></span>
+    <span class="brand-text"><svg class="brand-type" viewBox="50 668 1198 94" aria-hidden="true"><use href="#cl-word"/></svg><small>Montessori to O Levels</small></span>
   </a>
   <nav class="links" aria-label="Main">
     <div class="dd">
@@ -178,7 +178,7 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
     </div>
   </nav>
   <div class="nav-end">
-    <a class="lbl nav-portal" href="/portal" data-page="portal">Portal</a>
+    <a class="nav-portal" href="/portal" data-page="portal" aria-label="Parent portal" title="Parent portal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg></a>
     <a class="btn nav-cta" href="/admissions#visit">Book a visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-pop" aria-label="Open menu"><span class="lbl">Menu</span><i></i></button>
   </div>
@@ -309,8 +309,8 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
 </section>
 
 <!-- ═══════════ 3 · CLASSES ═══════════
-     The three Clarus Steps side by side (EYES, Rise, Peak), each a panel holding its classes. Open classes are marked,
-     planned ones are quieter; this year's top class carries the star. Built from CLASSES in js/clarus.js. -->
+     Heading, three figures and the 3D book staircase, then one slim class bar: seven cells from Nursery to O Levels
+     under the three Clarus Steps. Open cells are solid, planned ones quiet; this year's top class is marked. Built in js/clarus.js. -->
 <section class="classes paper tear-t" id="classes" aria-labelledby="classes-h">
   <div class="wrap">
     <div class="cls-head">
@@ -327,7 +327,7 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
       <div class="cls-3d"><canvas id="books3d" role="img" aria-label="The classes as a staircase of books: one stack per class from Nursery to O Levels, with a gold star on Class 2"></canvas><span class="lbl cls-3d-tag">Nursery → O Levels, one step a year</span></div>
     </div>
     <div class="cls" id="cls">
-      <div class="tracks" id="cls-list"></div>
+      <div class="cbar-wrap" id="cls-list"></div>
     </div>
   </div>
 </section>

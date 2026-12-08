@@ -57,27 +57,20 @@ const ARW = '<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7
 /* ═════════ build: staircase, campuses, form options ═════════ */
 const clsList = $('#cls-list');
 const NOW = CLASSES.filter(c => c.open).length - 1;
-const STEPS = [
-  { id: 'EYES', n: '01', range: 'Montessori to KG', campus: 'Campus 01', status: 'Opens 2026', href: '/academics#eyes' },
-  { id: 'Rise', n: '02', range: 'Class I to V', campus: 'Campus 02', status: 'Opens 2026', href: '/academics#rise' },
-  { id: 'Peak', n: '03', range: 'Class VI to O Levels', campus: 'Campus 03', status: 'Opening year by year', href: '/academics#peak' },
-];
-clsList.innerHTML = STEPS.map(st => `
-  <article class="track track-${st.id.toLowerCase()}">
-    <header class="track-h">
-      <div class="track-k"><span class="lbl">Step ${st.n}</span><span class="lbl track-status${st.status === 'Opens 2026' ? ' is-open' : ''}">${st.status}</span></div>
-      <h3 class="track-t">Clarus <em>${esc(st.id)}</em></h3>
-      <p class="track-r">${esc(st.range)} · ${esc(st.campus)}</p>
-    </header>
-    <ol class="track-list">${CLASSES.map((c, i) => c.stage !== st.id ? '' : `
-      <li class="cl${c.open ? ' is-open' : ' is-plan'}${i === NOW ? ' is-now' : ''}">
-        <span class="cl-n">${String(i + 1).padStart(2, '0')}</span>
-        <div class="cl-b"><h3 class="cl-t">${esc(c.title)}</h3><p class="cl-d">${esc(c.text)}</p></div>
-        <span class="cl-s lbl">${i === NOW ? 'We are here' : c.open ? 'Open 2026' : 'Planned'}</span>
-      </li>`).join('')}
-    </ol>
-    <a class="track-go" href="${st.href}">Explore Clarus ${esc(st.id)}<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-  </article>`).join('');
+clsList.innerHTML = `
+  <div class="cbar-stages" aria-hidden="true">
+    <span class="cbar-sg sg-eyes"><b>Clarus EYES</b>Montessori to KG</span>
+    <span class="cbar-sg sg-rise"><b>Clarus Rise</b>Class I to V</span>
+    <span class="cbar-sg sg-peak"><b>Clarus Peak</b>Class VI to O Levels</span>
+  </div>
+  <ol class="cbar">${CLASSES.map((c, i) => `
+    <li class="cl${c.open ? ' is-open' : ' is-plan'}${i === NOW ? ' is-now' : ''} st-${c.stage.toLowerCase()}">
+      <span class="cl-n">${String(i + 1).padStart(2, '0')}</span>
+      <h3 class="cl-t">${esc(c.title)}</h3>
+      <span class="cl-s lbl">${i === NOW ? 'We are here' : c.open ? 'Open 2026' : 'Planned'}</span>
+      <span class="cl-stage" hidden>Clarus ${esc(c.stage)}</span><p class="cl-d" hidden>${esc(c.text)}</p>
+    </li>`).join('')}
+  </ol>`;
 
 $('#campus-pair').innerHTML = CAMPUSES.filter(c => !c.soon).map((c, i) => `
   <article class="campus campus-${c.id} ${i ? 'ink' : 'paper'}" aria-labelledby="cp-${c.id}">
@@ -204,12 +197,13 @@ function reveals() {
   $$('.campus').forEach(c => gsap.from($$('.campus-txt > *', c), { y: 22, opacity: 0, duration: .9, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: c, start: 'top 70%', toggleActions: 'play none none none' } }));
 }
 
-/* ═════════ classes: the three steps rise in, then their classes ═════════ */
+/* ═════════ classes: the class bar draws across, then its cells settle ═════════ */
 function classes() {
-  const tracks = $$('.track'); if (!tracks.length || REDUCE) return;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '#cls', start: 'top 80%', toggleActions: 'play none none none' } });
-  tl.from(tracks, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12 })
-    .from($$('.track-list .cl'), { y: 18, opacity: 0, duration: .8, ease: 'expo.out', stagger: .05 }, .35);
+  const cells = $$('.cbar .cl'); if (!cells.length || REDUCE) return;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '#cls', start: 'top 85%', toggleActions: 'play none none none' } });
+  tl.from('.cbar', { clipPath: 'inset(0 100% 0 0 round 14px)', duration: 1.3, ease: 'expo.inOut' })
+    .from(cells, { y: 10, opacity: 0, duration: .6, ease: 'expo.out', stagger: .05 }, .3)
+    .from('.cbar-sg', { y: 8, opacity: 0, duration: .6, ease: 'expo.out', stagger: .08 }, .5);
 }
 
 /* ═════════ school life: each event opens a pop-up with a countdown ═════════ */
