@@ -40,14 +40,14 @@ const MORE = {
   'jolly phonics': { t: 'Jolly Phonics', k: 'Association', img: '/assets/partners/jolly-phonics.webp', p: ['Jolly Phonics teaches the 42 letter sounds through actions, songs and stories, so children start reading and writing early and with joy. It is used across Clarus EYES.'], link: { label: 'Clarus EYES', href: '/academics#eyes' } },
 
   /* programs */
-  'robotics': { t: 'Robotics', k: 'Program', p: ['Children design, build and program their own machines, learning to test an idea, fix it and try again. Robotics builds problem-solving, patience and teamwork.'], list: ['LEGO kits for younger children', 'VEX Robotics as students grow', 'Build challenges and showcase days'], imgs: ['/assets/partners/lego-education.webp', '/assets/partners/vex-robotics.webp'], link: { label: 'Life at Clarus', href: '/life#programs' } },
-  'life skills': { k: 'Program', p: ['Practical skills for everyday life, practised in the life skills lounge with its communication corner, blocks corner and role-play kitchen.'], list: ['Speaking up and listening', 'Sharing, tidying and taking turns', 'Saving, shopping and caring for others'] },
-  'music': { k: 'Program', p: ['Rhythm, songs and first instruments. Music builds listening, memory, concentration and the joy of making something together.'], list: ['Singing and rhythm games in the early years', 'Simple instruments in Clarus Rise', 'Performances at the Annual Show'] },
-  'dear time': { k: 'Program', p: ['Drop Everything And Read: once a day, the whole school stops and reads. Children choose their own books, in English and Urdu, from picture books to chapter books.'], list: ['Every day, for everyone, including teachers', 'A shelf for every reading level in the digital library', 'Reading Week once a year'], link: { label: 'More about DEAR Time', href: '/life#dear' } },
-  'sports': { k: 'Program', p: ['Movement every day, team games, and Sports Day, with the four houses keeping the competition friendly.'], list: ['Daily movement and play', 'Team games and coordination', 'House competitions and Sports Day'] },
-  'art & fun': { k: 'Program', p: ['Paint, clay, craft and colour days. Making things by hand, and being proud of them.'], list: ['Weekly art and craft', 'Colour Day every year', 'Work displayed around the school'] },
-  'montessori': { k: 'Program', p: ['In Clarus EYES, Montessori materials build order, focus, independence and a feel for number and shape, used with care and in sequence.'], link: { label: 'Clarus EYES', href: '/academics#eyes' } },
-  'four houses': { k: 'Every child belongs', p: ['Every child joins one of four houses on their first day: Luma, Nova, Sophia or Solar. Houses compete in sport, reading and events throughout the year.'], link: { label: 'Meet the houses', href: '/life#houses' } },
+  'robotics': { t: 'Robotics', k: 'Programme', p: ['Children design, build and program their own machines, learning to test an idea, fix it and try again. Robotics builds problem-solving, patience and teamwork.'], list: ['LEGO kits for younger children', 'VEX Robotics as students grow', 'Build challenges and showcase days'], imgs: ['/assets/partners/lego-education.webp', '/assets/partners/vex-robotics.webp'], link: { label: 'Life at Clarus', href: '/life#programs' } },
+  'life skills': { k: 'Programme', p: ['Practical skills for everyday life, practised in the life skills lounge with its communication corner, blocks corner and role-play kitchen.'], list: ['Speaking up and listening', 'Sharing, tidying and taking turns', 'Saving, shopping and caring for others'] },
+  'music': { k: 'Programme', p: ['Rhythm, songs and first instruments. Music builds listening, memory, concentration and the joy of making something together.'], list: ['Singing and rhythm games in the early years', 'Simple instruments in Clarus Rise', 'Performances at the Annual Show'] },
+  'dear time': { k: 'Programme', p: ['Drop Everything And Read: once a day, the whole school stops and reads. Children choose their own books, in English and Urdu, from picture books to chapter books.'], list: ['Every day, for everyone, including teachers', 'A shelf for every reading level in the digital library', 'Reading Week once a year'], link: { label: 'More about DEAR Time', href: '/life#dear' } },
+  'sports': { k: 'Programme', p: ['Movement every day, team games, and Sports Day, with the four houses keeping the competition friendly.'], list: ['Daily movement and play', 'Team games and coordination', 'House competitions and Sports Day'] },
+  'art & craft': { k: 'Programme', p: ['Painting, clay, craft and Colour Day: creating by hand, and taking pride in the result.'], list: ['Weekly art and craft', 'Colour Day every year', 'Work displayed around the school'] },
+  'montessori': { k: 'Programme', p: ['In Clarus EYES, Montessori materials build order, focus, independence and a feel for number and shape, used with care and in sequence.'], link: { label: 'Clarus EYES', href: '/academics#eyes' } },
+  'four houses': { k: 'The houses', p: ['Every child joins one of four houses on their first day: Luma, Nova, Sophia or Solar. Houses compete in sport, reading and events throughout the year.'], link: { label: 'Meet the houses', href: '/life#houses' } },
 
   /* clubs */
   'clarus stage': { k: 'Club', p: ['Drama, recitation, debate and the Annual Show. Speaking in front of others builds confidence that lasts a lifetime.'] },
@@ -58,19 +58,19 @@ const MORE = {
   /* events */
   'welcome day': { k: 'The year at Clarus', p: ['The first day of the year: new friends, a tour of the classroom, and every new child finds out which house they belong to.'] },
   'independence day': { k: '14 August', p: ['Green and white, national songs, flags and the anthem sung together as one school.'] },
-  'science week': { k: 'The year at Clarus', p: ['Small hands, big questions. A week of experiments every child can try, from floating and sinking to growing seeds in the classroom.'] },
+  'science week': { k: 'The year at Clarus', p: ['A week of hands-on experiments, from floating and sinking to growing seeds in the classroom, that turn questions into discoveries.'] },
   'reading week': { k: 'The year at Clarus', p: ['Author days, book swaps, dress-up as a favourite character, and DEAR Time stretched across the week.'] },
   'eid milan & milad': { k: 'The year at Clarus', p: ['Celebrating Eid and the Prophet\'s birthday together: stories, naats, greetings and sharing as one school family.'] },
-  'sports day': { k: 'The year at Clarus', p: ['Races, relays and a cheer for every finish, house against house. Families are welcome to watch.'] },
-  'colour day': { k: 'The year at Clarus', p: ['Paint, play and a lot of happy mess, with every class wearing its colour.'] },
-  'annual show': { k: 'The year at Clarus', p: ['Every class on stage, every family in the hall: songs, short plays and a first bow.'] },
+  'sports day': { k: 'The year at Clarus', p: ['Races, relays and house competitions that celebrate effort and teamwork. Families are warmly invited to attend.'] },
+  'colour day': { k: 'The year at Clarus', p: ['A celebration of colour through painting, craft and creative play, with every class dressed in its own colour.'] },
+  'annual show': { k: 'The year at Clarus', p: ['Every class performs on stage, with songs, short plays and recitations, before an audience of families and friends.'] },
 
   /* admissions */
-  'enquire': { k: 'How to join · 01', p: ['Fill in the short visit form or message the school. The admissions office calls you back to arrange a visit.'], link: { label: 'Book a visit', href: '/admissions#visit' } },
-  'visit the campus': { k: 'How to join · 02', p: ['See the classrooms, the digital library and the life skills lounge, meet the team and ask anything you like.'], link: { label: 'See the campus plan', href: '/about#campus' } },
-  'registration form': { k: 'How to join · 03', p: ['Collect and complete the registration form, and bring the documents listed on the admissions page.'], link: { label: 'Documents to bring', href: '/admissions#documents' } },
-  'meet and greet': { k: 'How to join · 04', p: ['A relaxed meeting with your child, so the school can place them in the class that suits their readiness.'] },
-  'welcome to clarus': { k: 'How to join · 05', p: ['Confirmation, your child\'s house, the uniform list and the plan for the first day.'] },
+  'enquire': { k: 'Admission process · 01', p: ['Complete the visit request form or contact the school. Our Admissions Office will respond promptly to arrange a visit.'], link: { label: 'Book a visit', href: '/admissions#visit' } },
+  'visit the campus': { k: 'Admission process · 02', p: ['Tour the classrooms, the Digital Library and the Life Skills Lounge, and meet the admissions team.'], link: { label: 'See the campus plan', href: '/about#campus' } },
+  'registration form': { k: 'Admission process · 03', p: ['Complete the registration form and submit it with the documents listed on the admissions page.'], link: { label: 'Documents to bring', href: '/admissions#documents' } },
+  'meet and greet': { k: 'Admission process · 04', p: ['An informal interaction with your child, so that they can be placed in the class best suited to their readiness.'] },
+  'welcome to clarus': { k: 'Admission process · 05', p: ['Admission is confirmed, and your family receives the house allocation, uniform details and the first-day plan.'] },
 
   /* the classes (staircase) */
   'nursery': { k: 'Clarus EYES · Open 2026', p: ['Where it all begins. Play, songs, stories and first friends, with Jolly Phonics and Montessori materials, in a gentle first year of school.'], list: ['Letter sounds through actions and songs', 'Hands-on Montessori materials', 'Story corner, floor time and outdoor play'], link: { label: 'Clarus EYES', href: '/academics#eyes' }, link2: { label: 'See the room in 3D', href: '/junior' } },
@@ -80,8 +80,8 @@ const MORE = {
   'classes 3–5': { k: 'Clarus Rise · Planned', p: ['Classes 3, 4 and 5 complete Clarus Rise. Each opens a year at a time, as the first Clarus students move up.'], link: { label: 'Clarus Rise', href: '/academics#rise' } },
   'classes 6–8': { k: 'Clarus Peak · Planned', p: ['Classes 6, 7 and 8 begin Clarus Peak: specialist subject teachers, deeper study and independent projects.'], link: { label: 'Clarus Peak', href: '/academics#peak' } },
   'o levels': '@o levels & matric',
-  'book a visit': { k: 'Admissions · 01', p: ['Leave your details in the form and the school will call you back to arrange a time that suits you.'], link: { label: 'How to join', href: '/admissions#process' } },
-  'see the classrooms': { k: 'Admissions · 02', p: ['Walk through the classrooms, the digital library and the life skills lounge, and ask anything you like.'], link: { label: 'See the campus plan', href: '/about#campus' } },
+  'submit an enquiry': { k: 'Admissions · 01', p: ['Share your details in the enquiry form and our Admissions Office will contact you to arrange a visit at a convenient time.'], link: { label: 'Admission process', href: '/admissions#process' } },
+  
   'confirm admission': { k: 'Admissions · 03', p: ['Complete the registration form with your documents, and the school confirms your child\'s place, class and house.'], link: { label: 'Documents to bring', href: '/admissions#documents' } },
 
   /* how Clarus grows */
@@ -90,17 +90,17 @@ const MORE = {
   'o levels & matric': { k: 'The summit', p: ['The staircase leads to Cambridge O Levels and Matric through the Aga Khan University Examination Board, where the first Clarus students will sit their final papers.'], link: { label: 'Clarus Peak', href: '/academics#peak' } },
 
   /* identity */
-  'the firefly': { k: 'Our mascot', p: ['A jugnu carries its own light. It stands for the spark of curiosity Clarus looks for in every child. Each house has a firefly in its own colour.'], link: { label: 'Meet the firefly', href: '/life#firefly' } },
+  'the firefly': { k: 'Our mascot', p: ['A firefly, or jugnu, carries its own light. It represents the spark of curiosity Clarus seeks to ignite in every child. Each house has a firefly in its own colour.'], link: { label: 'Meet the firefly', href: '/life#firefly' } },
   'light': { k: 'Our identity', p: ['Light stands for knowledge and understanding: what turns curiosity into clarity.'] },
-  'clarus': { t: 'Clarus', k: 'Latin · adjective', p: ['Clarus is Latin for clear and bright. It stands for clarity and enlightenment, and for a school that helps children see the world clearly.'] },
+  'clarus': { t: 'Clarus', k: 'Latin · adjective', p: ['Clarus is Latin for clear, bright and distinguished. It represents clarity and enlightenment, and a school that helps children see the world clearly.'] },
 };
 
 /* the houses, from js/school.js */
 ((window.CLARUS && window.CLARUS.houses) || []).forEach(h => {
   MORE[h.name.toLowerCase()] = { k: `House · ${h.colour}`, t: h.name, colour: h.hex,
     p: [`${h.name} means ${h.meaning.toLowerCase()}. It stands for ${h.stands.toLowerCase()}.`,
-        'Every child joins a house on their first day. Houses earn points through Sports Day, Reading Week, Science Week and good conduct, and cheer each other on all year.',
-        'On PT days, children wear the black Clarus PT kit with the firefly emblem in their house colour.'],
+        'Every child joins a house on their first day. Houses earn points through Sports Day, Reading Week, Science Week and good conduct, and support one another throughout the year.',
+        'Each house has its own firefly in the house colour, a reminder that every light is different and every light matters.'],
     link: { label: 'Meet all four houses', href: '/life#houses' } };
 });
 
@@ -128,7 +128,7 @@ function fromCard(card) {
   const key = title.toLowerCase();
   const m = resolve(key) || {};
   const colourM = m.colour || '';
-  const SECTION = { val: 'Core value', 'way-step': 'The Clarus Way', step: 'Clarus Steps', prog: 'Program', house: 'House', 'vm-card': 'Vision & mission', cl: 'Class', tcard: 'Our team' };
+  const SECTION = { val: 'Core value', 'way-step': 'The Clarus Way', step: 'Clarus Steps', prog: 'Programme', house: 'House', 'vm-card': 'Vision & mission', cl: 'Class', tcard: 'Our team' };
   const kind = Object.keys(SECTION).find(c => card.classList.contains(c));
   const num = textOf(card, '.val-n, .cl-n, .process-n, .step-no') || (textOf(card, ':scope > .lbl').match(/^\d+$/) ? textOf(card, ':scope > .lbl') : '');
   const firstLbl = textOf(card, '.lbl');

@@ -6,16 +6,16 @@ from pathlib import Path
 s = Path('src')
 
 META = {
-  'about':      ('About Clarus · Ignite Curiosity, Illuminate Possibilities',
-                 'The Clarus School: our story, vision, mission, core values, the Clarus Way, our identity, leadership and campus.'),
-  'academics':  ('Academics · Clarus EYES, Rise and Peak',
-                 'Three steps, one journey: Clarus EYES (Montessori to KG), Clarus Rise (Class I to V) and Clarus Peak (Class VI to O Levels).'),
-  'life':       ('Life at Clarus · Programs, Houses and Events',
-                 'Robotics, Life Skills, Music, DEAR Time, Sports and Art, the four Clarus houses, the firefly and the events of the year.'),
-  'admissions': ('Admissions · Book a Visit to Clarus',
-                 'How to join The Clarus School: the steps, booking a campus visit and answers to the questions parents ask.'),
+  'about':      ('About Us · The Clarus School',
+                 'The story, vision, mission and core values of The Clarus School, the Clarus Way, our identity, leadership and campus.'),
+  'academics':  ('Academics · Clarus EYES, Rise and Peak · The Clarus School',
+                 'Three steps, one journey: Clarus EYES (Montessori to KG), Clarus Rise (Class I to V) and Clarus Peak (Class VI to O Levels and Matric), with Cambridge, AKU-EB and Jolly Phonics.'),
+  'life':       ('Life at Clarus · Programmes, Houses and Events',
+                 'Robotics, Life Skills, Music, DEAR Time, Sports and Art, the four Clarus houses, our firefly mascot and the school calendar.'),
+  'admissions': ('Admissions 2026 · The Clarus School',
+                 'Admissions for 2026 are open for Nursery, KG, Class 1 and Class 2. The admission process, required documents, campus visits and FAQs.'),
   'contact':    ('Contact · The Clarus School',
-                 'Get in touch with The Clarus School, see open roles for teachers and staff, and find the parent portal.'),
+                 'Contact The Clarus School for admissions and campus visits, view career opportunities, and access the parent portal.'),
   'portal':     ('Parent & Student Portal · The Clarus School',
                  'The Clarus parent and student portal opens with the first term.'),
 }

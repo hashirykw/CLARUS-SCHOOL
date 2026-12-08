@@ -101,7 +101,7 @@ if (vf) {
       open(`https://wa.me/${S.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       note.textContent = 'Opening WhatsApp with your details…';
     } else {
-      note.textContent = 'Thank you. Online booking opens soon; the school will share its contact number here.';
+      note.textContent = 'Thank you. Your request has been noted. Online booking will open shortly; the school\'s contact details will be published here.';
     }
   });
   $$('[required]', vf).forEach(f => f.addEventListener('input', () => f.closest('.field').classList.remove('bad')));

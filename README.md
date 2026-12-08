@@ -59,17 +59,35 @@ The site structure follows the Academus School website (menus, sections, admissi
 ## Logo
 
 The final logo (5 Dec 2026: the C rising from open book pages, the gold star inside it, THE CLARUS SCHOOL with the dotted A) is traced to vectors:
-- `assets/clarus-logo.svg`: the full colour logo with its tagline line (used in About → Our identity)
+- `assets/clarus-logo.svg` / `assets/clarus-logo-dark.svg`: the full colour logo without a tagline line, light and dark versions (About → Our identity)
 - `assets/clarus-mark.svg`, `assets/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/icon-*.png`: the mark
 - `src/defs.html`: `clp1`–`clp5` (the mark's parts, drawn one by one in the opening), `cl-star`, `cl-word` (the wordmark used in the navbar and footer) and the `cmark` symbol used everywhere.
 The older shapes (`cb1`–`cb4`, `cstar`) stay in `defs.html` because the decorative compass stars and 3D models still use them.
+
+## Brand lines (use only these)
+
+- Tagline: **Ignite Curiosity. Illuminate Possibilities.**
+- Brand philosophy: **Every Child Has a Spark. Every Spark Deserves to Shine.**
+- The Clarus Way: Spark · Discover · Illuminate · Shine
+- Brand promise: At Clarus, we see potential in every child, nurture the spark within and provide the light to help them discover how far they can go.
+
+The old line "Learn anywhere, succeed everywhere" has been retired everywhere, including the logo file and the OG image.
+
+## Theme, cookies, share image
+
+| What | Where |
+| --- | --- |
+| Light / Dark switch, cookie consent | `js/prefs.js` (analytics or pixels go in `loadAnalytics()`, which only runs after consent) |
+| Styles for both, plus the dark "night paper" theme | `css/premium.css` (texture: `assets/tex/night-tile.webp`) |
+| No-flash theme script | inline in `src/head.html`, `src/index.template.html`, `src/junior.template.html` |
+| Share image | `src/og/og-main.html` → screenshot at 1200 × 630 → `assets/og.jpg`; bump `?v=` in the head files |
 
 ## Placeholders still to replace
 
 - Campus addresses and hours (Clarus EYES, Clarus Rise; Clarus Peak opens later)
 - WhatsApp number for the form (until then it says online booking opens soon)
 - Principal's photo, name and message (`src/index.template.html`, section `.msg`, marked PLACEHOLDER)
-- Teachers' names, photos and classes (section `.staff`)
+- Faculty profiles (section `.staff` on the home page shows four faculty commitments until profiles are ready)
 - School contact details: `js/school.js`
 - Leadership names and photos, Hira's title (About → Leadership)
 - The school's own founding story (About → Our story)

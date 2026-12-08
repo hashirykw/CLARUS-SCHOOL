@@ -5,31 +5,31 @@
 
 /* ═════════ content ═════════ */
 const CLASSES = [
-  { title: 'Nursery',     stage: 'EYES', open: true,  text: 'Where it all begins: play, phonics and first friends.' },
-  { title: 'KG',          stage: 'EYES', open: true,  text: 'Letters, numbers and first stories.' },
-  { title: 'Class 1',     stage: 'Rise', open: true,  text: 'Reading and writing with confidence.' },
-  { title: 'Class 2',     stage: 'Rise', open: true,  text: 'Thinking, speaking and sharing ideas.' },
-  { title: 'Classes 3–5', stage: 'Rise', open: false, text: 'Opening one class a year.' },
-  { title: 'Classes 6–8', stage: 'Peak', open: false, text: 'Opening one class a year.' },
-  { title: 'O Levels',    stage: 'Peak', open: false, text: 'O Levels and Matric: where the staircase leads.' },
+  { title: 'Nursery',     stage: 'EYES', open: true,  text: 'Where the journey begins: purposeful play, phonics and first friendships.' },
+  { title: 'KG',          stage: 'EYES', open: true,  text: 'Letters, numbers and early reading.' },
+  { title: 'Class 1',     stage: 'Rise', open: true,  text: 'Confident reading, writing and number work.' },
+  { title: 'Class 2',     stage: 'Rise', open: true,  text: 'Thinking clearly, speaking well and sharing ideas.' },
+  { title: 'Classes 3–5', stage: 'Rise', open: false, text: 'Opening one class each year.' },
+  { title: 'Classes 6–8', stage: 'Peak', open: false, text: 'Opening one class each year.' },
+  { title: 'O Levels',    stage: 'Peak', open: false, text: 'Cambridge O Levels and AKU-EB Matric.' },
 ];
 // PLACEHOLDER campuses: fill in real details. Empty address/hours show "To be announced"; an empty map hides Directions.
 const CAMPUSES = [
   { id: 'jr', name: 'Clarus EYES', mark: 'EYES', classes: 'Montessori to KG', status: 'Open 2026', href: '/academics#eyes', address: '', hours: '', map: '',
-    photo: 'assets/photos/junior-room.webp', w: 1400, h: 934, alt: 'A bright early-years room with small tables and star-shaped chairs', note: 'little ones start here' },
+    photo: 'assets/photos/junior-room.webp', w: 1400, h: 934, alt: 'A bright early-years room with small tables and star-shaped chairs', note: 'Montessori to KG' },
   { id: 'sr', name: 'Clarus Rise', mark: 'Rise', classes: 'Class I to V', status: 'Open 2026', href: '/academics#rise', address: '', hours: '', map: '',
     photo: 'assets/photos/hallway.webp', w: 760, h: 1600, alt: 'A long, sunlit school corridor with wooden floors' },
   { id: 'pk', name: 'Clarus Peak', mark: 'Peak', classes: 'Class VI to O Levels', status: 'Opening year by year', href: '/academics#peak', address: '', hours: '', map: '', soon: true,
-    photo: 'assets/photos/campus-peak.webp', w: 1600, h: 900, alt: 'Concept model of the Clarus Peak campus: a three-storey block, a tower with a dome and a sports court', note: 'the summit',
+    photo: 'assets/photos/campus-peak.webp', w: 1600, h: 900, alt: 'Concept model of the Clarus Peak campus: a three-storey block, a tower with a dome and a sports court', note: 'Class VI to O Levels',
     points: ['Specialist subject teachers', 'Science and computer labs', 'Sports court and library', 'Cambridge O Levels and AKU-EB Matric'] },
 ];
 const WHATSAPP = ((window.CLARUS && window.CLARUS.whatsapp) || '').replace(/\D/g, '');   // set it in js/school.js
 // School life events. Set date as 'YYYY-MM-DDTHH:MM' (Pakistan time) and the pop-up shows a live countdown; leave '' while it is to be announced.
 const EVENTS = [
-  { title: 'Science Week', date: '', place: '', text: 'Small hands, big questions. A week of experiments every child can try, from floating and sinking to growing seeds in the classroom.' },
-  { title: 'Sports Day',   date: '', place: '', text: 'Races, relays and a cheer for every finish. Families are welcome to watch from the stands.' },
-  { title: 'Annual Show',  date: '', place: '', text: 'Every class on stage, every family in the hall: songs, short plays and a first bow.' },
-  { title: 'Colour Day',   date: '', place: '', text: 'Paint, play and a lot of happy mess, with every class wearing its own colour.' },
+  { title: 'Science Week', date: '', place: '', text: 'A week of hands-on experiments, from floating and sinking to growing seeds in the classroom, that turn questions into discoveries.' },
+  { title: 'Sports Day',   date: '', place: '', text: 'Races, relays and house competitions that celebrate effort and teamwork. Families are warmly invited to attend.' },
+  { title: 'Annual Show',  date: '', place: '', text: 'Every class performs on stage, with songs, short plays and recitations, before an audience of families and friends.' },
+  { title: 'Colour Day',   date: '', place: '', text: 'A celebration of colour through painting, craft and creative play, with every class dressed in its own colour.' },
 ];   // school WhatsApp in international format, e.g. 923001234567
 
 /* ═════════ setup ═════════ */
@@ -219,7 +219,7 @@ function events() {
   function tick(ev) {
     const box = $('.evm-count', dlg); if (!box) return;
     const t = ev.date ? new Date(ev.date + '+05:00').getTime() : NaN;
-    let parts = ['--', '--', '--', '--'], note = 'The countdown starts as soon as the school announces the date.';
+    let parts = ['--', '--', '--', '--'], note = 'The countdown will begin once the date is announced.';
     if (!isNaN(t)) {
       const d = Math.max(0, t - Date.now());
       parts = [Math.floor(d / 864e5), pad(Math.floor(d / 36e5) % 24), pad(Math.floor(d / 6e4) % 60), pad(Math.floor(d / 1e3) % 60)].map(String);
@@ -387,7 +387,7 @@ form.addEventListener('submit', e => {
     open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     note.textContent = 'Opening WhatsApp with your details…';
   } else {
-    note.textContent = 'Thank you. Online booking opens soon; the school will share its contact number here.';
+    note.textContent = 'Thank you. Your request has been noted. Online booking will open shortly; the school\'s contact details will be published here.';
   }
 });
 $$('input, select', form).forEach(f => f.addEventListener('input', () => f.closest('.field').classList.remove('bad')));
