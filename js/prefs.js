@@ -43,7 +43,7 @@ function makeSwitch() {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'tswitch'; b.setAttribute('role', 'switch');
   b.setAttribute('aria-label', 'Dark theme'); b.setAttribute('aria-checked', String(current() === 'dark'));
-  b.innerHTML = '<span class="t-l">Light</span><span class="t-d">Dark</span><i aria-hidden="true"></i>';
+  b.innerHTML = '<span class="t-l">Light</span><span class="t-track" aria-hidden="true"><i class="t-thumb"></i></span><span class="t-d">Dark</span>';
   b.addEventListener('click', () => setTheme(current() === 'dark' ? 'light' : 'dark', b));
   return b;
 }
