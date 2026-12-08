@@ -181,18 +181,26 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
   </div>
 </section>
 
-<!-- ═══════════ 3 · CLASSES (the staircase) ═══════════ -->
+<!-- ═══════════ 3 · CLASSES ═══════════
+     The three Clarus Steps side by side (EYES, Rise, Peak), each a panel holding its classes. Open classes are marked,
+     planned ones are quieter; this year's top class carries the star. Built from CLASSES in js/clarus.js. -->
 <section class="classes paper tear-t" id="classes" aria-labelledby="classes-h">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="lbl sec-k"><i></i>Classes</p>
-      <h2 class="h2" id="classes-h"><span class="ln"><span>Our</span></span><span class="ln"><span><em>classes.</em></span></span></h2>
-      <p class="sec-p">Four classes open in 2026. Each year thereafter, the school opens the next class, so that our first students can continue at Clarus through to O Levels and Matric.</p>
+    <div class="cls-head">
+      <div class="sec-head">
+        <p class="lbl sec-k"><i></i>Classes</p>
+        <h2 class="h2" id="classes-h"><span class="ln"><span>Our</span></span><span class="ln"><span><em>classes.</em></span></span></h2>
+        <p class="sec-p">Four classes open in 2026. Each year thereafter, the school opens the next class, so that our first students can continue at Clarus through to O Levels and Matric.</p>
+        <dl class="cls-stats">
+          <div><dt>04</dt><dd>Classes open in 2026</dd></div>
+          <div><dt>03</dt><dd>Clarus Steps: EYES, Rise, Peak</dd></div>
+          <div><dt>+1</dt><dd>New class every year</dd></div>
+        </dl>
+      </div>
+      <div class="cls-3d"><canvas id="books3d" role="img" aria-label="The classes as a staircase of books: one stack per class from Nursery to O Levels, with a gold star on Class 2"></canvas><span class="lbl cls-3d-tag">Nursery → O Levels, one step a year</span></div>
     </div>
-    <div class="cls-3d"><canvas id="books3d" role="img" aria-label="The classes as a staircase of books: one stack per class from Nursery to O Levels, with a gold star on Class 2"></canvas><span class="lbl cls-3d-tag">Nursery → O Levels, one step a year</span></div>
     <div class="cls" id="cls">
-      <div class="cls-rail" aria-hidden="true"><i id="cls-fill"></i></div>
-      <ol class="cls-list" id="cls-list"></ol>
+      <div class="tracks" id="cls-list"></div>
     </div>
   </div>
 </section>

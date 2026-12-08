@@ -585,3 +585,77 @@ html[data-theme="dark"] .tgl:hover .ic-moon{transform:rotate(-16deg)}
   html:not([data-theme="dark"]) .tgl__k{left:calc(100% - 39px)}
 }
 @media (prefers-reduced-motion:reduce){.tgl__t,.tgl__k,.tgl__k svg{transition:none}.dock .sfx-btn[aria-pressed="true"]::after{animation:none}}
+
+
+/* ───────── 22 · Our classes: the three Clarus Steps as three panels ─────────
+ * Heading, three figures and the 3D book staircase above; below, one panel per step (EYES, Rise, Peak),
+ * each with its range and campus, its classes as rows, and a link to the step on the Academics page.
+ * Accent per step from the logo: EYES #2C9BFF, Rise #1D5CD0, Peak #0A2878 (Peak is the deep-navy panel). */
+.cls-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;margin-bottom:clamp(2rem,4vw,3rem)}
+.cls-head .sec-head{margin:0}
+.cls-head .cls-3d{margin:0;aspect-ratio:1.7/1}
+.cls-head .cls-3d-tag{right:.2rem;bottom:.2rem}
+.cls-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:clamp(1.4rem,2.5vw,2rem);padding-top:1.2rem;border-top:1.5px solid var(--ink)}
+.cls-stats dt{font:900 clamp(1.6rem,1.1rem + 1.4vw,2.4rem)/1 var(--font-display);color:var(--crimson)}
+.cls-stats div:first-child dt{color:var(--ink)}
+.cls-stats dd{margin-top:.35rem;font-size:.82rem;line-height:1.35;color:var(--ink-3)}
+
+.cls{display:block;border:0}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.4vw,1.2rem);align-items:stretch;counter-reset:none}
+.track{--tc:#1D5CD0;position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;
+  background:var(--card-bg);border:1px solid var(--card-line);box-shadow:var(--card-sh)}
+.track::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tc)}
+.track-eyes{--tc:#2C9BFF}
+.track-rise{--tc:#1D5CD0}
+.track-peak{--tc:#F5A300;color:#F3F1EA;border-color:rgb(44 155 255 / .25);
+  background:radial-gradient(90% 60% at 100% 0%,rgb(29 92 208 / .45),transparent 60%),linear-gradient(160deg,#13254A,#0A1736)}
+.track-h{padding:clamp(1.3rem,2vw,1.7rem) clamp(1.2rem,2vw,1.6rem) 1.1rem;border-bottom:1px solid var(--card-line)}
+.track-peak .track-h{border-color:rgb(255 255 255 / .1)}
+.track-k{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--ink-3)}
+.track-peak .track-k{color:#AEBBD6}
+.track-status{display:flex;align-items:center;gap:.45rem;padding:.38rem .55rem;border-radius:4px;border:1px solid var(--card-line);font-size:.55rem}
+.track-status.is-open{color:var(--ink);border-color:color-mix(in srgb,var(--tc) 50%,transparent);background:color-mix(in srgb,var(--tc) 10%,transparent)}
+.track-status.is-open::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 25%,transparent)}
+.track-peak .track-status{color:#F5D08A;border-color:rgb(245 163 0 / .4)}
+.track-t{margin-top:1rem;font:900 clamp(1.5rem,1.1rem + 1.3vw,2.3rem)/1 var(--font-display);text-transform:uppercase}
+.track-t em{font-style:normal;color:var(--tc)}
+.track-peak .track-t em{color:#F5A300}
+.track-r{margin-top:.45rem;font-size:.88rem;color:var(--ink-3)}
+.track-peak .track-r{color:#AEBBD6}
+.track-list{flex:1;display:flex;flex-direction:column;padding:.4rem clamp(.7rem,1.2vw,.9rem)}
+.track .cl{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr);grid-template-rows:auto auto;column-gap:.6rem;align-items:start;
+  padding:.95rem 2.6rem .95rem .5rem;border:0;border-bottom:1px solid var(--card-line);border-radius:8px;transition:background .3s}
+.track .cl:last-child{border-bottom:0}
+.track .cl:hover{background:color-mix(in srgb,var(--tc) 7%,transparent)}
+.track-peak .cl{border-color:rgb(255 255 255 / .08)}
+.track-peak .cl:hover{background:rgb(255 255 255 / .05)}
+.track .cl-n{grid-row:1/span 2;padding-top:.2rem;font:700 .66rem/1 var(--font-label);letter-spacing:.12em;color:var(--tc)}
+.track .cl-b{grid-column:2;min-width:0}
+.track .cl-t{display:block;font:900 clamp(1.05rem,.85rem + .6vw,1.3rem)/1.05 var(--font-display);text-transform:uppercase;color:inherit}
+.track .cl-d{margin-top:.3rem;font-size:.86rem;line-height:1.45;color:var(--ink-2);max-width:none}
+.track-peak .cl-d{color:#C2CCE0}
+.track .cl-s{grid-column:2;margin-top:.55rem;justify-self:start;display:flex;align-items:center;gap:.4rem;font-size:.54rem;color:var(--ink-3)}
+.track .cl.is-open .cl-s{color:var(--ink)}
+.track .cl.is-open .cl-s::before{content:"";width:.4rem;height:.4rem;margin:0;border-radius:0;rotate:45deg;background:var(--tc);vertical-align:0}
+.track .cl.is-plan .cl-t{color:var(--ink-3);opacity:1}
+.track-peak .cl.is-plan .cl-t{color:#DCE3F2}
+.track-peak .cl-s{color:#AEBBD6}
+.track .cl.is-now{background:rgb(245 163 0 / .1);box-shadow:inset 3px 0 0 #F5A300}
+.track .cl.is-now .cl-s{padding:.32rem .5rem;border-radius:3px;background:#13254A;color:#F3F1EA}
+.track .cl.is-now .cl-s::before{background:#F5A300;rotate:45deg}
+html[data-theme="dark"] .track .cl.is-now .cl-s{background:#F5A300;color:#13254A}
+html[data-theme="dark"] .track .cl.is-now .cl-s::before{background:#13254A}
+.track .cl.poppable::after{top:1.05rem;right:.55rem;translate:none}
+.track-peak .cl.poppable::after{background-color:rgb(255 255 255 / .08);border-color:rgb(255 255 255 / .18);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3F1EA' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E")}
+.track-go{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 clamp(.7rem,1.2vw,.9rem) clamp(.7rem,1.2vw,.9rem);padding:.95rem 1rem;border-radius:8px;
+  font:700 .64rem/1 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--paper-2);transition:background .3s,color .3s}
+.track-go .arw{width:.9rem;height:.9rem;transition:transform .4s var(--ease-out)}
+.track-go:hover{background:var(--tc);color:#fff}
+.track-go:hover .arw{transform:translate(2px,-2px)}
+.track-peak .track-go{background:rgb(255 255 255 / .07);color:#F3F1EA}
+.track-peak .track-go:hover{background:#F5A300;color:#13254A}
+html[data-theme="dark"] .track-go{background:rgb(255 255 255 / .05)}
+@media (max-width:1000px){.cls-head{grid-template-columns:minmax(0,1fr)}.tracks{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cls-stats dd{font-size:.72rem}}
+.track-peak .cl.is-plan .cl-d,.track-peak .cl.is-plan .cl-n{color:#B7C3DD}

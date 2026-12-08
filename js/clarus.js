@@ -57,15 +57,27 @@ const ARW = '<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7
 /* ═════════ build: staircase, campuses, form options ═════════ */
 const clsList = $('#cls-list');
 const NOW = CLASSES.filter(c => c.open).length - 1;
-clsList.innerHTML = CLASSES.map((c, i) => `
-  <li class="cl${c.open ? ' is-open' : ' is-plan'}${i === NOW ? ' is-now' : ''}" style="--i:${i}">
-    <span class="cl-node" aria-hidden="true"></span>
-    <span class="cl-n">${String(i + 1).padStart(2, '0')}</span>
-    <h3 class="cl-t">${esc(c.title)}${i === NOW ? '<span class="cl-now lbl">We are here</span>' : ''}</h3>
-    <span class="cl-stage lbl cl-st-${c.stage.toLowerCase()}">Clarus ${esc(c.stage)}</span>
-    <p class="cl-d">${esc(c.text)}</p>
-    <span class="cl-s lbl">${c.open ? 'Open 2026' : 'Planned'}</span>
-  </li>`).join('');
+const STEPS = [
+  { id: 'EYES', n: '01', range: 'Montessori to KG', campus: 'Campus 01', status: 'Opens 2026', href: '/academics#eyes' },
+  { id: 'Rise', n: '02', range: 'Class I to V', campus: 'Campus 02', status: 'Opens 2026', href: '/academics#rise' },
+  { id: 'Peak', n: '03', range: 'Class VI to O Levels', campus: 'Campus 03', status: 'Opening year by year', href: '/academics#peak' },
+];
+clsList.innerHTML = STEPS.map(st => `
+  <article class="track track-${st.id.toLowerCase()}">
+    <header class="track-h">
+      <div class="track-k"><span class="lbl">Step ${st.n}</span><span class="lbl track-status${st.status === 'Opens 2026' ? ' is-open' : ''}">${st.status}</span></div>
+      <h3 class="track-t">Clarus <em>${esc(st.id)}</em></h3>
+      <p class="track-r">${esc(st.range)} · ${esc(st.campus)}</p>
+    </header>
+    <ol class="track-list">${CLASSES.map((c, i) => c.stage !== st.id ? '' : `
+      <li class="cl${c.open ? ' is-open' : ' is-plan'}${i === NOW ? ' is-now' : ''}">
+        <span class="cl-n">${String(i + 1).padStart(2, '0')}</span>
+        <div class="cl-b"><h3 class="cl-t">${esc(c.title)}</h3><p class="cl-d">${esc(c.text)}</p></div>
+        <span class="cl-s lbl">${i === NOW ? 'We are here' : c.open ? 'Open 2026' : 'Planned'}</span>
+      </li>`).join('')}
+    </ol>
+    <a class="track-go" href="${st.href}">Explore Clarus ${esc(st.id)}<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </article>`).join('');
 
 $('#campus-pair').innerHTML = CAMPUSES.filter(c => !c.soon).map((c, i) => `
   <article class="campus campus-${c.id} ${i ? 'ink' : 'paper'}" aria-labelledby="cp-${c.id}">
@@ -192,27 +204,12 @@ function reveals() {
   $$('.campus').forEach(c => gsap.from($$('.campus-txt > *', c), { y: 22, opacity: 0, duration: .9, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: c, start: 'top 70%', toggleActions: 'play none none none' } }));
 }
 
-/* ═════════ classes: a rule fills down the list; this year's class is marked ═════════ */
+/* ═════════ classes: the three steps rise in, then their classes ═════════ */
 function classes() {
-  const rows = $$('.cl'), fill = $('#cls-fill'), list = $('#cls');
-  if (REDUCE) { fill.style.transform = 'scaleY(1)'; return; }
-  rows.forEach(r => gsap.from($$('.cl-n, .cl-t, .cl-stage, .cl-d, .cl-s', r), { y: 26, opacity: 0, duration: .9, ease: 'expo.out', stagger: .05,
-    scrollTrigger: { trigger: r, start: 'top 88%', toggleActions: 'play none none none' } }));
-  const nowRow = rows[NOW];
-  let H = 1, nodes = [], target = 1, lit = -1;
-  const measure = () => {
-    H = list.offsetHeight || 1;
-    nodes = rows.map(r => r.offsetTop + r.offsetHeight / 2);
-    target = Math.min(1, (nowRow.offsetTop + nowRow.offsetHeight / 2) / H);
-  };
-  const light = p => {
-    const y = p * target * H; let n = 0; while (n < nodes.length && nodes[n] <= y + 1) n++;
-    if (n === lit) return; lit = n; rows.forEach((r, i) => r.classList.toggle('lit', i < n));
-  };
-  measure();
-  ScrollTrigger.create({ trigger: list, start: 'top 70%', endTrigger: nowRow, end: 'center 55%', scrub: .5,
-    onRefresh: s => { measure(); fill.style.transform = `scaleY(${s.progress * target})`; light(s.progress); },
-    onUpdate: s => { fill.style.transform = `scaleY(${s.progress * target})`; light(s.progress); } });
+  const tracks = $$('.track'); if (!tracks.length || REDUCE) return;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '#cls', start: 'top 80%', toggleActions: 'play none none none' } });
+  tl.from(tracks, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12 })
+    .from($$('.track-list .cl'), { y: 18, opacity: 0, duration: .8, ease: 'expo.out', stagger: .05 }, .35);
 }
 
 /* ═════════ school life: each event opens a pop-up with a countdown ═════════ */
