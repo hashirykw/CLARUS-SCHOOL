@@ -316,31 +316,6 @@ html[data-theme="dark"] .ink{background:
 .ink .evlist li p{color:var(--on-ink-2)}
 .ink .evlist .lbl{color:var(--gold)}
 
-/* ───────── 13 · navbar: a floating, inset bar ─────────
- * Instead of a long strip pinned edge to edge, the bar floats a little below the top of the screen,
- * centred and capped in width, with a quiet frosted surface, a hairline and the reading-progress line inside it. */
-.nav{top:.75rem;left:0;right:0;margin-inline:auto;width:min(84rem,calc(100% - 2 * var(--gutter)));height:calc(var(--nav-h) - .25rem);
-  padding-inline:1.1rem .55rem;border-radius:6px;border:1px solid transparent;
-  transition:transform .55s var(--ease-out),background-color .4s,border-color .4s,box-shadow .4s}
-.nav,.nav.is-solid,html.menu-open .nav{background:oklch(98.6% .005 85 / .82);border-color:var(--rule);
-  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
-  box-shadow:0 1px 0 oklch(100% 0 0 / .7) inset,0 18px 40px -26px oklch(10% .04 262 / .35)}
-html[data-theme="dark"] .nav,html[data-theme="dark"] .nav.is-solid,html[data-theme="dark"].menu-open .nav{background:oklch(21% .038 262 / .82);border-color:oklch(100% 0 0 / .08);
-  box-shadow:0 1px 0 oklch(100% 0 0 / .05) inset,0 18px 40px -26px oklch(0% 0 0 / .7)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .nav,.nav.is-solid{background:var(--paper-hi)}
-}
-.nav.is-hidden{transform:translateY(calc(-100% - 1rem))}
-.nav-prog{left:.9rem;right:.9rem;bottom:-1px;height:2px;border-radius:2px}
-.links{gap:clamp(.2rem,.9vw,1rem)}
-.dd-btn{padding:.7rem .7rem;border-radius:4px;transition:color .25s,background-color .25s}
-.dd-btn:hover,.dd.open .dd-btn{background:oklch(20% .04 262 / .05)}
-html[data-theme="dark"] .dd-btn:hover,html[data-theme="dark"] .dd.open .dd-btn{background:oklch(100% 0 0 / .06)}
-.dd-btn::after{left:.7rem;right:.7rem;bottom:.3rem}
-.nav-end{gap:.9rem}
-.nav .btn{min-height:2.7rem;border-radius:4px}
-@media (max-width:820px){.nav{top:.5rem;width:calc(100% - 1rem);padding-inline:.9rem .4rem}}
-
 /* ───────── 14 · dropdowns: one light sheet, no dark block ─────────
  * A short heading row (label, one line, link) above a two-column list of destinations,
  * each with its title, a line of detail and an arrow that slides in on hover. */
@@ -375,3 +350,11 @@ html[data-theme="dark"] :is(.logo-tile,.lg-img) img{filter:drop-shadow(0 0 .6px 
 
 /* ───────── 16 · icon buttons share the square-cornered language of the slabs ───────── */
 .mp-ch,.pop-x,.faq summary::after,.poppable:not(a):not(button)::after,.lex::after,html body .promise-way .pw::after{border-radius:4px}
+
+/* ───────── 17 · the logo in its exact colours ─────────
+ * The mark is the logo's own artwork (symbol #cmark-c: the two blue gradients and the amber star, #F5A300),
+ * and the wordmark uses the logo navy #13254A. On dark surfaces the blues are lifted slightly so the C stays readable. */
+.brand-type{fill:#13254A}
+html[data-theme="dark"] .brand-type{fill:oklch(95% .01 85)}
+html[data-theme="dark"] :is(.brand-mark,.promise-mark,.crest-card svg,.curtain svg){filter:brightness(1.35) saturate(1.1)}
+.chat-head .chat-mark{background:oklch(98.5% .005 85)}
