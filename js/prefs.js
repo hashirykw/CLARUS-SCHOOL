@@ -1,5 +1,5 @@
 /* prefs.js — shared by every page: the Light / Dark theme switch and cookie consent.
- * Theme: remembered in localStorage ('clarus-theme'); first visit follows the device setting.
+ * Theme: light by default; dark is the second theme, remembered in localStorage ('clarus-theme').
  *        The theme is applied before paint by the inline script in the page head, so there is no flash.
  * Consent: remembered in localStorage ('clarus-consent') as {v, necessary, analytics, preferences, at}.
  *        Analytics or pixels go in loadAnalytics() and run only after consent. */
@@ -47,14 +47,29 @@ function makeSwitch() {
   b.addEventListener('click', () => setTheme(current() === 'dark' ? 'light' : 'dark', b));
   return b;
 }
-const navEnd = $('.nav .nav-end');
-if (navEnd) navEnd.insertBefore(makeSwitch(), navEnd.firstChild);
-const mpFoot = $('.mp-foot');
-if (mpFoot) mpFoot.appendChild(makeSwitch());
-// follow the device setting until the visitor makes a choice of their own
-const mq = matchMedia('(prefers-color-scheme: dark)');
-mq.addEventListener && mq.addEventListener('change', e => { if (!store.get('clarus-theme')) paint(e.matches ? 'dark' : 'light'); });
+// the floating dock, bottom-left of every screen: theme switch first, sound beside it (js/sfx.js)
+function dock() { let d = document.querySelector('.dock'); if (!d) { d = document.createElement('div'); d.className = 'dock'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Display and sound controls'); document.body.appendChild(d); } return d; }
+const DOCK = dock();
+DOCK.insertBefore(makeSwitch(), DOCK.firstChild);
 paint(current());
+requestAnimationFrame(() => setTimeout(() => DOCK.classList.add('in'), 400));
+
+/* the dock steps aside on phones while a button or form field passes underneath it */
+const TAPPABLE = '.btn, .link, .field, .csel, .lg-cell, .pw, .reach-btn, .foot-links a, .cl, summary, .dl-list li, .mp-foot';
+let yq = 0;
+function checkYield() {
+  yq = 0;
+  const d = DOCK.getBoundingClientRect(); if (!d.width) return;
+  const pad = 6, hit = $$(TAPPABLE).some(el => {
+    if (DOCK.contains(el)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width && r.bottom > d.top - pad && r.top < d.bottom + pad && r.left < d.right + pad && r.right > d.left - pad;
+  });
+  DOCK.classList.toggle('is-yield', hit);
+}
+const queueYield = () => { if (!yq) yq = requestAnimationFrame(checkYield); };
+addEventListener('scroll', queueYield, { passive: true }); addEventListener('resize', queueYield);
+setTimeout(checkYield, 1200);
 
 /* ═════════ cookie consent ═════════ */
 const KEY = 'clarus-consent', VERSION = 1;
@@ -88,7 +103,7 @@ function build() {
   bar.innerHTML = `
     <p class="lbl ck-k">${ICON}Your privacy</p>
     <h2 id="ck-h">We value your privacy</h2>
-    <p class="ck-t" id="ck-t">This website uses essential cookies to function. With your permission, we would also use optional cookies to remember your preferences and to understand how families use the site, so that we can improve it.</p>
+    <p class="ck-t" id="ck-t">This website uses essential cookies to function. With your permission, we would also use optional cookies to remember your preferences and to understand how families use the site, so that we can improve it. <a href="/privacy">Privacy &amp; cookies</a></p>
     <div class="ck-opts" id="ck-opts">
       <div class="ck-opt"><b>Essential</b><small>Required for the website to work, including remembering this choice.</small><button class="ck-tg" type="button" role="switch" aria-checked="true" aria-label="Essential cookies, always on" disabled></button></div>
       <div class="ck-opt"><b>Preferences</b><small>Remember settings such as sound and theme between visits.</small><button class="ck-tg" type="button" role="switch" aria-checked="${p}" data-k="preferences" aria-label="Preference cookies"></button></div>

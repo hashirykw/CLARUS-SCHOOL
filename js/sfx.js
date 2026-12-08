@@ -47,15 +47,16 @@
   });
   addEventListener('submit', () => play('done'), true);
 
-  /* ── the speaker button in the navbar ── */
+  /* ── the speaker button, in the floating dock at the bottom-left (shared with the theme switch) ── */
+  function dock() { let d = document.querySelector('.dock'); if (!d) { d = document.createElement('div'); d.className = 'dock'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Display and sound controls'); document.body.appendChild(d); } return d; }
   const ICON_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
   const ICON_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="m16 9.5 5 5m0-5-5 5"/></svg>';
   function paint(b) { b.innerHTML = on ? ICON_ON : ICON_OFF; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Sound on. Turn sound off' : 'Sound off. Turn sound on'); b.title = on ? 'Sound on' : 'Sound off'; }
   function mount() {
-    const end = document.querySelector('.nav .nav-end') || document.querySelector('.nav-end'); if (!end || end.querySelector('.sfx-btn')) return;
+    const end = dock(); if (end.querySelector('.sfx-btn')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sfx-btn'; paint(b);
     b.addEventListener('click', () => { on = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} paint(b); if (on) { boot(); setTimeout(() => play('tick'), 60); } });
-    end.insertBefore(b, end.firstChild);
+    end.appendChild(b);
   }
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', mount) : mount();
 

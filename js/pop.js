@@ -67,7 +67,7 @@ const MORE = {
 
   /* admissions */
   'enquire': { k: 'Admission process · 01', p: ['Complete the visit request form or contact the school. Our Admissions Office will respond promptly to arrange a visit.'], link: { label: 'Book a visit', href: '/admissions#visit' } },
-  'visit the campus': { k: 'Admission process · 02', p: ['Tour the classrooms, the Digital Library and the Life Skills Lounge, and meet the admissions team.'], link: { label: 'See the campus plan', href: '/about#campus' } },
+  'visit the campus': { k: 'Admission process · 02', p: ['Tour the classrooms, the Digital Library and the Life Skills Lounge, and meet the admissions team.'], link: { label: 'See the campus plan', href: '/campus' } },
   'registration form': { k: 'Admission process · 03', p: ['Complete the registration form and submit it with the documents listed on the admissions page.'], link: { label: 'Documents to bring', href: '/admissions#documents' } },
   'meet and greet': { k: 'Admission process · 04', p: ['An informal interaction with your child, so that they can be placed in the class best suited to their readiness.'] },
   'welcome to clarus': { k: 'Admission process · 05', p: ['Admission is confirmed, and your family receives the house allocation, uniform details and the first-day plan.'] },

@@ -115,7 +115,12 @@ function inkWidth(el) {   // width of the letters themselves, edge to edge
 function fitAll() {
   const h1 = hw.parentElement;
   hw.style.justifyContent = 'flex-start'; h1.style.fontSize = '100px';
-  h1.style.fontSize = (100 * h1.clientWidth / inkWidth(hw) * .995) + 'px';
+  const byWidth = 100 * h1.clientWidth / inkWidth(hw) * .995;
+  // on short desktop screens the word also has to leave room for the 3D model and the copy, so the hero fits one screen;
+  // when it is capped by height the letters track out across the full width instead
+  const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+  const byHeight = innerWidth > 820 ? Math.max(4.5 * rem, (innerHeight - 33 * rem) / .78) : Infinity;
+  h1.style.fontSize = Math.min(byWidth, byHeight) + 'px';
   hw.style.justifyContent = '';
   if (fw) {
     const pad = parseFloat(getComputedStyle(fw).paddingLeft) * 2;
@@ -182,7 +187,7 @@ function reveals() {
   $$('.reveal-img img').forEach(img => gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 85%', toggleActions: 'play none none none' } }));
   $$('.ev').forEach((el, i) => gsap.fromTo(el, { '--ty': '40px', opacity: 0 }, { '--ty': '0px', opacity: 1, duration: 1, ease: 'expo.out', delay: (i % 4) * .08, scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } }));
   $$('.uni-card, .tcard, .enq, .fees, .msg-pol').forEach((el, i) => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', delay: (i % 4) * .08, scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } }));
-  $$('.uni-art svg').forEach(svg => gsap.from(svg, { y: -26, rotate: -3, transformOrigin: '50% 0%', duration: 1.4, ease: 'elastic.out(1,.55)', scrollTrigger: { trigger: svg, start: 'top 85%', toggleActions: 'play none none none' } }));
+  $$('.uni-art svg').forEach(svg => gsap.from(svg, { y: -26, rotate: -3, transformOrigin: '50% 0%', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: svg, start: 'top 85%', toggleActions: 'play none none none' } }));
   $$('.campus-ph .ph-photo').forEach(img => gsap.fromTo(img, { yPercent: -9 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   $$('.campus').forEach(c => gsap.from($$('.campus-txt > *', c), { y: 22, opacity: 0, duration: .9, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: c, start: 'top 70%', toggleActions: 'play none none none' } }));
 }
@@ -312,10 +317,10 @@ function heroIn(fast) {
     .from('.hero-p, .hero-ctas, .hero-classes', { opacity: 0, y: 16, duration: .9 * d, stagger: .08 }, .55 * d)
     .add(play3d, .1 * d)
     .from('.hero-photo picture', { clipPath: 'inset(0 0 100% 0)', duration: 1.4 * d, ease: 'expo.inOut' }, .2 * d)
-    .from('.hero-photo .h', { scale: 0, duration: .5 * d, stagger: .04, ease: 'back.out(3)' }, 1.0 * d)
+    .from('.hero-photo .h', { scale: 0, duration: .7 * d, stagger: .04, ease: 'expo.out' }, 1.0 * d)
     .from('.sel-tag', { opacity: 0, x: -10, duration: .6 * d }, 1.2 * d)
-    .from('.hero-pol', { y: 90, rotate: 8, opacity: 0, duration: 1.3 * d, ease: 'elastic.out(1,.7)' }, 1.0 * d)
-    .from('.hero-star', { scale: 0, rotate: -200, duration: 1.4 * d, ease: 'back.out(2)' }, 1.2 * d)
+    .from('.hero-pol', { y: 70, rotate: 6, opacity: 0, duration: 1.4 * d, ease: 'expo.out' }, 1.0 * d)
+    .from('.hero-star', { scale: 0, rotate: -90, duration: 1.4 * d, ease: 'expo.out' }, 1.2 * d)
     .from('.hero-note', { opacity: 0, x: 20, duration: .8 * d }, 1.5 * d)
     .from('.hero-cue', { opacity: 0, duration: .6 }, 1.6 * d);
   return tl;
@@ -351,7 +356,7 @@ function opening() {
     .from('.pre-foot', { opacity: 0, duration: .6 }, .1)
     .to(pages, { strokeDashoffset: 0, duration: 1.15, ease: 'power2.inOut', stagger: { each: .06, from: 'edges' } }, .15)
     .to(pages, { fillOpacity: 1, strokeWidth: 0, duration: .55, ease: 'power2.out' }, 1.0)
-    .fromTo(star, { opacity: 0, scale: .2, rotate: -140, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, rotate: 0, duration: 1.1, ease: 'back.out(2.4)' }, 1.1)
+    .fromTo(star, { opacity: 0, scale: .2, rotate: -140, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, rotate: 0, duration: 1.2, ease: 'expo.out' }, 1.1)
     .to(letters, { y: 0, duration: 1, ease: 'expo.out', stagger: .05 }, 1.25)
     .to('.pre-tag', { opacity: 1, duration: .7 }, 1.75)
     .to(count, { v: 86, duration: 2.2, ease: 'power1.inOut', onUpdate: show }, .1);

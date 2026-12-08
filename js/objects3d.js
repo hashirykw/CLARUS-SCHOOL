@@ -34,7 +34,7 @@ function cast(o) { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.rece
 
 // a shared render-on-demand loop for one canvas
 function liveCanvas(canvas, scene, camera, { pr, onFrame } = {}) {
-  const renderer = makeRenderer(canvas, pr || Math.min(devicePixelRatio || 1, SMALL() ? 1.3 : 1.6));
+  const renderer = makeRenderer(canvas, pr || Math.min(devicePixelRatio || 1, SMALL() ? 1.5 : 2));
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
   let visible = false, dirty = true;
   const size = () => { const r = canvas.getBoundingClientRect(); renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); dirty = true; };
@@ -167,7 +167,7 @@ export async function books(canvas, classes) {
       tl.from(v.position, { y: `+=${2.4 + j * .15}`, x: `+=${side * 1.6}`, z: '+=1.2', duration: .9, ease: 'power4.out' }, at)
         .from(v.rotation, { z: side * .9, y: side * .6, duration: .9, ease: 'power4.out' }, at);
     }));
-    tl.from(holder.position, { y: '+=2.5', duration: 1, ease: 'bounce.out' }, .5 + k * .045 + .1).from(holder.scale, { x: .001, y: .001, z: .001, duration: .5, ease: 'back.out(2)' }, .5 + k * .045 + .1);
+    tl.from(holder.position, { y: '+=1.6', duration: 1.4, ease: 'expo.out' }, .5 + k * .045 + .1).from(holder.scale, { x: .001, y: .001, z: .001, duration: .9, ease: 'expo.out' }, .5 + k * .045 + .1);
     tl.from(state, { turn: -.45, duration: 2.4, ease: 'power3.out' }, 0);
     ScrollTrigger.create({ trigger: canvas, start: 'top 80%', onEnter: () => tl.play(), toggleActions: 'play none none none' });
     ScrollTrigger.create({ trigger: canvas, start: 'top bottom', end: 'bottom top', onUpdate: s => { state.sc = s.progress; } });

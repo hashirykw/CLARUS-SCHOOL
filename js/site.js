@@ -43,7 +43,8 @@ function onScroll() {
   lastY = y;
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-$$('[data-page]', nav).forEach(a => { if (a.dataset.page === PAGE) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); } });
+const PARENT = { campus: 'about', news: 'life', privacy: 'contact' }[PAGE];
+$$('[data-page]', nav).forEach(a => { if (a.dataset.page === PAGE || (PARENT && a.dataset.page === PARENT && a.matches('.dd-btn'))) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); } });
 if (PAGE === 'home' && 'IntersectionObserver' in window) {
   const links = $$('.links a[data-sec]');
   const io = new IntersectionObserver(es => es.forEach(en => {

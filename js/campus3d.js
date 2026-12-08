@@ -14,7 +14,7 @@ const SMALL = () => innerWidth <= 820;
 /* ───────── materials (shared) ───────── */
 function canvasTex(w, h, draw, rx = 1, ry = 1) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t;
 }
 let TEX = null;
 function textures() {
@@ -22,7 +22,7 @@ function textures() {
   let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   TEX = {
     // card stock: a faint speckle so walls read as paper, not plastic
-    card: canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#F4F0E7'; x.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${rnd() > .5 ? '120,100,70' : '255,255,255'},${.05 + rnd() * .06})`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.5, 1 + rnd() * 1.5); } }, 3, 3),
+    card: canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#F4F0E7'; x.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${rnd() > .5 ? '120,100,70' : '255,255,255'},${.05 + rnd() * .06})`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.5, 1 + rnd() * 1.5); } }, 3, 3),
     // mown lawn: soft alternating stripes
     lawn: canvasTex(512, 64, (x, w, h) => { for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#A6B091' : '#9AA585'; x.fillRect(i * w / 16, 0, w / 16 + 1, h); } }),
     // board: light oak grain
@@ -48,7 +48,7 @@ export function makeMaterials() {
     lawn:   std(0xffffff, { roughness: 1, map: T.lawn }),
     leaf:   std(0x8C9C78, { roughness: .9 }),
     leaf2:  std(0xA7B391, { roughness: .9 }),
-    glass:  std(0x5A6D8D, { roughness: .05, metalness: .35, envMapIntensity: 2.4 }),
+    glass:  new THREE.MeshPhysicalMaterial({ color: 0x55688A, roughness: .06, metalness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 2.2 }),
     frame:  std(0x1C2338, { roughness: .5 }),
     crimson:std(0x8F2A36, { roughness: .6 }),
     sand:   std(0xE9C98A, { roughness: .8 }),
@@ -101,22 +101,42 @@ function treeAt(k, x, z, s = 1, y = 0) {
   k.sphere('leaf', .22 * s, x - .14 * s, y + .78 * s, z + .1 * s, 2);
 }
 
-// the eight-point Clarus star (from the logo), centred, size 1
+// the four-point star from the Clarus logo, centred, height 1
+const STAR = [[0.0048,0.5000],[-0.0002,0.4915],[-0.0223,0.3530],[-0.0323,0.3030],[-0.0423,0.2655],[-0.0737,0.1765],[-0.0952,0.1420],[-0.1138,0.1220],[-0.1487,0.0910],[-0.1748,0.0745],[-0.2062,0.0585],[-0.2362,0.0470],[-0.3212,0.0250],[-0.3962,0.0110],[-0.4662,0.0035],[-0.4748,0.0010],[-0.4782,-0.0020],[-0.4748,-0.0060],[-0.4612,-0.0100],[-0.3987,-0.0165],[-0.2927,-0.0375],[-0.2288,-0.0570],[-0.1562,-0.0925],[-0.1202,-0.1235],[-0.1013,-0.1445],[-0.0743,-0.1835],[-0.0437,-0.2595],[-0.0232,-0.3535],[-0.0093,-0.4320],[-0.0027,-0.4905],[-0.0007,-0.4975],[0.0027,-0.5000],[0.0068,-0.4930],[0.0143,-0.4355],[0.0352,-0.3305],[0.0518,-0.2670],[0.0827,-0.1885],[0.1062,-0.1520],[0.1288,-0.1245],[0.1487,-0.1055],[0.1752,-0.0855],[0.2052,-0.0685],[0.2537,-0.0475],[0.3387,-0.0265],[0.4363,-0.0105],[0.4782,-0.0000],[0.4713,0.0035],[0.4173,0.0120],[0.3887,0.0145],[0.3113,0.0295],[0.2552,0.0440],[0.2162,0.0575],[0.1623,0.0855],[0.1143,0.1270],[0.0957,0.1505],[0.0827,0.1715],[0.0623,0.2195],[0.0437,0.2805],[0.0238,0.3845],[0.0088,0.4905]];
 export function starShape() {
-  const P = [[246.25,78],[255.43,147.83],[278.78,137.47],[268.42,160.82],[338.25,170],[268.42,179.18],[278.78,202.53],[255.43,192.17],[246.25,262],[237.07,192.17],[213.72,202.53],[224.08,179.18],[154.25,170],[224.08,160.82],[213.72,137.47],[237.07,147.83]];
-  const s = new THREE.Shape(); P.forEach(([x, y], i) => { const X = (x - 246.25) / 184, Y = -(y - 170) / 184; i ? s.lineTo(X, Y) : s.moveTo(X, Y); });
+  const s = new THREE.Shape(); STAR.forEach(([x, y], i) => { i ? s.lineTo(x, y) : s.moveTo(x, y); });
   return s;
 }
 
-function signTexture(text, w = 1024, h = 96) {
+/* Building signs carry the real Clarus logo (assets/clarus-logo.svg): the C and star, then the name.
+ * The texture is drawn at once with the name in the school's serif, and the logo is painted in as soon as it loads. */
+let LOGO = null;
+function logoImage() {
+  if (!LOGO) LOGO = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/clarus-logo.svg'; });
+  return LOGO;
+}
+function signTexture(text, w = 2048, h = 192, { word = false } = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const x = c.getContext('2d');
-  x.fillStyle = '#E3DCCD'; x.fillRect(0, 0, w, h);
-  x.fillStyle = '#1C2338'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = `900 ${Math.round(h * .5)}px "Clarus Serif", Cambria, Georgia, serif`;
-  if ('letterSpacing' in x) x.letterSpacing = `${Math.round(h * .12)}px`;
-  x.fillText(text, w / 2, h * .54);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const paint = im => {
+    x.fillStyle = '#E8E1D2'; x.fillRect(0, 0, w, h);
+    x.fillStyle = 'rgba(28,35,56,.18)'; x.fillRect(0, h * .08, w, 2); x.fillRect(0, h * .92 - 2, w, 2);
+    // logo geometry (logo svg viewBox 40 95 1220 690): the C+star occupies x 321–912, y 113–634; the wordmark x 54–1243, y 672–757
+    const markH = h * .74, markW = markH * (591 / 521);
+    let nameW = 0, wordW = 0, wordH = 0;
+    if (word && im) { wordH = h * .36; wordW = wordH * (1189 / 85); }
+    else { x.font = `900 ${Math.round(h * .42)}px "Clarus Serif", Cambria, Georgia, serif`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(h * .1)}px`; nameW = x.measureText(text).width; }
+    const gap = h * .3, total = (im ? markW + gap : 0) + (word && im ? wordW : nameW);
+    let cx = (w - total) / 2;
+    if (im) { x.drawImage(im, 321 - 40, 113 - 95, 591, 521, cx, (h - markH) / 2, markW, markH); cx += markW + gap; }
+    if (word && im) x.drawImage(im, 54 - 40, 672 - 95, 1189, 85, cx, (h - wordH) / 2, wordW, wordH);
+    else { x.fillStyle = '#13254A'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(text, cx, h * .54); }
+    t.needsUpdate = true;
+  };
+  paint(null);
+  logoImage().then(im => { if (im) paint(im); });
+  return t;
 }
 
 /* ───────── the Senior building: a classical hall with portico, wings, cupola ───────── */
@@ -178,7 +198,7 @@ export function seniorStages(M) {
     k.box('frame', .03, 1.55, .08, 0, .32, 2.1);
   }, [0, B, -.6]);
   // portico: steps, columns, entablature with the name, pediment with the gold star
-  const sign = signTexture('THE CLARUS SCHOOL');
+  const sign = signTexture('THE CLARUS SCHOOL', 2368, 192, { word: true });
   stage('portico', k => {
     for (let i = 0; i < 4; i++) k.box('trim', 4.4 - i * .12, .1, 1.7 - i * .18 + .5, 0, i * .1, .2 + i * .09);
     const top = .4;
@@ -271,7 +291,7 @@ export function juniorStages(M) {
     k.cyl('frame', .02, .02, 1.3, -2.3, 0, 1.45, 6); k.cyl('frame', .02, .02, 1.3, -1.1, 0, 1.45, 6);
     k.box('card', 1.1, 1.9, 1.3, -1.7, 0, .2);
   }, [0, B, -1.3]);
-  const sign = signTexture('CLARUS EYES', 768, 96);
+  const sign = signTexture('CLARUS EYES', 1536, 192);
   const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .2), new THREE.MeshStandardMaterial({ map: sign, roughness: .85 }));
   sg.position.set(-1.7, 1.62, .87); stages[1].add(sg);
   stage('play', k => {
@@ -330,7 +350,7 @@ export function peakStages(M) {
     // a low link to the tower
     k.box('card', 1.3, 1.1, 1.6, 1.9, 0, -2.0); windowAt(k, .8, .5, 1.9, .35, -2.0 + .82);
   }, [0, B, 0]);
-  const sign = signTexture('CLARUS PEAK', 768, 96);
+  const sign = signTexture('CLARUS PEAK', 1536, 192);
   const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .2), new THREE.MeshStandardMaterial({ map: sign, roughness: .85 }));
   sg.position.set(-.7, 3.12, -.44); stages[1].add(sg);
   stage('court', k => {
@@ -355,13 +375,13 @@ export function makeRenderer(canvas, pr) {
   r.setPixelRatio(pr);
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04;
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   return r;
 }
 export function stageScene(renderer, stages, { shadowSize = 2048, span = 11 } = {}) {
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42;
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
   pm.dispose();
   const model = new THREE.Group(); stages.forEach(s => model.add(s)); scene.add(model);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xCFC2AA, .55));
@@ -383,7 +403,7 @@ function assemble(tl, stages, { scatter = false } = {}) {
   tl.from(board.position, { y: -1.2, duration: 1.4, ease: 'expo.out' }, 0).from(board.scale, { x: .9, z: .9, duration: 1.4, ease: 'expo.out' }, 0);
   rest.forEach((s, i) => {
     const at = .45 + i * .18;
-    if (s.name === 'roof') { tl.from(s.position, { y: '+=3', duration: 1.2, ease: 'bounce.out' }, 1.15); return; }
+    if (s.name === 'roof') { tl.from(s.position, { y: '+=2.2', duration: 1.5, ease: 'expo.out' }, 1.1); return; }
     tl.from(s.scale, { y: .001, duration: 1.3, ease: 'expo.out' }, at);
     if (scatter) {
       const a = i * 2.1 + 1, r = 5 + i;
@@ -411,7 +431,7 @@ export async function heroModel(canvas, { onReady } = {}) {
   if (document.fonts) { try { await document.fonts.load('900 48px "Clarus Serif"'); } catch (e) {} }
   const M = makeMaterials();
   const stages = seniorStages(M);
-  const renderer = makeRenderer(canvas, Math.min(devicePixelRatio || 1, SMALL() ? 1.3 : 1.6));
+  const renderer = makeRenderer(canvas, Math.min(devicePixelRatio || 1, SMALL() ? 1.5 : 2));
   renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   const { scene } = stageScene(renderer, stages, { shadowSize: SMALL() ? 1024 : 2048 });
   const camera = new THREE.PerspectiveCamera(24, 1.5, .5, 120);
@@ -424,7 +444,7 @@ export async function heroModel(canvas, { onReady } = {}) {
   }
   size(); addEventListener('resize', size);
   const tt = new Turntable(canvas, { center: -.35, range: .72, sweep: 8, hold: 2.4 });
-  const place = () => orbitCamera(camera, -state.a + state.scroll * .5 + state.turn, camera.aspect < 1.2 ? 33 : 34, .42 + state.my * .05 - state.scroll * .06, 1.3);
+  const place = () => orbitCamera(camera, -state.a + state.scroll * .5 + state.turn, camera.aspect < 1.2 ? 33 : camera.aspect > 1.9 ? 27.5 : 31, .42 + state.my * .05 - state.scroll * .06, 1.3);
 
   // assembly: board slides in, the building rises floor by floor, the dome drops on, the gardens grow
   const tl = window.gsap.timeline({ paused: true, defaults: { ease: 'expo.out' }, onUpdate: () => { dirty = true; renderer.shadowMap.needsUpdate = true; }, onComplete: () => { renderer.shadowMap.needsUpdate = true; } });
@@ -441,7 +461,7 @@ export async function heroModel(canvas, { onReady } = {}) {
     const dt = Math.min(.05, time - (last || time)); last = time;
     state.a = tt.update(dt);
     state.mx += (state.tmx - state.mx) * .06; state.my += (state.tmy - state.my) * .06;
-    if (flag && !REDUCE && time - t0 > 1 / 30) { t0 = time; const p = flag.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + .31; p.setZ(i, Math.sin(x * 7 - time * 4) * .03 * x); } p.needsUpdate = true; }
+    if (flag && !REDUCE) { const p = flag.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + .31; p.setZ(i, Math.sin(x * 7 - time * 4) * .03 * x); } p.needsUpdate = true; }
     if (REDUCE && !dirty) return false;
     place(); dirty = false; return true;
   });
@@ -455,7 +475,7 @@ export async function campusLive(canvas, kind, { start = 0, speed = 1 } = {}) {
   if (document.fonts) { try { await document.fonts.load('900 48px "Clarus Serif"'); } catch (e) {} }
   const M = makeMaterials();
   const stages = kind === 'junior' ? juniorStages(M) : kind === 'peak' ? peakStages(M) : seniorStages(M);
-  const renderer = makeRenderer(canvas, Math.min(devicePixelRatio || 1, SMALL() ? 1.25 : 1.5));
+  const renderer = makeRenderer(canvas, Math.min(devicePixelRatio || 1, SMALL() ? 1.4 : 2));
   renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   const { scene } = stageScene(renderer, stages, { shadowSize: 1024, span: kind === 'junior' ? 9 : 11 });
   const camera = new THREE.PerspectiveCamera(24, 1.5, .5, 120);

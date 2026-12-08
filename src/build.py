@@ -16,6 +16,12 @@ META = {
                  'Admissions for 2026 are open for Nursery, KG, Class 1 and Class 2. The admission process, required documents, campus visits and FAQs.'),
   'contact':    ('Contact · The Clarus School',
                  'Contact The Clarus School for admissions and campus visits, view career opportunities, and access the parent portal.'),
+  'campus':     ('Campus & Facilities · The Clarus School',
+                 'The Clarus campuses and learning spaces: classrooms, the Digital Library, the Life Skills Lounge, reception and the ground-floor plan.'),
+  'news':       ('News & Events · The Clarus School',
+                 'Announcements from The Clarus School and the school calendar for the 2026 session.'),
+  'privacy':    ('Privacy & Cookies · The Clarus School',
+                 'How The Clarus School website handles your information and uses cookies, and how to change your choices.'),
   'portal':     ('Parent & Student Portal · The Clarus School',
                  'The Clarus parent and student portal opens with the first term.'),
 }

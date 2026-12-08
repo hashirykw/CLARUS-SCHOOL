@@ -19,7 +19,7 @@ if (!REDUCE && Lenis && gsap) {
   gsap.ticker.lagSmoothing(0);
 }
 window.__lenis = lenis;
-// arriving at /about#campus: land on the section once fonts have settled the layout
+// arriving at /campus: land on the section once fonts have settled the layout
 if (location.hash.length > 1) {
   const go = () => { const el = document.getElementById(location.hash.slice(1)); if (el) { const y = el.getBoundingClientRect().top + scrollY; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); } };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(go));
@@ -114,7 +114,7 @@ if (!REDUCE && gsap && ScrollTrigger) {
     if (!below(h)) return;
     gsap.from($$('.ln > span', h), { yPercent: 105, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
-  const groups = ['.values', '.symbols', '.steps', '.stage-list', '.approach', '.assoc', '.progs', '.houses', '.evlist', '.process', '.reach', '.roles', '.vm', '.commit ul', '.way', '.chain', '.lead-grid', '.clubs', '.doc-list', '.anat'];
+  const groups = ['.values', '.symbols', '.steps', '.stage-list', '.approach', '.assoc', '.progs', '.houses', '.evlist', '.process', '.reach', '.roles', '.vm', '.commit ul', '.way', '.chain', '.lead-grid', '.clubs', '.doc-list', '.anat', '.news-list'];
   groups.forEach(sel => $$(sel).forEach(list => {
     if (!below(list)) return;
     gsap.from(list.children, { y: 28, opacity: 0, duration: .8, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: list, start: 'top 86%', once: true } });
