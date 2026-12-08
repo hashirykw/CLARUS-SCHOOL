@@ -14,7 +14,7 @@ const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SMALL = () => innerWidth <= 820;
 const { gsap, ScrollTrigger } = window;
 
-const NAVY = 0x1C2338, CRIMSON = 0x8F2A36, GOLD = 0xD8A63C, PAPER = 0xF4F0E7;
+const NAVY = 0x13254A, CRIMSON = 0x1D4FB8, GOLD = 0xE9A21A, PAPER = 0xF4F0E7;  // the logo palette: navy, royal blue (name kept), amber
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .7, metalness: 0, ...o });
 const goldM = () => std(GOLD, { roughness: .26, metalness: .8, envMapIntensity: 1.4 });
 
@@ -52,7 +52,7 @@ function liveCanvas(canvas, scene, camera, { pr, onFrame } = {}) {
 function spineLabel(title, num, open) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
   const x = c.getContext('2d');
-  const ink = open ? '#E3B85A' : '#1C2338';
+  const ink = open ? '#F5A300' : '#1C2338';
   x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = '700 20px "Clarus Serif", Cambria, Georgia, serif'; if ('letterSpacing' in x) x.letterSpacing = '4px';
   x.fillText(num, 256, 30);
@@ -65,7 +65,7 @@ function spineLabel(title, num, open) {
 }
 function coverLabel(title, num, open) {
   const c = document.createElement('canvas'); c.width = 640; c.height = 400;
-  const x = c.getContext('2d'), ink = open ? '#E3B85A' : '#7A5A2A';
+  const x = c.getContext('2d'), ink = open ? '#F5A300' : '#7A5A2A';
   x.strokeStyle = ink; x.lineWidth = 4; x.strokeRect(22, 22, 596, 356); x.lineWidth = 1.5; x.strokeRect(36, 36, 568, 328);
   x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = '700 30px "Clarus Serif", Cambria, Georgia, serif'; if ('letterSpacing' in x) x.letterSpacing = '8px';
@@ -95,11 +95,11 @@ export async function books(canvas, classes) {
   if (document.fonts) { try { await document.fonts.load('900 40px "Clarus Serif"'); await document.fonts.load('700 20px "Clarus Serif"'); } catch (e) {} }
   const scene = lightScene(null, { span: 7, key: [-6, 10, 8], env: .65 });
   const leather = {
-    navy: std(0x1E2742, { roughness: .42, metalness: .05, envMapIntensity: 1.2 }),
-    ox:   std(0x6A1E2B, { roughness: .45, metalness: .05, envMapIntensity: 1.2 }),
+    navy: std(0x13254A, { roughness: .42, metalness: .05, envMapIntensity: 1.2 }),
+    ox:   std(0x1D4FB8, { roughness: .45, metalness: .05, envMapIntensity: 1.2 }),
     tan:  std(0x8E6038, { roughness: .5, envMapIntensity: 1.1 }),
     vell: std(0xEDE4D0, { roughness: .6 }),
-    green:std(0x2F4A3A, { roughness: .45, envMapIntensity: 1.1 }),
+    green:std(0x0E3BA8, { roughness: .45, envMapIntensity: 1.1 }),
   };
   const pages = std(0xF4EEDD, { roughness: .9 }), gilt = goldM();
   const marble = std(0xEEE8DC, { roughness: .28, envMapIntensity: 1.3 });
@@ -218,7 +218,7 @@ function flask() {
   const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, transmission: .92, thickness: .3, ior: 1.4, transparent: true });
   g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 48), glass));
   const liq = [[0, .06], [.88, .06], [.93, .14], [.62, .78], [0, .78]].map(([x, y]) => new THREE.Vector2(x, y));
-  g.add(new THREE.Mesh(new THREE.LatheGeometry(liq, 48), std(CRIMSON, { roughness: .2, emissive: 0x3a0a10, emissiveIntensity: .4 })));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(liq, 48), std(CRIMSON, { roughness: .2, emissive: 0x0a1a40, emissiveIntensity: .4 })));
   const cork = new THREE.Mesh(new THREE.CylinderGeometry(.36, .31, .32, 24), std(0xB08A5B, { roughness: .9 })); cork.position.y = 2.36; g.add(cork);
   [[.2, 1.1, .1, .11], [-.15, 1.5, .05, .08], [.05, 1.9, -.05, .06]].forEach(([x, y, z, r]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), std(0xF3D9DC, { roughness: .1, transparent: true, opacity: .8 })); b.position.set(x, y, z); g.add(b); });
   return g;

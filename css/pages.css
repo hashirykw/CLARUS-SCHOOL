@@ -12,7 +12,7 @@
   --ink-corr:oklch(23% .04 262);
   --gold-wash:oklch(80% .14 80 / .3);
   --gold-tint:oklch(80% .14 80 / .12);
-  --crimson-tint:oklch(47% .16 20 / .12);
+  --crimson-tint:rgb(29 92 208 / .12);
   --hair:oklch(0% 0 0 / .05);
   --wing:oklch(95% .01 85 / .16);
 }
@@ -488,7 +488,7 @@ html.pop-open{overflow:hidden}
 .pop-in{position:relative;max-height:min(90svh,48rem);overflow:auto;overscroll-behavior:contain;background:var(--paper-hi);box-shadow:0 50px 100px -30px oklch(10% .03 262 / .7),0 0 0 1px oklch(100% 0 0 / .06);
   opacity:0;transform:translateY(22px) scale(.97);transition:opacity .3s var(--ease-out),transform .45s var(--ease-out)}
 .cpop.on .pop-in{opacity:1;transform:none}
-.pop-head{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.6rem,4vw,2.6rem) clamp(1.6rem,4vw,2.8rem) clamp(1.4rem,3vw,2rem);background:var(--ink) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px;color:var(--on-ink);border-bottom:4px solid var(--crimson)}
+.pop-head{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.6rem,4vw,2.6rem) clamp(1.6rem,4vw,2.8rem) clamp(1.4rem,3vw,2rem);background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;color:var(--on-ink);border-bottom:4px solid var(--crimson)}
 .pop-in.has-colour .pop-head{border-bottom-color:var(--pc)}
 .pop-head::after{content:"";position:absolute;z-index:-1;right:-4rem;bottom:-6rem;width:16rem;height:16rem;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklch,var(--gold) 32%,transparent),transparent)}
 .pop-in.has-colour .pop-head::after{background:radial-gradient(closest-side,color-mix(in oklch,var(--pc) 45%,transparent),transparent)}
@@ -731,7 +731,7 @@ html.pop-open{overflow:hidden}
 .csel-btn{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;height:3.1rem;padding:0 .2rem;border-bottom:1.5px solid var(--ink);font-size:1.05rem;text-align:left;transition:border-color .25s,background .25s}
 .csel-btn .is-ph{color:var(--ink-3)}
 .csel-btn i{flex:none;width:.55rem;height:.55rem;border-right:1.8px solid var(--ink);border-bottom:1.8px solid var(--ink);rotate:45deg;translate:0 -.15rem;transition:rotate .3s var(--ease-out),translate .3s var(--ease-out)}
-.csel.open .csel-btn,.csel-btn:focus-visible{outline:0;border-color:var(--crimson);background:oklch(47% .16 20 / .04)}
+.csel.open .csel-btn,.csel-btn:focus-visible{outline:0;border-color:var(--crimson);background:rgb(29 92 208 / .05)}
 .csel.open .csel-btn i{rotate:225deg;translate:0 .15rem}
 .field.bad .csel-btn,.csel.bad .csel-btn{border-color:var(--crimson)}
 .csel-list{position:absolute;left:0;right:0;top:calc(100% + .5rem);z-index:40;max-height:17rem;overflow:auto;overscroll-behavior:contain;padding:.4rem;border:1px solid var(--card-line);border-radius:14px;background:var(--paper-hi);box-shadow:0 30px 60px -28px oklch(19.5% .042 262 / .55),0 0 0 1px oklch(100% 0 0 / .4) inset;
@@ -786,7 +786,7 @@ html.menu-open .nav,html.menu-open .nav.is-solid{background:var(--paper-hi);-web
 .menu-pop .mp-list a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.78rem .2rem .78rem 1rem;border:0;border-bottom:1px solid oklch(19.5% .042 262 / .08);
   font:500 .98rem/1.2 var(--font-body,inherit);text-transform:none;letter-spacing:0;color:var(--ink-2);transition:color .2s,padding .3s var(--ease-out),background .2s}
 .menu-pop .mp-list li:last-child a{border-bottom:0}
-.menu-pop .mp-list a:hover,.menu-pop .mp-list a:focus-visible,.menu-pop .mp-list a[aria-current]{color:var(--crimson);padding-left:1.25rem;background:oklch(47% .16 20 / .04)}
+.menu-pop .mp-list a:hover,.menu-pop .mp-list a:focus-visible,.menu-pop .mp-list a[aria-current]{color:var(--crimson);padding-left:1.25rem;background:rgb(29 92 208 / .05)}
 .mp-arw{flex:none;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:translate .3s var(--ease-out),opacity .2s}
 .menu-pop .mp-list a:hover .mp-arw{translate:3px 0;opacity:1}
 .mp-foot{margin-top:auto;display:grid;gap:1rem;padding:1.3rem var(--gutter) calc(1.3rem + env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--paper)}

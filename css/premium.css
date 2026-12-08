@@ -102,9 +102,6 @@ html[data-theme="dark"]{
   --ink:oklch(95% .01 85);
   --ink-2:oklch(85% .016 85);
   --ink-3:oklch(72% .022 262);
-  --crimson:oklch(64% .19 22);
-  --crimson-hi:oklch(70% .19 24);
-  --crimson-lo:oklch(55% .17 20);
   --highlight:oklch(80% .14 80 / .35);
   --shadow:oklch(4% .02 262 / .7);
   --glass:oklch(22% .04 262 / .66);
@@ -113,9 +110,9 @@ html[data-theme="dark"]{
 }
 html[data-theme="dark"] body{background:var(--paper)}
 html[data-theme="dark"] .paper{background:var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px repeat}
-html[data-theme="dark"] .ink{background:var(--night) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px repeat}
+html[data-theme="dark"] .ink{background:var(--night) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat}
 html[data-theme="dark"] .tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/night-tile.webp) 0 100%/1008px 1008px repeat}
-html[data-theme="dark"] .ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--night) url(../assets/tex/ink-tile.webp) 0 100%/1008px 1008px repeat}
+html[data-theme="dark"] .ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--night) url(../assets/tex/navy-tile.webp) 0 100%/1008px 1008px repeat}
 html[data-theme="dark"].opening .pre{background:var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px}
 html[data-theme="dark"] .pre-sheet{background:var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px repeat}
 html[data-theme="dark"] .nav.is-solid,html[data-theme="dark"].menu-open .nav{background:oklch(19% .035 262 / .82);box-shadow:0 1px 0 var(--rule),inset 0 -1px 0 oklch(100% 0 0 / .04)}
@@ -146,7 +143,7 @@ html[data-theme="dark"] .chat-btn{color:oklch(96% .008 85)}
 html[data-theme="dark"] .chat-btn:hover,html[data-theme="dark"].chat-open .chat-btn{background:var(--crimson)}
 /* the round "+" badge on cards: a light disc keeps its dark plus readable at night */
 html[data-theme="dark"] .poppable:not(a):not(button)::after,html[data-theme="dark"] .lex::after{
-  background:oklch(100% 0 0 / .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EDE8DC' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;
+  background:oklch(100% 0 0 / .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3F1EA' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;
   border-color:oklch(100% 0 0 / .16)}
 html[data-theme="dark"] .poppable:hover::after,html[data-theme="dark"] .lex:hover::after{background-color:var(--crimson);border-color:transparent}
 /* artwork with a light and a dark version */
@@ -177,9 +174,9 @@ html[data-theme="dark"] .for-light{display:none}
 /* ───────── 6 · the ribbon under the hero ─────────
  * A woven sash: two gold hairlines, school names in display caps, the approved lines in italic gold,
  * the logo's own star between them, soft fades at both ends. */
-.band.ribbon{position:relative;z-index:3;padding:0;border:0;background:var(--ink) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px;
+.band.ribbon{position:relative;z-index:3;padding:0;border:0;background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;
   box-shadow:0 18px 40px -26px oklch(10% .04 262 / .8),0 -1px 0 oklch(100% 0 0 / .04)}
-html[data-theme="dark"] .band.ribbon{background:var(--night) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px}
+html[data-theme="dark"] .band.ribbon{background:var(--night) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px}
 .band.ribbon::before,.band.ribbon::after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none;z-index:2;
   background:linear-gradient(90deg,transparent,oklch(80% .14 80 / .7) 12%,oklch(86% .12 86 / .95) 50%,oklch(80% .14 80 / .7) 88%,transparent)}
 .band.ribbon::before{top:6px}
@@ -241,7 +238,7 @@ html body .chat-btn{height:3.1rem;padding:0 1.05rem 0 .4rem;gap:.7rem;border-rad
 html body .chat-btn:hover{background:var(--slab);transform:translateY(-2px);box-shadow:0 22px 40px -18px oklch(10% .04 262 / .85)}
 .chat-btn .chat-ic{display:none}
 .chat-btn::before{content:"";width:2.3rem;height:2.3rem;flex:none;border-radius:3px;
-  background:var(--paper-hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E0A51C' d='M12 0c.6 6.4 1.9 9.6 3.6 10.6 1.5.9 4.3 1.3 8.4 1.4-4.1.1-6.9.5-8.4 1.4-1.7 1-3 4.2-3.6 10.6-.6-6.4-1.9-9.6-3.6-10.6C6.9 12.5 4.1 12.1 0 12c4.1-.1 6.9-.5 8.4-1.4C10.1 9.6 11.4 6.4 12 0z'/%3E%3C/svg%3E") center/1.05rem no-repeat;
+  background:var(--paper-hi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F5A300' d='M12 0c.6 6.4 1.9 9.6 3.6 10.6 1.5.9 4.3 1.3 8.4 1.4-4.1.1-6.9.5-8.4 1.4-1.7 1-3 4.2-3.6 10.6-.6-6.4-1.9-9.6-3.6-10.6C6.9 12.5 4.1 12.1 0 12c4.1-.1 6.9-.5 8.4-1.4C10.1 9.6 11.4 6.4 12 0z'/%3E%3C/svg%3E") center/1.05rem no-repeat;
   transition:rotate .6s var(--ease-out)}
 html[data-theme="dark"] .chat-btn::before{background-color:oklch(23% .04 262)}
 .chat-btn:hover::before{rotate:90deg}
@@ -249,7 +246,7 @@ html[data-theme="dark"] .chat-btn::before{background-color:oklch(23% .04 262)}
 html.chat-open body .chat-btn{background:var(--crimson)}
 html body .chat-pop{border-radius:6px;overflow:hidden;background:var(--paper-hi);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--rule);border-top:0;
   box-shadow:0 40px 80px -36px oklch(10% .04 262 / .6),0 1px 0 var(--rule)}
-.chat-head{background:var(--slab) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px;color:var(--on-slab);border-bottom:0;padding:1rem 1rem .95rem 1.1rem}
+.chat-head{background:var(--slab) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;color:var(--on-slab);border-bottom:0;padding:1rem 1rem .95rem 1.1rem}
 .chat-head .chat-mark{width:2.2rem;padding:.3rem;background:var(--paper-hi);border-radius:3px;color:var(--ink)}
 .chat-head .chat-mark .mk-pages{fill:#13254A}
 .chat-head .chat-s{color:var(--on-ink-3)}
@@ -273,14 +270,14 @@ html[data-theme="dark"] .paper{background:
   var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px repeat}
 html[data-theme="dark"] .ink{background:
   radial-gradient(60rem 30rem at 85% 0%,oklch(26% .06 262 / .45),transparent 65%),
-  var(--night) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px repeat}
+  var(--night) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat}
 
 /* ───────── 12 · new pages: campus, news, privacy ───────── */
 .campus-more{margin-top:clamp(2rem,4vw,3rem)}
 .spaces .val-ic{width:2.6rem;height:2.6rem}
 .news{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--card-gap,1.2rem);align-items:stretch}
 .news-lead{position:relative;display:flex;flex-direction:column;gap:1rem;padding:clamp(1.6rem,3vw,2.6rem);border-radius:var(--card-r,16px);overflow:hidden;
-  background:var(--slab) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px;color:var(--on-slab);box-shadow:var(--card-sh-hi)}
+  background:var(--slab) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;color:var(--on-slab);box-shadow:var(--card-sh-hi)}
 .news-lead::after{content:"";position:absolute;right:-3rem;bottom:-3rem;width:14rem;height:14rem;border-radius:50%;background:radial-gradient(closest-side,oklch(80% .14 80 / .28),transparent);pointer-events:none}
 .news-lead h3{font:900 clamp(1.5rem,1.1rem + 1.4vw,2.4rem)/1.02 var(--font-display);text-transform:uppercase;max-width:16ch}
 .news-lead p{color:var(--on-ink-2);max-width:46ch}
@@ -358,3 +355,132 @@ html[data-theme="dark"] :is(.logo-tile,.lg-img) img{filter:drop-shadow(0 0 .6px 
 html[data-theme="dark"] .brand-type{fill:oklch(95% .01 85)}
 html[data-theme="dark"] :is(.brand-mark,.promise-mark,.crest-card svg,.curtain svg){filter:brightness(1.35) saturate(1.1)}
 .chat-head .chat-mark{background:oklch(98.5% .005 85)}
+
+/* ───────── 18 · the logo's palette, everywhere ─────────
+ * Every colour now comes from the Clarus logo (assets/clarus-logo.svg):
+ *   navy #13254A (wordmark) · royal blues #2C9BFF → #1D63D8 → #0E3BA8 (book) and #1D5CD0 → #0F3597 → #0A2878 (the C) · amber #F5A300 (star).
+ * The old crimson accent token keeps its name (--crimson) so every component follows, but it now holds the logo's royal blue. */
+:root{
+  --ink:#13254A;
+  --ink-2:#33456A;
+  --ink-3:#5A6886;
+  --on-ink:#F3F1EA;
+  --on-ink-2:#C2CCE0;
+  --on-ink-3:#8E9CBB;
+  --grid-ink:#1A2E58;
+  --rule-ink:#26407A;
+  --crimson:#1D5CD0;
+  --crimson-hi:#1D63D8;
+  --crimson-lo:#0F3597;
+  --gold:#F5A300;
+  --gold-deep:#D98C00;
+  --highlight:rgb(245 163 0 / .28);
+  --shadow:rgb(10 40 120 / .2);
+  --star-l:#F5A300;--star-d:#D98C00;--star-lx:#FFC24D;--star-dx:#E59A00;
+  --slab:#0E1F42;
+  --on-slab:#F3F1EA;
+}
+html[data-theme="dark"]{
+  --crimson:#5AA9FF;
+  --crimson-hi:#7DBBFF;
+  --crimson-lo:#2C9BFF;
+  --gold:#FFB21F;
+  --gold-deep:#F5A300;
+  --paper:#0F1A33;
+  --paper-hi:#14213F;
+  --paper-2:#0C162C;
+  --grid:#1A2A4D;
+  --rule:#2A3D66;
+  --ink:#F3F1EA;
+  --ink-2:#D3D9E6;
+  --ink-3:#97A5C2;
+  --night:#08112A;
+  --slab:#08112A;
+  --highlight:rgb(255 178 31 / .3);
+}
+/* buttons: logo navy slabs, royal blue on hover; in dark, a light slab with navy type */
+.btn:hover,.btn:focus-visible{background:var(--crimson)}
+html[data-theme="dark"] .btn{color:#0E1F42}
+html[data-theme="dark"] .btn:hover,html[data-theme="dark"] .btn:focus-visible{background:#2C9BFF;color:#08112A}
+html[data-theme="dark"] .btn-crimson{background:#1D5CD0;color:#F3F1EA}
+html[data-theme="dark"] .btn-crimson:hover{background:#2C9BFF;color:#08112A}
+.u-stitch{stroke:#1D5CD0}
+
+/* ───────── 19 · School life, redesigned ─────────
+ * 01 Every week: a bento of the six programmes on logo navy, DEAR Time as the feature tile in the logo's C gradient.
+ * 02 Every year: the four events hang from a timeline rail (royal blue to amber), each a clean card with its 3D object on a halo. */
+.life-part{margin-top:clamp(2.6rem,5vw,4rem)}
+.life-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem 2rem}
+.life-k{display:flex;align-items:center;gap:.8rem;color:var(--on-ink-2);margin-bottom:1.2rem}
+.life-k b{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid var(--rule-ink);border-radius:4px;color:var(--gold);font-weight:700}
+.life-note{max-width:46ch;color:var(--on-ink-3);font-size:.9rem;margin-bottom:1.2rem}
+.life-all{margin-top:clamp(1.6rem,3vw,2.2rem);color:var(--on-ink)}
+
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(10.5rem,auto);gap:clamp(.7rem,1.2vw,1rem)}
+.wk{position:relative;display:flex;flex-direction:column;gap:1rem;padding:clamp(1.1rem,1.8vw,1.5rem);border-radius:14px;overflow:hidden;isolation:isolate;
+  color:var(--on-ink);background:linear-gradient(180deg,rgb(255 255 255 / .045),rgb(255 255 255 / .015));border:1px solid rgb(255 255 255 / .08);
+  transition:transform .55s var(--ease-out),border-color .4s,box-shadow .55s var(--ease-out),background-color .4s}
+.wk::before{content:"";position:absolute;z-index:-1;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgb(44 155 255 / .22),transparent);opacity:0;transition:opacity .5s}
+.wk:hover,.wk:focus-visible{transform:translateY(-4px);border-color:rgb(245 163 0 / .45);box-shadow:0 30px 50px -30px rgb(3 10 30 / .9)}
+.wk:hover::before,.wk:focus-visible::before{opacity:1}
+.wk-wide{grid-column:span 2}
+.wk-feat{grid-column:span 2;grid-row:span 2;justify-content:space-between;padding:clamp(1.5rem,2.6vw,2.3rem);border-color:rgb(44 155 255 / .3);
+  background:radial-gradient(80% 70% at 100% 0%,rgb(245 163 0 / .22),transparent 60%),linear-gradient(150deg,#1D5CD0 0%,#0F3597 55%,#0A2878 100%)}
+.wk-feat::before{display:none}
+.wk-feat::after{content:"";position:absolute;z-index:-1;right:-2rem;bottom:-2rem;width:13rem;height:13rem;opacity:.14;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M12 0c.6 6.4 1.9 9.6 3.6 10.6 1.5.9 4.3 1.3 8.4 1.4-4.1.1-6.9.5-8.4 1.4-1.7 1-3 4.2-3.6 10.6-.6-6.4-1.9-9.6-3.6-10.6C6.9 12.5 4.1 12.1 0 12c4.1-.1 6.9-.5 8.4-1.4C10.1 9.6 11.4 6.4 12 0z'/%3E%3C/svg%3E") center/contain no-repeat;transition:rotate 1.2s var(--ease-out)}
+.wk-feat:hover::after{rotate:45deg}
+.wk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.wk-ic{width:2.9rem;height:2.9rem;padding:.55rem;border-radius:8px;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .1);
+  fill:none;stroke:var(--on-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:background .4s,border-color .4s}
+.wk-ic .g{stroke:var(--gold)}
+.wk-ic circle.g{fill:var(--gold);stroke:none}
+.wk:hover .wk-ic{background:rgb(245 163 0 / .12);border-color:rgb(245 163 0 / .4)}
+.wk-feat .wk-ic{width:3.4rem;height:3.4rem;background:rgb(255 255 255 / .12);border-color:rgb(255 255 255 / .22)}
+.wk-n{color:var(--on-ink-3)}
+.wk-feat .wk-n{color:#FFD27A}
+.wk-txt{display:flex;flex-direction:column;gap:.4rem;margin-top:auto;padding-right:2.2rem}
+.wk-txt b{font:900 clamp(1.05rem,.85rem + .6vw,1.35rem)/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.005em}
+.wk-txt>span:not(.lbl){color:var(--on-ink-2);font-size:.9rem;line-height:1.5;max-width:40ch}
+.wk-feat .wk-txt{padding-right:0;gap:.8rem}
+.wk-feat .wk-k{color:#FFD27A}
+.wk-feat .wk-txt b{font-size:clamp(1.6rem,1.1rem + 1.8vw,2.7rem);line-height:1;max-width:14ch}
+.wk-feat .wk-txt>span:not(.lbl){color:#DCE6FB;font-size:1rem}
+.wk-go{position:absolute;right:clamp(1rem,1.6vw,1.3rem);bottom:clamp(1rem,1.6vw,1.3rem);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:4px;
+  border:1px solid rgb(255 255 255 / .14);color:var(--on-ink);transition:background .35s,border-color .35s,transform .45s var(--ease-out)}
+.wk-go .arw{width:.95rem;height:.95rem}
+.wk:hover .wk-go{background:var(--gold);border-color:var(--gold);color:#13254A;transform:translate(2px,-2px)}
+.wk-feat .wk-go{position:static;align-self:flex-start;margin-top:.4rem}
+@media (max-width:1000px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-feat{grid-row:auto}.wk-wide{grid-column:auto}}
+@media (max-width:560px){.week{grid-template-columns:minmax(0,1fr)}.wk-feat,.wk-wide{grid-column:auto}.week{grid-auto-rows:auto}}
+
+/* the year: a rail with a node above each event */
+.life .ev-rail{position:relative;gap:clamp(.8rem,1.4vw,1.2rem);padding-top:2.4rem}
+.life .ev-rail::before{content:"";position:absolute;left:0;right:0;top:.85rem;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#1D5CD0,#2C9BFF 45%,#F5A300)}
+.life .ev{overflow:visible;border-radius:14px;border:1px solid rgb(255 255 255 / .08);
+  background:linear-gradient(180deg,rgb(255 255 255 / .05),rgb(255 255 255 / .015));box-shadow:none}
+.life .ev::before{content:"";position:absolute;left:1.5rem;top:calc(-2.4rem + .85rem - .45rem);width:.9rem;height:.9rem;rotate:45deg;
+  background:#F5A300;box-shadow:0 0 0 4px var(--slab),0 0 18px rgb(245 163 0 / .6)}
+.life .ev::after{content:"";position:absolute;left:calc(1.5rem + .43rem);top:calc(-2.4rem + .85rem + .5rem);width:1px;height:1.1rem;background:rgb(245 163 0 / .5)}
+.life .ev:hover{transform:translateY(-4px);border-color:rgb(245 163 0 / .45);background:linear-gradient(180deg,rgb(255 255 255 / .07),rgb(255 255 255 / .02));box-shadow:0 30px 50px -30px rgb(3 10 30 / .9)}
+.life .ev-stage{border-radius:13px 13px 0 0;aspect-ratio:1/.72;border-bottom:1px solid rgb(255 255 255 / .07);
+  background:radial-gradient(46% 52% at 50% 52%,rgb(44 155 255 / .28),rgb(29 92 208 / .08) 60%,transparent 75%)}
+.life .ev-arch,.life .ev-plinth{display:none}
+.life .ev-stage::after{content:"";position:absolute;left:50%;bottom:12%;width:44%;height:9%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0 / .45),transparent)}
+.life .ev-stage .ev-3d{--s:min(66%,12rem);bottom:14%}
+.life .ev-rn{top:1rem;left:1.1rem;font:900 .78rem/1 var(--font-display);letter-spacing:.14em;color:var(--gold);opacity:1}
+.life .ev-body{padding:clamp(1.1rem,1.6vw,1.4rem)}
+.life .ev-body .ev-when{color:var(--gold)}
+.life .ev-foot{border-top-color:rgb(255 255 255 / .08)}
+.life .ev:hover .ev-more{color:var(--gold)}
+@media (max-width:1100px){.life .ev-rail::before{display:none}.life .ev-rail{padding-top:0}.life .ev::before,.life .ev::after{display:none}}
+@media (max-width:560px){.life .ev{display:grid;grid-template-columns:40% 1fr}.life .ev-stage{border-radius:13px 0 0 13px;border-bottom:0;border-right:1px solid rgb(255 255 255 / .07);aspect-ratio:auto}}
+
+/* dark surfaces in the logo navy: navy-tile.webp (light theme) and deep-tile.webp (dark theme) replace the old near-black ink texture */
+.ink{background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat;background-color:#0F2044}
+.ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,#0F2044 url(../assets/tex/navy-tile.webp) 0 100%/1008px 1008px repeat}
+html[data-theme="dark"] .ink{background:radial-gradient(60rem 30rem at 85% 0%,rgb(29 92 208 / .22),transparent 65%),#09122A url(../assets/tex/deep-tile.webp) 0 0/1008px 1008px repeat}
+html[data-theme="dark"] .ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,#09122A url(../assets/tex/deep-tile.webp) 0 100%/1008px 1008px repeat}
+html[data-theme="dark"] .band.ribbon,html[data-theme="dark"] .chat-head,html[data-theme="dark"] .news-lead{background-image:url(../assets/tex/deep-tile.webp)}

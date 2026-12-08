@@ -449,39 +449,67 @@ d.classList.add('js');if(seen||matchMedia('(prefers-reduced-motion: reduce)').ma
   </div>
 </section>
 
-<!-- ═══════════ 9 · SCHOOL LIFE ═══════════ -->
+<!-- ═══════════ 9 · SCHOOL LIFE ═══════════
+     Two parts: "every week" (a bento of the six programmes, DEAR Time as the feature tile)
+     and "every year" (the four events on a timeline rail; each card opens the event dialog in js/clarus.js). -->
 <section class="life ink tear-t" id="life" aria-labelledby="life-h">
   <div class="wrap">
     <div class="sec-head sec-head-row">
       <div>
         <p class="lbl sec-k"><i></i>School life</p>
-        <h2 class="h2" id="life-h"><span class="ln"><span>School</span></span><span class="ln"><span><em>life.</em></span></span></h2>
+        <h2 class="h2" id="life-h"><span class="ln"><span>Life at</span></span><span class="ln"><span><em>Clarus.</em></span></span></h2>
       </div>
-      <p class="sec-p">The school calendar planned for our first academic session. Dates will be confirmed with families in advance. Select an event for details.</p>
+      <p class="sec-p">Beyond the classroom, every Clarus day makes room for reading, robotics, music, sport, art and life skills, and every year is marked by occasions the whole school shares.</p>
     </div>
-    <div class="ev-grid">
+
+    <div class="life-part">
+      <p class="lbl life-k"><b>01</b>Every week</p>
+      <div class="week">
+        <a class="wk wk-feat" href="/life#dear">
+          <span class="wk-top"><svg class="wk-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12c7-3 13-2 20 2 7-4 13-5 20-2v26c-7-3-13-2-20 2-7-4-13-5-20-2z"/><path class="g" d="M24 14v26"/></svg><span class="lbl wk-n">Every day</span></span>
+          <span class="wk-txt"><span class="lbl wk-k">DEAR Time · Drop Everything And Read</span><b>Once a day, the whole school pauses and reads.</b><span>Students, teachers and staff alike set everything aside for a book, in English and Urdu, at the heart of the Digital Library.</span></span>
+          <span class="wk-go" aria-hidden="true"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="wk wk-wide" href="/life#programs">
+          <span class="wk-top"><svg class="wk-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="3"/><path d="M24 14V8"/><circle class="g" cx="24" cy="6" r="2.5"/><circle cx="18" cy="24" r="3"/><circle cx="30" cy="24" r="3"/><path d="M19 31h10"/></svg><span class="lbl wk-n">02</span></span>
+          <span class="wk-txt"><b>Robotics</b><span>Design, build and program with LEGO Education and VEX kits.</span></span>
+          <span class="wk-go" aria-hidden="true"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="wk" href="/life#programs">
+          <span class="wk-top"><svg class="wk-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22"/><path d="M24 22c0-7-5-12-12-12 0 7 5 12 12 12z"/><path class="g" d="M24 26c0-6 4-10 10-10 0 6-4 10-10 10z"/></svg><span class="lbl wk-n">03</span></span>
+          <span class="wk-txt"><b>Life skills</b><span>Communication, responsibility and care, practised daily.</span></span>
+          <span class="wk-go" aria-hidden="true"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="wk" href="/life#programs">
+          <span class="wk-top"><svg class="wk-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V10l20-4v26"/><circle cx="13" cy="36" r="5"/><circle class="g" cx="33" cy="32" r="5"/></svg><span class="lbl wk-n">04</span></span>
+          <span class="wk-txt"><b>Music</b><span>Rhythm, singing and first instruments.</span></span>
+          <span class="wk-go" aria-hidden="true"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="wk wk-wide" href="/life#programs">
+          <span class="wk-top"><svg class="wk-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path class="g" d="m24 15 8 6-3 9h-10l-3-9z"/></svg><span class="lbl wk-n">05</span></span>
+          <span class="wk-txt"><b>Sports</b><span>Daily activity, team games and Sports Day.</span></span>
+          <span class="wk-go" aria-hidden="true"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="wk wk-wide" href="/life#programs">
+          <span class="wk-top"><svg class="wk-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C13 6 6 14 6 23c0 9 7 15 14 15 3 0 3-3 2-5-1-3 1-5 4-5h6c6 0 10-4 10-9C42 12 34 6 24 6z"/><circle class="g" cx="16" cy="20" r="3"/><circle class="g" cx="30" cy="16" r="3"/></svg><span class="lbl wk-n">06</span></span>
+          <span class="wk-txt"><b>Art &amp; craft</b><span>Painting, clay, craft and Colour Day.</span></span>
+          <span class="wk-go" aria-hidden="true"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="life-part">
+      <div class="life-head">
+        <p class="lbl life-k"><b>02</b>Every year</p>
+        <p class="life-note">The calendar planned for our first academic session. Dates will be confirmed with families in advance. Select an event for details.</p>
+      </div>
+    <div class="ev-grid ev-rail">
       <article class="ev ev-sci" data-ev="0" tabindex="0" role="button" aria-haspopup="dialog"><div class="ev-stage"><span class="ev-arch" aria-hidden="true"></span><span class="ev-rn" aria-hidden="true">I</span><svg class="ev-ic" viewBox="0 0 120 120" aria-hidden="true"><path d="M46 14h28M52 14v30L28 92a8 8 0 0 0 7 12h50a8 8 0 0 0 7-12L68 44V14"/><path class="f" d="M38 76h44l10 18a5 5 0 0 1-4 7H32a5 5 0 0 1-4-7z"/><circle class="b" cx="56" cy="62" r="4"/><circle class="b" cx="66" cy="50" r="3"/></svg><span class="ev-plinth" aria-hidden="true"></span></div><div class="ev-body"><p class="lbl ev-when">Date to be announced</p><h3>Science Week</h3><p class="ev-d">A week of hands-on experiments that turn questions into discoveries.</p><p class="ev-foot"><span class="ev-more lbl">Details &amp; countdown ↗</span><span class="ev-no lbl">01</span></p></div></article>
       <article class="ev ev-spo" data-ev="1" tabindex="0" role="button" aria-haspopup="dialog"><div class="ev-stage"><span class="ev-arch" aria-hidden="true"></span><span class="ev-rn" aria-hidden="true">II</span><svg class="ev-ic" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 20h40v22a20 20 0 0 1-40 0z"/><path d="M40 26H26c0 14 6 22 16 24M80 26h14c0 14-6 22-16 24M60 62v18M44 100h32M48 100l4-20h16l4 20"/><path class="f" d="M40 20h40v10H40z"/></svg><span class="ev-plinth" aria-hidden="true"></span></div><div class="ev-body"><p class="lbl ev-when">Date to be announced</p><h3>Sports Day</h3><p class="ev-d">Races, relays and house competitions that celebrate effort and teamwork.</p><p class="ev-foot"><span class="ev-more lbl">Details &amp; countdown ↗</span><span class="ev-no lbl">02</span></p></div></article>
       <article class="ev ev-sho" data-ev="2" tabindex="0" role="button" aria-haspopup="dialog"><div class="ev-stage"><span class="ev-arch" aria-hidden="true"></span><span class="ev-rn" aria-hidden="true">III</span><svg class="ev-ic" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 18h92M18 18c0 30 10 52 26 62M102 18c0 30-10 52-26 62"/><path class="f" d="M18 18c6 22 14 40 26 50V18zM102 18c-6 22-14 40-26 50V18z"/><path d="M10 100h100M24 100V86h72v14"/></svg><span class="ev-plinth" aria-hidden="true"></span></div><div class="ev-body"><p class="lbl ev-when">Date to be announced</p><h3>Annual Show</h3><p class="ev-d">Every class performs on stage before an audience of families and friends.</p><p class="ev-foot"><span class="ev-more lbl">Details &amp; countdown ↗</span><span class="ev-no lbl">03</span></p></div></article>
       <article class="ev ev-col" data-ev="3" tabindex="0" role="button" aria-haspopup="dialog"><div class="ev-stage"><span class="ev-arch" aria-hidden="true"></span><span class="ev-rn" aria-hidden="true">IV</span><svg class="ev-ic" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14C34 14 14 32 14 56c0 22 18 34 34 30 8-2 6-12 14-14 10-2 18 14 34 4 10-6 12-18 10-28C102 30 84 14 60 14z"/><circle class="f" cx="40" cy="48" r="7"/><circle class="b" cx="60" cy="34" r="7"/><circle class="g" cx="80" cy="46" r="7"/></svg><span class="ev-plinth" aria-hidden="true"></span></div><div class="ev-body"><p class="lbl ev-when">Date to be announced</p><h3>Colour Day</h3><p class="ev-d">A celebration of colour through painting, craft and creative play.</p><p class="ev-foot"><span class="ev-more lbl">Details &amp; countdown ↗</span><span class="ev-no lbl">04</span></p></div></article>
     </div>
-    <div class="beyond">
-      <div>
-        <p class="lbl sec-k"><i></i>Programmes</p>
-        <h3>Robotics, music <em>and reading.</em></h3>
-        <p class="sec-p">Each week includes robotics with LEGO and VEX kits, music, daily DEAR Time reading, sport, art and life skills, so that every child develops well beyond the textbook.</p>
-        <a class="link" href="/life">Life at Clarus</a>
-      </div>
-      <div>
-        <ul class="bey-progs">
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="3"/><path d="M24 14V8"/><circle class="g" cx="24" cy="6" r="2.5"/><circle cx="18" cy="24" r="3"/><circle cx="30" cy="24" r="3"/></svg>Robotics</li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22"/><path class="g" d="M24 26c-8 0-12-5-12-12 8 0 12 5 12 12zM24 22c0-7 4-12 12-12 0 7-4 12-12 12z"/></svg>Life skills</li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V10l20-4v26"/><circle cx="13" cy="36" r="5"/><circle class="g" cx="33" cy="32" r="5"/></svg>Music</li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12c7-3 13-2 20 2 7-4 13-5 20-2v26c-7-3-13-2-20 2-7-4-13-5-20-2z"/><path class="g" d="M24 14v26"/></svg>DEAR Time</li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path class="g" d="m24 15 8 6-3 9h-10l-3-9z"/></svg>Sports</li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C13 6 5 14 5 24c0 9 7 14 14 12 3-1 3-5 6-6 4-1 7 6 14 2 4-2 5-8 4-12C42 12 34 6 24 6z"/><circle class="g" cx="16" cy="20" r="3"/><circle class="g" cx="30" cy="16" r="3"/></svg>Art</li>
-        </ul>
-      </div>
+      <a class="link life-all" href="/news#calendar">See the full school calendar</a>
     </div>
   </div>
 </section>

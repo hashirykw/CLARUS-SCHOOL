@@ -50,7 +50,7 @@ export function makeMaterials() {
     leaf2:  std(0xA7B391, { roughness: .9 }),
     glass:  new THREE.MeshPhysicalMaterial({ color: 0x55688A, roughness: .06, metalness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 2.2 }),
     frame:  std(0x1C2338, { roughness: .5 }),
-    crimson:std(0x8F2A36, { roughness: .6 }),
+    crimson:std(0x1D4FB8, { roughness: .55 }),  // the logo's royal blue (name kept for the build calls)
     sand:   std(0xE9C98A, { roughness: .8 }),
     gold:   std(0xD8A63C, { roughness: .28, metalness: .75, envMapIntensity: 1.3 }),
     lamp:   new THREE.MeshStandardMaterial({ color: 0xFFF1C9, emissive: 0xFFD98A, emissiveIntensity: 1.2, roughness: .4 }),
@@ -335,7 +335,7 @@ export function peakStages(M) {
     // three storeys of windows, front and back
     for (const y of [.3, 1.4, 2.5]) for (let i = 0; i < 7; i++) { const x = X - W / 2 + .55 + i * 1.02; windowAt(k, .7, .56, x, y, Z + D / 2 + .02); windowAt(k, .7, .56, x, y, Z - D / 2 - .02); }
     for (const y of [.3, 1.4, 2.5]) { windowAt(k, .6, .56, X - W / 2 - .02, y, Z, '-x'); }
-    // the entrance: a tall glass bay with a crimson fin and canopy
+    // the entrance: a tall glass bay with a royal-blue fin and canopy
     k.box('glass', 1.3, 2.9, .08, X + 1.2, 0, Z + D / 2 + .06);
     for (let j = 0; j < 4; j++) k.box('frame', .03, 2.9, .1, X + .6 + j * .4, 0, Z + D / 2 + .07);
     k.box('crimson', .22, 3.5, .5, X + .42, 0, Z + D / 2 + .1);

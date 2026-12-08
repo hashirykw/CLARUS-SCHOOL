@@ -94,12 +94,12 @@ html.lenis,html.lenis body{height:auto}
  * so scrolling never has to re-blend the page. Torn edges are a thin strip above the section, not a mask over all of it. */
 .paper,.ink{position:relative;isolation:isolate}
 .paper{color:var(--ink);background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px repeat}
-.ink{color:var(--on-ink);background:var(--ink) url(../assets/tex/ink-tile.webp) 0 0/1008px 1008px repeat}
+.ink{color:var(--on-ink);background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat}
 .tear-t{z-index:2}
 .tear-t::before{content:"";position:absolute;left:0;right:0;top:calc(1px - var(--tear-h));height:var(--tear-h);pointer-events:none;
   background:url(../assets/tex/fringe-t-light.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/paper-tile.webp) 0 100%/1008px 1008px repeat;
   -webkit-mask:url(../assets/tex/tear-t.svg) 0 0/1440px var(--tear-h) repeat-x;mask:url(../assets/tex/tear-t.svg) 0 0/1440px var(--tear-h) repeat-x}
-.ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--ink) url(../assets/tex/ink-tile.webp) 0 100%/1008px 1008px repeat}
+.ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--ink) url(../assets/tex/navy-tile.webp) 0 100%/1008px 1008px repeat}
 
 /* ───────── buttons: square slabs, never pills ───────── */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.9rem;min-height:3.25rem;padding:0 1.35rem 0 1.5rem;
@@ -467,7 +467,7 @@ html.opening body{overflow:hidden}
 .field .lbl{color:var(--ink-3);font-size:.6rem}
 .field input,.field select{appearance:none;width:100%;height:3.1rem;padding:0 .2rem;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;font-size:1.05rem;transition:border-color .25s,background .25s}
 .field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 12px) 55%,calc(100% - 6px) 55%;background-repeat:no-repeat;cursor:pointer}
-.field input:focus,.field select:focus{outline:0;border-color:var(--crimson);background-color:oklch(47% .16 20 / .04)}
+.field input:focus,.field select:focus{outline:0;border-color:var(--crimson);background-color:rgb(29 92 208 / .05)}
 .field.bad input,.field.bad select{border-color:var(--crimson)}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 .enq .btn{margin-top:.6rem;min-height:3.6rem}
@@ -776,7 +776,7 @@ html{font-size:14px}
   .chat-pop>*{position:relative}
   .ev-modal::backdrop{background:oklch(15% .04 262 / .38);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
   .chat-btn{background:var(--glass-ink);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .22),0 14px 30px -16px oklch(10% .04 262 / .6)}
-  .sel-tag,.campus-ph .ph-tag{background:oklch(47% .16 20 / .78);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .3)}
+  .sel-tag,.campus-ph .ph-tag{background:rgb(29 92 208 / .82);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .3)}
   .cls-3d-tag{padding:.35rem .6rem;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--glass-edge)}
   .ev:hover{background:oklch(30% .05 262 / .45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .1)}
 }
