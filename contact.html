@@ -190,7 +190,7 @@
       <nav class="pg-index" aria-label="On this page">
         <p class="lbl">On this page</p>
         <ol>
-          <li><a href="#reach"><b>01</b>Contact us</a></li>
+          <li><a href="#reach"><b>01</b>Send an enquiry</a></li>
           <li><a href="#careers"><b>02</b>Careers</a></li>
           <li><a href="/portal"><b>03</b>Parent portal</a></li>
         </ol>
@@ -199,37 +199,58 @@
   </div>
 </section>
 
-<!-- ═══════════ REACH ═══════════ -->
+<!-- ═══════════ REACH ═══════════
+     An enquiry form beside the school's contact card. The contact values are filled from js/school.js (data-school-show / -link);
+     until they are published they read "To be announced". The form opens WhatsApp once the school number is set (js/pages.js). -->
 <section class="sec paper tear-t" id="reach" aria-labelledby="re-h">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="lbl sec-k"><i></i>Get in touch</p>
-      <h2 class="h2" id="re-h"><span class="ln"><span>How to</span></span><span class="ln"><span><em>reach us.</em></span></span></h2>
+    <div class="sec-head sec-head-row">
+      <div>
+        <p class="lbl sec-k"><i></i>Get in touch</p>
+        <h2 class="h2" id="re-h"><span class="ln"><span>How to</span></span><span class="ln"><span><em>reach us.</em></span></span></h2>
+      </div>
+      <p class="sec-p">Send us an enquiry and our team will respond as soon as possible. For admissions, we recommend beginning with a campus visit.</p>
     </div>
-    <ul class="reach">
-      <li class="reach-card">
-        <p class="lbl">WhatsApp</p>
-        <p class="reach-v" data-school-show="whatsapp">To be announced</p>
-        <a class="btn reach-btn" data-school-link="whatsapp" href="#" hidden>Message the school<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      </li>
-      <li class="reach-card">
-        <p class="lbl">Phone</p>
-        <p class="reach-v" data-school-show="phone">To be announced</p>
-        <a class="link" data-school-link="phone" href="#" hidden>Call now</a>
-      </li>
-      <li class="reach-card">
-        <p class="lbl">Email</p>
-        <p class="reach-v" data-school-show="email">To be announced</p>
-        <a class="link" data-school-link="email" href="#" hidden>Write to us</a>
-      </li>
-      <li class="reach-card reach-wide">
-        <p class="lbl">Campus</p>
-        <p class="reach-v" data-school-show="address">Address to be announced</p>
-        <p class="reach-sub" data-school-show="hours">School hours to be announced</p>
-        <a class="link" data-school-link="map" href="#" target="_blank" rel="noopener" hidden>Directions</a>
-      </li>
-    </ul>
-    <p class="reach-note">Would you like to see the school? <a class="inline" href="/admissions#visit">Book a visit</a> and our Admissions Office will contact you.</p>
+
+    <div class="contact">
+      <form class="enq c-form" id="contact-form" novalidate>
+        <p class="enq-t"><span class="lbl">Send an enquiry</span><span class="lbl enq-no">Session 2026</span></p>
+        <div class="f-row">
+          <label class="field"><span class="lbl">Your name</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span class="lbl">Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="f-row">
+          <label class="field"><span class="lbl">Email (optional)</span><input name="email" type="email" autocomplete="email"></label>
+          <label class="field"><span class="lbl">Your enquiry concerns</span><select name="topic" required><option value="">Select a topic</option><option>Admissions</option><option>A campus visit</option><option>Careers</option><option>The parent portal</option><option>Something else</option></select></label>
+        </div>
+        <label class="field"><span class="lbl">Your message</span><textarea name="message" rows="4" required></textarea></label>
+        <button class="btn btn-wide" type="submit">Send enquiry<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+        <p class="enq-note" aria-live="polite"></p>
+      </form>
+
+      <aside class="c-card ink" aria-label="Contact details">
+        <p class="lbl c-card-k">The Clarus School</p>
+        <h3>Admissions Office</h3>
+        <ul class="c-list">
+          <li><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 1.6 3.6 3.6 4.5l1.3-1.1 2 1-.4 1.6c-3.6.3-7.4-3.3-7.4-7l1.6-.4 1 2z"/></svg><span><small class="lbl">WhatsApp</small><b data-school-show="whatsapp">To be announced</b></span><a class="c-go" data-school-link="whatsapp" href="#" hidden aria-label="Message the school on WhatsApp"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small class="lbl">Phone</small><b data-school-show="phone">To be announced</b></span><a class="c-go" data-school-link="phone" href="#" hidden aria-label="Call the school"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small class="lbl">Email</small><b data-school-show="email">To be announced</b></span><a class="c-go" data-school-link="email" href="#" hidden aria-label="Email the school"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small class="lbl">Campus</small><b data-school-show="address">Address to be announced</b></span><a class="c-go" data-school-link="map" href="#" target="_blank" rel="noopener" hidden aria-label="Directions"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><small class="lbl">Office hours</small><b data-school-show="hours">To be announced</b></span></li>
+        </ul>
+        <a class="btn btn-paper c-cta" href="/admissions#visit">Book a campus visit<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </aside>
+    </div>
+
+    <div class="c-routes">
+      <p class="lbl c-routes-k">Quick routes</p>
+      <ul>
+        <li><a href="/admissions#process"><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><span><b>Admissions</b><small>The admission process and documents</small></span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="/admissions#visit"><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Campus visits</b><small>Request a tour of the school</small></span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="#careers"><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span><b>Careers</b><small>Join our founding team</small></span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="/portal"><svg class="ci-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg><span><b>Parent portal</b><small>Opens with the first term</small></span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 

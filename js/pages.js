@@ -86,26 +86,31 @@ if (svg && info) {
   show('library');
 }
 
-/* ═════════ visit form (Admissions) ═════════ */
-const vf = $('#visit-form');
-if (vf) {
-  const note = $('.enq-note', vf);
-  vf.addEventListener('submit', e => {
+/* ═════════ forms: the visit request (Admissions) and the enquiry (Contact) ═════════
+ * Both check their required fields, then open WhatsApp with the details once the school number is set in js/school.js. */
+function wireForm(form, compose, thanks) {
+  if (!form) return;
+  const note = $('.enq-note', form);
+  form.addEventListener('submit', e => {
     e.preventDefault();
     let ok = true;
-    $$('[required]', vf).forEach(f => { const bad = !f.value.trim(); f.closest('.field').classList.toggle('bad', bad); if (bad && ok) { f.focus(); ok = false; } });
-    if (!ok) { note.textContent = 'Please fill in the highlighted fields.'; return; }
-    const d = Object.fromEntries(new FormData(vf));
+    $$('[required]', form).forEach(f => { const bad = !f.value.trim(); f.closest('.field').classList.toggle('bad', bad); if (bad && ok) { f.focus(); ok = false; } });
+    if (!ok) { note.textContent = 'Please fill in the highlighted fields.'; note.classList.remove('ok'); return; }
+    const d = Object.fromEntries(new FormData(form));
     if (S.whatsapp) {
-      const msg = `Assalam o Alaikum, I would like to book a visit to The Clarus School.\nParent: ${d.parent}\nPhone: ${d.phone}${d.child ? `\nChild: ${d.child}` : ''}\nClass: ${d.class}${d.note ? `\nQuestion: ${d.note}` : ''}`;
-      open(`https://wa.me/${S.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      open(`https://wa.me/${S.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(compose(d))}`, '_blank', 'noopener');
       note.textContent = 'Opening WhatsApp with your details…';
-    } else {
-      note.textContent = 'Thank you. Your request has been noted. Online booking will open shortly; the school\'s contact details will be published here.';
-    }
+    } else note.textContent = thanks;
+    note.classList.add('ok');
   });
-  $$('[required]', vf).forEach(f => f.addEventListener('input', () => f.closest('.field').classList.remove('bad')));
+  $$('[required]', form).forEach(f => f.addEventListener('input', () => f.closest('.field').classList.remove('bad')));
 }
+wireForm($('#visit-form'),
+  d => `Assalam o Alaikum, I would like to book a visit to The Clarus School.\nParent: ${d.parent}\nPhone: ${d.phone}${d.child ? `\nChild: ${d.child}` : ''}\nClass: ${d.class}${d.note ? `\nQuestion: ${d.note}` : ''}`,
+  'Thank you. Your request has been noted. Online booking will open shortly; the school\'s contact details will be published here.');
+wireForm($('#contact-form'),
+  d => `Assalam o Alaikum, I have an enquiry for The Clarus School.\nName: ${d.name}\nPhone: ${d.phone}${d.email ? `\nEmail: ${d.email}` : ''}\nTopic: ${d.topic}\nMessage: ${d.message}`,
+  'Thank you. Your enquiry has been noted. Online enquiries will open shortly; the school\'s contact details will be published on this page.');
 
 /* ═════════ reveals: only for what starts below the first screen ═════════ */
 if (!REDUCE && gsap && ScrollTrigger) {
