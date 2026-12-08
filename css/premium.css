@@ -519,3 +519,69 @@ html[data-theme="dark"] .tswitch{background:rgb(255 255 255 / .05)}
 .tswitch[aria-checked="true"] .t-thumb{translate:calc(2.9rem - 1.55rem) 0;background:#F3F1EA}
 .tswitch[aria-checked="false"] .t-thumb{translate:0 0}
 html[data-theme="dark"] .tswitch[aria-checked="true"] .t-d,html[data-theme="dark"] .tswitch[aria-checked="false"] .t-l{color:var(--ink)}
+
+/* ───────── 21 · dock controls, built the same way as on Cambridge Online ─────────
+ * Two floating controls cut from one material (same height, fill, edge): the theme pill, whose round knob travels
+ * (light parks it on the right, dark at the start) with the "Light Mode / Dark Mode" label following, and a squircle
+ * sound button with a small live dot. Colours are the Clarus logo's: navy ink, royal-blue dark fill, amber accents. */
+:root{
+  --ctl-fill:linear-gradient(180deg,#FFFFFF,#EEF1F7);
+  --ctl-fill-off:linear-gradient(180deg,#F5F6F9,#E3E7EF);
+  --ctl-edge:rgba(19,37,74,.14);
+  --ctl-ink:#13254A;
+  --ctl-knob:#FFFFFF;
+  --ctl-knob-shadow:0 3px 9px rgba(19,37,74,.28);
+  --ctl-live:#1D5CD0;
+  --ctl-shadow:0 12px 28px -14px rgba(19,37,74,.5),inset 0 1px 0 #fff;
+  --ctl-shadow-hi:0 18px 36px -14px rgba(19,37,74,.6),inset 0 1px 0 #fff;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+html[data-theme="dark"]{
+  --ctl-fill:linear-gradient(180deg,#1A3266,#0A1736);
+  --ctl-fill-off:linear-gradient(180deg,#14244A,#081128);
+  --ctl-edge:rgba(44,155,255,.28);
+  --ctl-ink:#F3F1EA;
+  --ctl-knob:#FFFFFF;
+  --ctl-knob-shadow:0 3px 10px rgba(0,0,0,.6);
+  --ctl-live:#F5A300;
+  --ctl-shadow:0 14px 32px -14px rgba(0,0,0,.85),inset 0 1px 0 rgba(44,155,255,.2);
+  --ctl-shadow-hi:0 20px 42px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(44,155,255,.3);
+}
+/* the dock itself is just a position now: no panel behind the two controls */
+.dock,html[data-theme="dark"] .dock{left:clamp(14px,2vw,26px);bottom:calc(clamp(14px,2vw,26px) + env(safe-area-inset-bottom));gap:10px;padding:0;
+  background:none;border:0;box-shadow:none;border-radius:0}
+.dock .tgl,.dock .sfx-btn{height:50px;flex:0 0 auto;margin:0;border:1px solid var(--ctl-edge);background:var(--ctl-fill);box-shadow:var(--ctl-shadow);color:var(--ctl-ink);
+  transition:background .4s var(--ease-out),border-color .4s var(--ease-out),box-shadow .3s var(--ease-out),transform .3s var(--spring)}
+.dock .tgl:hover,.dock .sfx-btn:hover{transform:translateY(-2px);box-shadow:var(--ctl-shadow-hi);background:var(--ctl-fill);color:var(--ctl-ink)}
+.tgl{position:relative;width:118px;border-radius:99px;padding:0;cursor:pointer}
+.tgl:focus-visible,.dock .sfx-btn:focus-visible{outline:2px solid var(--crimson);outline-offset:3px}
+.tgl__t{position:absolute;top:50%;left:16px;width:42px;font:600 .558rem/1.15 var(--font-label);letter-spacing:.09em;text-transform:uppercase;
+  text-align:left;white-space:nowrap;transform:translateY(-50%);transition:transform .5s var(--ease-out)}
+html[data-theme="dark"] .tgl__t{text-align:right;transform:translateY(-50%) translateX(44px)}
+.tgl__t span{display:block}
+html:not([data-theme="dark"]) .tgl .t-d,html[data-theme="dark"] .tgl .t-l{display:none}
+.tgl__k{position:absolute;top:5px;overflow:hidden;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ctl-knob);box-shadow:var(--ctl-knob-shadow);transition:left .5s var(--ease-out),background .4s}
+html:not([data-theme="dark"]) .tgl__k{left:calc(100% - 43px)}
+html[data-theme="dark"] .tgl__k{left:5px}
+.tgl__k svg{position:absolute;width:19px;height:19px;transition:opacity .3s,transform .45s var(--spring)}
+.ic-sun{color:#D98C00}
+.ic-moon{color:#13254A}
+html:not([data-theme="dark"]) .ic-moon{opacity:0;transform:rotate(-70deg) scale(.5)}
+html[data-theme="dark"] .ic-sun{opacity:0;transform:rotate(70deg) scale(.5)}
+html:not([data-theme="dark"]) .tgl:hover .ic-sun{transform:rotate(35deg)}
+html[data-theme="dark"] .tgl:hover .ic-moon{transform:rotate(-16deg)}
+/* sound: a squircle in the same material */
+.dock .sfx-btn{position:relative;width:50px;border-radius:17px;display:grid;place-items:center}
+.dock .sfx-btn svg{width:20px;height:20px}
+.dock .sfx-btn[aria-pressed="false"]{color:var(--ink-3);background:var(--ctl-fill-off)}
+.dock .sfx-btn[aria-pressed="true"]::after{content:"";position:absolute;top:9px;right:9px;width:5px;height:5px;border-radius:50%;background:var(--ctl-live);animation:sndLive 2.4s var(--ease-out) infinite}
+@keyframes sndLive{0%,100%{opacity:1}50%{opacity:.32}}
+@media (max-width:720px){
+  .dock,html[data-theme="dark"] .dock{bottom:calc(16px + env(safe-area-inset-bottom));left:14px;gap:8px}
+  .dock .tgl,.dock .sfx-btn{height:46px}
+  .dock .sfx-btn{width:46px;border-radius:15px}
+  .tgl__k{width:34px;height:34px}
+  html:not([data-theme="dark"]) .tgl__k{left:calc(100% - 39px)}
+}
+@media (prefers-reduced-motion:reduce){.tgl__t,.tgl__k,.tgl__k svg{transition:none}.dock .sfx-btn[aria-pressed="true"]::after{animation:none}}

@@ -19,7 +19,7 @@ const current = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
 function paint(t) {
   root.dataset.theme = t;
   if (META) META.setAttribute('content', t === 'dark' ? '#121A2C' : '#F4F1EA');
-  $$('.tswitch').forEach(b => { b.setAttribute('aria-checked', String(t === 'dark')); });
+  $$('.tgl').forEach(b => { b.setAttribute('aria-pressed', String(t === 'dark')); b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); });
   dispatchEvent(new CustomEvent('clarus:theme', { detail: t }));
 }
 function setTheme(t, from) {
@@ -40,10 +40,12 @@ function setTheme(t, from) {
   }).catch(() => {});
 }
 function makeSwitch() {
+  // the same control as on Cambridge Online: a pill whose round knob travels, with the label following it
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'tswitch'; b.setAttribute('role', 'switch');
-  b.setAttribute('aria-label', 'Dark theme'); b.setAttribute('aria-checked', String(current() === 'dark'));
-  b.innerHTML = '<span class="t-l">Light</span><span class="t-track" aria-hidden="true"><i class="t-thumb"></i></span><span class="t-d">Dark</span>';
+  b.type = 'button'; b.className = 'tgl'; b.setAttribute('data-theme-btn', '');
+  b.innerHTML = '<span class="tgl__t"><span class="t-l">Light<br>Mode</span><span class="t-d">Dark<br>Mode</span></span>'
+    + '<span class="tgl__k"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>'
+    + '<svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg></span>';
   b.addEventListener('click', () => setTheme(current() === 'dark' ? 'light' : 'dark', b));
   return b;
 }
