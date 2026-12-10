@@ -109,12 +109,12 @@ html[data-theme="dark"]{
   --night:oklch(12.5% .03 262);
 }
 html[data-theme="dark"] body{background:var(--paper)}
-html[data-theme="dark"] .paper{background:var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px repeat}
-html[data-theme="dark"] .ink{background:var(--night) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat}
-html[data-theme="dark"] .tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/night-tile.webp) 0 100%/1008px 1008px repeat}
-html[data-theme="dark"] .ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--night) url(../assets/tex/navy-tile.webp) 0 100%/1008px 1008px repeat}
-html[data-theme="dark"].opening .pre{background:var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px}
-html[data-theme="dark"] .pre-sheet{background:var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px repeat}
+html[data-theme="dark"] .paper{background:var(--paper) url(../assets/tex/night-tile.webp?v=2) 0 0/1008px 1008px repeat}
+html[data-theme="dark"] .ink{background:var(--night) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px repeat}
+html[data-theme="dark"] .tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/night-tile.webp?v=2) 0 100%/1008px 1008px repeat}
+html[data-theme="dark"] .ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--night) url(../assets/tex/navy-tile.webp?v=2) 0 100%/1008px 1008px repeat}
+html[data-theme="dark"].opening .pre{background:var(--paper) url(../assets/tex/night-tile.webp?v=2) 0 0/1008px 1008px}
+html[data-theme="dark"] .pre-sheet{background:var(--paper) url(../assets/tex/night-tile.webp?v=2) 0 0/1008px 1008px repeat}
 html[data-theme="dark"] .nav.is-solid,html[data-theme="dark"].menu-open .nav{background:oklch(19% .035 262 / .82);box-shadow:0 1px 0 var(--rule),inset 0 -1px 0 oklch(100% 0 0 / .04)}
 html[data-theme="dark"] .tape{background:oklch(80% .14 80 / .35)}
 html[data-theme="dark"] .hero-photo.has-3d{background:radial-gradient(70% 60% at 50% 55%,oklch(30% .05 262 / .55),transparent 72%)}
@@ -174,9 +174,9 @@ html[data-theme="dark"] .for-light{display:none}
 /* ───────── 6 · the ribbon under the hero ─────────
  * A woven sash: two gold hairlines, school names in display caps, the approved lines in italic gold,
  * the logo's own star between them, soft fades at both ends. */
-.band.ribbon{position:relative;z-index:3;padding:0;border:0;background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;
+.band.ribbon{position:relative;z-index:3;padding:0;border:0;background:var(--ink) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px;
   box-shadow:0 18px 40px -26px oklch(10% .04 262 / .8),0 -1px 0 oklch(100% 0 0 / .04)}
-html[data-theme="dark"] .band.ribbon{background:var(--night) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px}
+html[data-theme="dark"] .band.ribbon{background:var(--night) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px}
 .band.ribbon::before,.band.ribbon::after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none;z-index:2;
   background:linear-gradient(90deg,transparent,oklch(80% .14 80 / .7) 12%,oklch(86% .12 86 / .95) 50%,oklch(80% .14 80 / .7) 88%,transparent)}
 .band.ribbon::before{top:6px}
@@ -246,7 +246,7 @@ html[data-theme="dark"] .chat-btn::before{background-color:oklch(23% .04 262)}
 html.chat-open body .chat-btn{background:var(--crimson)}
 html body .chat-pop{border-radius:6px;overflow:hidden;background:var(--paper-hi);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--rule);border-top:0;
   box-shadow:0 40px 80px -36px oklch(10% .04 262 / .6),0 1px 0 var(--rule)}
-.chat-head{background:var(--slab) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;color:var(--on-slab);border-bottom:0;padding:1rem 1rem .95rem 1.1rem}
+.chat-head{background:var(--slab) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px;color:var(--on-slab);border-bottom:0;padding:1rem 1rem .95rem 1.1rem}
 .chat-head .chat-mark{width:2.2rem;padding:.3rem;background:var(--paper-hi);border-radius:3px;color:var(--ink)}
 .chat-head .chat-mark .mk-pages{fill:#13254A}
 .chat-head .chat-s{color:var(--on-ink-3)}
@@ -267,17 +267,17 @@ html body .chat-pop{border-radius:6px;overflow:hidden;background:var(--paper-hi)
 html[data-theme="dark"] .paper{background:
   radial-gradient(70rem 36rem at 12% -6%,oklch(34% .07 262 / .38),transparent 62%),
   radial-gradient(56rem 30rem at 100% 108%,oklch(30% .06 75 / .16),transparent 60%),
-  var(--paper) url(../assets/tex/night-tile.webp) 0 0/1008px 1008px repeat}
+  var(--paper) url(../assets/tex/night-tile.webp?v=2) 0 0/1008px 1008px repeat}
 html[data-theme="dark"] .ink{background:
   radial-gradient(60rem 30rem at 85% 0%,oklch(26% .06 262 / .45),transparent 65%),
-  var(--night) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat}
+  var(--night) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px repeat}
 
 /* ───────── 12 · new pages: campus, news, privacy ───────── */
 .campus-more{margin-top:clamp(2rem,4vw,3rem)}
 .spaces .val-ic{width:2.6rem;height:2.6rem}
 .news{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--card-gap,1.2rem);align-items:stretch}
 .news-lead{position:relative;display:flex;flex-direction:column;gap:1rem;padding:clamp(1.6rem,3vw,2.6rem);border-radius:var(--card-r,16px);overflow:hidden;
-  background:var(--slab) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;color:var(--on-slab);box-shadow:var(--card-sh-hi)}
+  background:var(--slab) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px;color:var(--on-slab);box-shadow:var(--card-sh-hi)}
 .news-lead::after{content:"";position:absolute;right:-3rem;bottom:-3rem;width:14rem;height:14rem;border-radius:50%;background:radial-gradient(closest-side,oklch(80% .14 80 / .28),transparent);pointer-events:none}
 .news-lead h3{font:900 clamp(1.5rem,1.1rem + 1.4vw,2.4rem)/1.02 var(--font-display);text-transform:uppercase;max-width:16ch}
 .news-lead p{color:var(--on-ink-2);max-width:46ch}
@@ -479,11 +479,11 @@ html[data-theme="dark"] .btn-crimson:hover{background:#2C9BFF;color:#08112A}
 @media (max-width:560px){.life .ev{display:grid;grid-template-columns:40% 1fr}.life .ev-stage{border-radius:13px 0 0 13px;border-bottom:0;border-right:1px solid rgb(255 255 255 / .07);aspect-ratio:auto}}
 
 /* dark surfaces in the logo navy: navy-tile.webp (light theme) and deep-tile.webp (dark theme) replace the old near-black ink texture */
-.ink{background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat;background-color:#0F2044}
-.ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,#0F2044 url(../assets/tex/navy-tile.webp) 0 100%/1008px 1008px repeat}
-html[data-theme="dark"] .ink{background:radial-gradient(60rem 30rem at 85% 0%,rgb(29 92 208 / .22),transparent 65%),#09122A url(../assets/tex/deep-tile.webp) 0 0/1008px 1008px repeat}
-html[data-theme="dark"] .ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,#09122A url(../assets/tex/deep-tile.webp) 0 100%/1008px 1008px repeat}
-html[data-theme="dark"] .band.ribbon,html[data-theme="dark"] .chat-head,html[data-theme="dark"] .news-lead{background-image:url(../assets/tex/deep-tile.webp)}
+.ink{background:var(--ink) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px repeat;background-color:#0F2044}
+.ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,#0F2044 url(../assets/tex/navy-tile.webp?v=2) 0 100%/1008px 1008px repeat}
+html[data-theme="dark"] .ink{background:radial-gradient(60rem 30rem at 85% 0%,rgb(29 92 208 / .22),transparent 65%),#09122A url(../assets/tex/deep-tile.webp?v=2) 0 0/1008px 1008px repeat}
+html[data-theme="dark"] .ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,#09122A url(../assets/tex/deep-tile.webp?v=2) 0 100%/1008px 1008px repeat}
+html[data-theme="dark"] .band.ribbon,html[data-theme="dark"] .chat-head,html[data-theme="dark"] .news-lead{background-image:url(../assets/tex/deep-tile.webp?v=2)}
 
 /* ───────── 20 · theme switch: a sliding toggle ─────────
  * "Light" — track with a sliding thumb — "Dark". The thumb carries the logo's amber star point and slides with a soft ease;
@@ -760,3 +760,27 @@ html[data-theme="dark"] .p-soon{color:#FFC24D}
 .psteps{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:1000px){.pfeat{grid-template-columns:repeat(2,minmax(0,1fr))}.portal{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.pfeat{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 27. No grey grid lines: ruled card grids become separate soft tiles ===== */
+html body :is(.promise-way,.approach,.process,.symbols,.stage-list){
+  gap:clamp(.7rem,1.4vw,1.1rem);overflow:visible;background:none}
+html body :is(.promise-way,.approach,.process,.symbols,.stage-list)>li:nth-child(n){margin:0}
+html body :is(.approach,.process,.symbols,.stage-list)>li:nth-child(n),html body .promise-way .pw:nth-child(n){
+  --emb-bg:none;border:0;border-radius:14px;
+  background:rgb(255 255 255 / .62);
+  box-shadow:0 1px 2px rgb(19 37 74 / .05),0 14px 30px -22px rgb(19 37 74 / .35);
+  transition:background .35s var(--ease-out),box-shadow .35s var(--ease-out),translate .35s var(--ease-out)}
+html body :is(.approach,.process,.symbols,.stage-list)>li.poppable:hover,html body :is(.approach,.process,.symbols,.stage-list)>li.poppable:focus-visible,
+html body .promise-way .pw:hover,html body .promise-way .pw:focus-visible{
+  background:#fff;translate:0 -3px;box-shadow:0 2px 4px rgb(19 37 74 / .06),0 22px 40px -24px rgb(19 37 74 / .45)}
+/* on navy and in dark theme the tiles are a lifted navy instead of white */
+html body .ink :is(.approach,.process,.symbols,.stage-list)>li:nth-child(n),html body .ink .promise-way .pw:nth-child(n),
+html[data-theme="dark"] body :is(.approach,.process,.symbols,.stage-list)>li:nth-child(n),html[data-theme="dark"] body .promise-way .pw:nth-child(n){
+  background:rgb(255 255 255 / .045);box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 18px 34px -26px rgb(0 0 0 / .7)}
+html body .ink :is(.approach,.process,.symbols,.stage-list)>li.poppable:hover,html body .ink :is(.approach,.process,.symbols,.stage-list)>li.poppable:focus-visible,
+html[data-theme="dark"] body :is(.approach,.process,.symbols,.stage-list)>li.poppable:hover,html[data-theme="dark"] body :is(.approach,.process,.symbols,.stage-list)>li.poppable:focus-visible,
+html[data-theme="dark"] body .promise-way .pw:hover,html[data-theme="dark"] body .promise-way .pw:focus-visible{
+  background:rgb(255 255 255 / .08);box-shadow:inset 0 1px 0 rgb(255 255 255 / .09),0 22px 40px -26px rgb(0 0 0 / .8)}
+@media (prefers-reduced-motion:reduce){html body :is(.approach,.process,.symbols,.stage-list)>li:nth-child(n),html body .promise-way .pw:nth-child(n){translate:none!important}}
+html[data-theme="dark"] body .promise-way .pw:not(:hover):not(:focus-visible)::after,html body .ink .promise-way .pw:not(:hover):not(:focus-visible)::after{
+  border-color:rgb(255 255 255 / .14);background:rgb(255 255 255 / .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9eefb' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat}

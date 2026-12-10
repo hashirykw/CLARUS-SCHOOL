@@ -488,7 +488,7 @@ html.pop-open{overflow:hidden}
 .pop-in{position:relative;max-height:min(90svh,48rem);overflow:auto;overscroll-behavior:contain;background:var(--paper-hi);box-shadow:0 50px 100px -30px oklch(10% .03 262 / .7),0 0 0 1px oklch(100% 0 0 / .06);
   opacity:0;transform:translateY(22px) scale(.97);transition:opacity .3s var(--ease-out),transform .45s var(--ease-out)}
 .cpop.on .pop-in{opacity:1;transform:none}
-.pop-head{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.6rem,4vw,2.6rem) clamp(1.6rem,4vw,2.8rem) clamp(1.4rem,3vw,2rem);background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px;color:var(--on-ink);border-bottom:4px solid var(--crimson)}
+.pop-head{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.6rem,4vw,2.6rem) clamp(1.6rem,4vw,2.8rem) clamp(1.4rem,3vw,2rem);background:var(--ink) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px;color:var(--on-ink);border-bottom:4px solid var(--crimson)}
 .pop-in.has-colour .pop-head{border-bottom-color:var(--pc)}
 .pop-head::after{content:"";position:absolute;z-index:-1;right:-4rem;bottom:-6rem;width:16rem;height:16rem;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklch,var(--gold) 32%,transparent),transparent)}
 .pop-in.has-colour .pop-head::after{background:radial-gradient(closest-side,color-mix(in oklch,var(--pc) 45%,transparent),transparent)}
@@ -667,7 +667,7 @@ html.pop-open{overflow:hidden}
 }
 
 /* ───────── campus models on Academics + About ───────── */
-.stage-campus{width:100%;margin:.4rem 0 .2rem;border-radius:var(--card-r);overflow:hidden;background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px;border:1px solid var(--card-line)}
+.stage-campus{width:100%;margin:.4rem 0 .2rem;border-radius:var(--card-r);overflow:hidden;background:var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px;border:1px solid var(--card-line)}
 .ink .stage-campus{border-color:var(--card-ink-line)}
 .stage-campus img{width:100%;height:auto;aspect-ratio:1200/780;object-fit:cover;transition:transform 1.2s var(--ease-out)}
 .stage-campus:hover img{transform:scale(1.04)}
@@ -676,7 +676,7 @@ html.pop-open{overflow:hidden}
 .stage-campus .hand{font-size:1.25rem;color:var(--crimson)}
 .campuses3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap);margin-bottom:clamp(2.5rem,5vw,3.5rem)}
 .c3{position:relative;display:flex;flex-direction:column;gap:.45rem;padding:0 0 var(--card-pad);border-radius:var(--card-r);overflow:hidden;background:var(--card-ink);border:1px solid var(--card-ink-line);color:var(--on-ink);transition:translate .45s var(--ease-out),background .3s}
-.c3 img{width:100%;aspect-ratio:1200/780;object-fit:cover;background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px;margin-bottom:.8rem}
+.c3 img{width:100%;aspect-ratio:1200/780;object-fit:cover;background:var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px;margin-bottom:.8rem}
 .c3 .lbl,.c3 h3,.c3 p{padding:0 var(--card-pad)}
 .c3 .lbl{color:var(--gold)}
 .c3 h3{font-size:clamp(1.2rem,.9rem + 1vw,1.8rem);padding-right:3rem}

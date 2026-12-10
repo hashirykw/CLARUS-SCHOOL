@@ -1,6 +1,6 @@
 /* Clarus School · home page
  * Paper & ink, adapted from the Nexlyr editorial system for a school:
- * warm graph paper, navy-ink sections, torn edges, one crimson signal per screen, the logo's gold star.
+ * warm paper scattered with faint logo sparks, navy-ink sections, torn edges, one crimson signal per screen, the logo's gold star.
  * paper oklch(96.4% .007 85) · ink oklch(19.5% .042 262) · crimson oklch(47% .16 20) · star gold oklch(80% .14 80)
  * display: Caladea (Cambria) bold caps · labels and body: Carlito (Calibri) · notes: Caladea italic — from the proposal PDF
  */
@@ -90,16 +90,16 @@ html.lenis,html.lenis body{height:auto}
 .sl{fill:var(--star-l)}.sd{fill:var(--star-d)}.slx{fill:var(--star-lx)}.sdx{fill:var(--star-dx)}
 
 /* ───────── surfaces ─────────
- * paper and ink are pre-baked tiles (texture + grid in one image, 2x for sharp lines): one cheap layer, no blend modes,
+ * paper and ink are pre-baked tiles (texture + faint spark scatter in one image, no grid lines, 2x for sharp lines): one cheap layer, no blend modes,
  * so scrolling never has to re-blend the page. Torn edges are a thin strip above the section, not a mask over all of it. */
 .paper,.ink{position:relative;isolation:isolate}
-.paper{color:var(--ink);background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px repeat}
-.ink{color:var(--on-ink);background:var(--ink) url(../assets/tex/navy-tile.webp) 0 0/1008px 1008px repeat}
+.paper{color:var(--ink);background:var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px repeat}
+.ink{color:var(--on-ink);background:var(--ink) url(../assets/tex/navy-tile.webp?v=2) 0 0/1008px 1008px repeat}
 .tear-t{z-index:2}
 .tear-t::before{content:"";position:absolute;left:0;right:0;top:calc(1px - var(--tear-h));height:var(--tear-h);pointer-events:none;
-  background:url(../assets/tex/fringe-t-light.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/paper-tile.webp) 0 100%/1008px 1008px repeat;
+  background:url(../assets/tex/fringe-t-light.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 100%/1008px 1008px repeat;
   -webkit-mask:url(../assets/tex/tear-t.svg) 0 0/1440px var(--tear-h) repeat-x;mask:url(../assets/tex/tear-t.svg) 0 0/1440px var(--tear-h) repeat-x}
-.ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--ink) url(../assets/tex/navy-tile.webp) 0 100%/1008px 1008px repeat}
+.ink.tear-t::before{background:url(../assets/tex/fringe-t-dark.svg) 0 0/1440px var(--tear-h) repeat-x,var(--ink) url(../assets/tex/navy-tile.webp?v=2) 0 100%/1008px 1008px repeat}
 
 /* ───────── buttons: square slabs, never pills ───────── */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.9rem;min-height:3.25rem;padding:0 1.35rem 0 1.5rem;
@@ -159,13 +159,13 @@ html.lenis,html.lenis body{height:auto}
 
 /* ───────── opening ───────── */
 .pre{display:none}
-html.opening .pre{display:block;position:fixed;inset:0;z-index:300;pointer-events:all;background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px}
+html.opening .pre{display:block;position:fixed;inset:0;z-index:300;pointer-events:all;background:var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px}
 html.opening body{overflow:hidden}
 .pre-sheet{position:absolute;left:0;right:0;height:50.5%;--tear-h:2.6rem;will-change:transform}
-.pre-top{top:0;background:url(../assets/tex/fringe-b-light.svg) 0 100%/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px;
+.pre-top{top:0;background:url(../assets/tex/fringe-b-light.svg) 0 100%/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px;
   -webkit-mask:url(../assets/tex/tear-b.svg) 0 100%/1440px var(--tear-h) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--tear-h) + 1px) no-repeat;
           mask:url(../assets/tex/tear-b.svg) 0 100%/1440px var(--tear-h) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--tear-h) + 1px) no-repeat}
-.pre-bot{bottom:0;height:calc(49.5% + var(--tear-h));background:url(../assets/tex/fringe-t-light.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px;
+.pre-bot{bottom:0;height:calc(49.5% + var(--tear-h));background:url(../assets/tex/fringe-t-light.svg) 0 0/1440px var(--tear-h) repeat-x,var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px;
   -webkit-mask:url(../assets/tex/tear-t.svg) 0 0/1440px var(--tear-h) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--tear-h) - 1px)/100% 100% no-repeat;
           mask:url(../assets/tex/tear-t.svg) 0 0/1440px var(--tear-h) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--tear-h) - 1px)/100% 100% no-repeat}
 .pre-stage{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1.2rem;color:var(--ink);padding:var(--gutter)}
@@ -353,7 +353,7 @@ html.opening body{overflow:hidden}
 .campus-sr .campus-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,oklch(15% .04 262 / .5));transition:opacity .8s}
 .campus-sr .campus-ph.has-model::after{opacity:0}
 .campus h3 mark{background:linear-gradient(transparent 58%,var(--highlight) 58% 92%,transparent 92%);color:inherit;padding:0 .08em}
-.campus-ph.has-model{background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px}
+.campus-ph.has-model{background:var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px}
 
 /* ───────── uniform ───────── */
 .uniform{padding-bottom:clamp(5rem,10vw,8rem)}
@@ -362,7 +362,7 @@ html.opening body{overflow:hidden}
 .uni-card{display:grid;grid-template-rows:auto 1fr;background:var(--paper-hi);box-shadow:0 1px 0 oklch(0% 0 0 / .05),0 24px 50px -30px var(--shadow)}
 .uni-art{position:relative;padding:clamp(1.5rem,3vw,2.5rem) 0 1rem;background:
   radial-gradient(60% 55% at 50% 45%,oklch(99% .004 85),transparent 70%),
-  repeating-linear-gradient(90deg,transparent 0 27px,oklch(19.5% .042 262 / .045) 27px 28px),var(--paper-2)}
+  var(--paper-2)}
 .uni-art svg{width:min(78%,22rem);margin-inline:auto;overflow:visible}
 .u-white{fill:oklch(99% .003 85);stroke:oklch(70% .01 262);stroke-width:1.6;stroke-linejoin:round}
 .u-line,.u-stitch{fill:none;stroke:oklch(70% .01 262);stroke-width:1.4;stroke-dasharray:4 4}
@@ -557,7 +557,7 @@ html.js .reveal-img{clip-path:inset(100% 0 0 0)}
 .cls-3d-tag{position:absolute;right:0;bottom:.4rem;color:var(--ink-3)}
 .promise-ph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;opacity:0;transition:opacity 1s var(--ease-out)}
 .promise-ph.has-3d canvas{opacity:1}
-.promise-ph.has-3d{background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px;outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.promise-ph.has-3d{background:var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 .promise-ph.has-3d img{opacity:0}
 .promise-ph.has-3d figcaption{color:var(--ink-3);background:none;z-index:2}
 .ev-3d{--s:clamp(8rem,12vw,10.5rem);display:none;width:var(--s);height:var(--s);margin:-1rem 0 auto -.8rem;background:no-repeat 0 0/calc(var(--s) * 36) var(--s);filter:drop-shadow(0 14px 18px oklch(5% .03 262 / .45));transition:transform .7s var(--ease-out)}
@@ -580,7 +580,7 @@ html.js .reveal-img{clip-path:inset(100% 0 0 0)}
 /* ───────── page curtain + scroll progress ───────── */
 .nav-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--crimson);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .curtain{position:fixed;inset:0;z-index:400;display:grid;place-content:center;justify-items:center;gap:1rem;color:var(--ink);pointer-events:none;
-  background:var(--paper) url(../assets/tex/paper-tile.webp) 0 0/1008px 1008px;transform:translateY(101%);transition:transform .6s cubic-bezier(.76,0,.24,1);will-change:transform}
+  background:var(--paper) url(../assets/tex/paper-tile.webp?v=2) 0 0/1008px 1008px;transform:translateY(101%);transition:transform .6s cubic-bezier(.76,0,.24,1);will-change:transform}
 .curtain svg{width:4.5rem}
 .curtain .mk-pages{fill:var(--ink)}
 .curtain .lbl{color:var(--ink-3)}
