@@ -301,6 +301,7 @@ async function load3D() {
 function heroIn(fast) {
   const d = fast ? .55 : 1;
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  window.__clarusHero = 1; dispatchEvent(new Event('clarus:hero'));   // js/pixhero.js starts the dash word here
   if (REDUCE) { play3d(); return tl; }
   tl.from('.hw > span', { yPercent: 108, duration: 1.3 * d, stagger: .055 }, 0)
     .from('.hero-labels', { opacity: 0, y: -10, duration: .8 * d }, .1)
