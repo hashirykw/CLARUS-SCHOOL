@@ -784,13 +784,3 @@ html[data-theme="dark"] body .promise-way .pw:hover,html[data-theme="dark"] body
 @media (prefers-reduced-motion:reduce){html body :is(.approach,.process,.symbols,.stage-list)>li:nth-child(n),html body .promise-way .pw:nth-child(n){translate:none!important}}
 html[data-theme="dark"] body .promise-way .pw:not(:hover):not(:focus-visible)::after,html body .ink .promise-way .pw:not(:hover):not(:focus-visible)::after{
   border-color:rgb(255 255 255 / .14);background:rgb(255 255 255 / .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9eefb' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat}
-
-/* ===== 28. Pixel hero word (js/pixhero.js): dashes gather into CLARUS, then a parent's and a student's hand ===== */
-.hero-word .hw-px{position:absolute;left:0;width:100%;pointer-events:none;z-index:1}
-.hero-word.is-px .hw{color:transparent}
-.hero-word .hw-lab{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:.55em;
-  font:700 .6875rem/1 var(--font-label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);
-  opacity:0;pointer-events:none;white-space:nowrap}
-.hero-word .hw-lab i{width:8px;height:8px;flex:none;background:var(--gold,#F5A300);
-  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-@media (max-width:640px){.hero-word .hw-lab{font-size:.56rem;letter-spacing:.12em}}
