@@ -25,6 +25,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(5, 9, 7)
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.bias = -.0004;
 Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 });
 scene.add(sun);
+const fill = new THREE.DirectionalLight(0xfff4e6, .55); fill.position.set(-6, 3, 10); scene.add(fill);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .16 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
@@ -37,13 +38,82 @@ const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const eOut = k => 1 - Math.pow(1 - k, 4);
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 
-/* ── the instanced shelf of books ── */
-let N = 0, books = [], coverMesh = null, pageMesh = null, STACK = false, HERO = 0;
-const coverMat = new THREE.MeshPhysicalMaterial({ roughness: .5, clearcoat: .45, clearcoatRoughness: .35 });
-const pageMat = new THREE.MeshStandardMaterial({ color: 0xF6F0E2, roughness: .85 });
+/* ── the instanced shelf of books: each book is two boards, a rounded cloth spine and a recessed page block ── */
+let N = 0, books = [], boardMesh = null, spineMesh = null, pageMesh = null, STACK = false, HERO = 0;
+const BT = .016, SPD = .06;   // board thickness, spine bulge
+function canvasTex(w, h, fn, data) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); fn(g, w, h);
+  const tx = new THREE.CanvasTexture(c); if (!data) tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx;
+}
+// page edges: fine uneven lines, slightly warm
+function pageLines(g, w, h, vertical) {
+  g.fillStyle = '#F3ECDC'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < (vertical ? w : h); i += 1) {
+    const k = Math.random(); if (k < .45) continue;
+    g.fillStyle = k > .9 ? 'rgba(150,128,96,.32)' : 'rgba(170,150,120,.16)';
+    vertical ? g.fillRect(i, 0, 1, h) : g.fillRect(0, i, w, 1);
+  }
+  const gr = vertical ? g.createLinearGradient(0, 0, 0, h) : g.createLinearGradient(0, 0, w, 0);
+  gr.addColorStop(0, 'rgba(120,96,60,.10)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(120,96,60,.10)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+}
+const texPageV = canvasTex(256, 64, (g, w, h) => pageLines(g, w, h, true));
+const texPageH = canvasTex(64, 256, (g, w, h) => pageLines(g, w, h, false));
+// spine atlas (4 designs side by side). R = gold foil, G = label (1) / ink on label (.5), B = cloth luminance
+const SPV = 4;
+const spineTex = canvasTex(512, 1024, (g, w, h) => {
+  const im = g.createImageData(w, h), d = im.data, vw = w / SPV;
+  const rect = (v, x0, y0, x1, y1) => [v * vw + x0 * vw, y0 * h, v * vw + x1 * vw, y1 * h];
+  const gold = [], label = [], ink = [];
+  // design 0: classic two thin bands top and bottom + title block
+  gold.push(rect(0, 0, .07, 1, .078), rect(0, 0, .092, 1, .098), rect(0, 0, .902, 1, .908), rect(0, 0, .922, 1, .93));
+  for (let k = 0; k < 7; k++) gold.push(rect(0, .36, .2 + k * .045, .64, .2 + k * .045 + .026));
+  // design 1: cream label with ink, one thick band
+  label.push(rect(1, .14, .16, .86, .34)); for (let k = 0; k < 3; k++) ink.push(rect(1, .3, .2 + k * .045, .7, .2 + k * .045 + .018));
+  gold.push(rect(1, 0, .84, 1, .87));
+  // design 2: plain with small gold mark low down
+  gold.push(rect(2, .3, .78, .7, .8)); gold.push(rect(2, 0, .05, 1, .056));
+  // design 3: framed panels
+  gold.push(rect(3, 0, .12, 1, .126), rect(3, 0, .4, 1, .406), rect(3, 0, .62, 1, .626), rect(3, 0, .88, 1, .886));
+  for (let k = 0; k < 4; k++) gold.push(rect(3, .4, .45 + k * .035, .6, .45 + k * .035 + .02));
+  const inR = (r, x, y) => x >= r[0] && x < r[2] && y >= r[1] && y < r[3];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const u = (x % vw) / vw, i = (y * w + x) * 4;
+    // cloth: fine weave + slow mottling, darker toward the hinges and worn at the ends
+    const weave = ((x + (y >> 1)) % 3 === 0 ? -.035 : 0) + ((y % 3 === 0) ? -.03 : 0);
+    const mott = .03 * Math.sin(x * .07 + y * .013) * Math.sin(y * .021);
+    const hinge = Math.min(1, Math.min(u, 1 - u) / .09), ends = Math.min(1, Math.min(y, h - y) / (h * .02));
+    let L = (.9 + weave + mott + (Math.random() - .5) * .05) * (.55 + .45 * hinge) * (.75 + .25 * ends);
+    let R = 0, G = 0;
+    for (const r of gold) if (inR(r, x, y)) { R = .92 + Math.random() * .08; break; }
+    for (const r of label) if (inR(r, x, y)) { G = 1; R = 0; }
+    for (const r of ink) if (inR(r, x, y)) G = .5;
+    d[i] = R * 255; d[i + 1] = G * 255; d[i + 2] = Math.max(0, Math.min(1, L)) * 255; d[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+}, true);
+spineTex.generateMipmaps = false; spineTex.minFilter = THREE.LinearFilter;
+const boardMat = new THREE.MeshPhysicalMaterial({ roughness: .62, clearcoat: .2, clearcoatRoughness: .5 });
+const spineMat = new THREE.MeshPhysicalMaterial({ roughness: .78, side: THREE.DoubleSide });
+spineMat.onBeforeCompile = sh => {
+  sh.uniforms.spTex = { value: spineTex };
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying vec2 vSp;')
+    .replace('#include <uv_vertex>', '#include <uv_vertex>\nvSp = vec2((uv.x * .96 + .02 + aVar) / ' + SPV + '.0, uv.y);');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D spTex;\nvarying vec2 vSp;\nvec4 spS;')
+    .replace('#include <color_fragment>', `#include <color_fragment>
+      spS = texture2D(spTex, vSp);
+      diffuseColor.rgb *= spS.b;
+      float lab = step(.25, spS.g), ink = lab * (1. - step(.75, spS.g));
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.93, .89, .80) * (.8 + .2 * spS.b), lab);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.12, .13, .17), ink);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.92, .72, .34), spS.r);`)
+    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .3, spS.r);')
+    .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 1., spS.r);');
+};
+const pageMat = new THREE.MeshStandardMaterial({ map: texPageV, roughness: .9 });
 const unit = new THREE.BoxGeometry(1, 1, 1);
 function build() {
-  if (coverMesh) { scene.remove(coverMesh, pageMesh); coverMesh.dispose(); pageMesh.dispose(); }
+  if (boardMesh) { scene.remove(boardMesh, spineMesh, pageMesh); [boardMesh, spineMesh, pageMesh].forEach(m => m.dispose()); spineMesh.geometry.dispose(); }
   STACK = innerWidth / innerHeight < .9;
   N = STACK ? 22 : (innerWidth < 1100 ? 44 : 56);
   books = [];
@@ -52,18 +122,20 @@ function build() {
     const u = i / (N - 1), t = rnd(.15, .27), h = rnd(1.45, 1.85), d = rnd(1.02, 1.18);
     let col;
     if (Math.random() < .14) col = ACCENTS[Math.floor(Math.random() * ACCENTS.length)].clone();
-    else { const f = u * (STOPS.length - 1), k = Math.min(STOPS.length - 2, Math.floor(f)); col = STOPS[k].clone().lerp(STOPS[k + 1], f - k); col.offsetHSL(0, 0, rnd(-.04, .04)); }
-    books.push({ u, t, h, d, col, ph: rnd(0, 6.28), shelfX: acc + t / 2 });
+    else { const f = u * (STOPS.length - 1), k = Math.min(STOPS.length - 2, Math.floor(f)); col = STOPS[k].clone().lerp(STOPS[k + 1], f - k); col.offsetHSL(rnd(-.01, .01), rnd(-.18, -.06), rnd(-.06, .03)); }
+    books.push({ u, t, h, d, col, ph: rnd(0, 6.28), shelfX: acc + t / 2, v: Math.floor(Math.random() * SPV) });
     acc += t + .012;
   }
   books.forEach(b => b.shelfX -= acc / 2);
   HERO = Math.floor(N / 2);
   books[HERO].col = new THREE.Color('#F5A300');   // the book that opens
-  coverMesh = new THREE.InstancedMesh(unit, coverMat, N); pageMesh = new THREE.InstancedMesh(unit, pageMat, N);
-  coverMesh.castShadow = pageMesh.castShadow = true; coverMesh.receiveShadow = true;
-  books.forEach((b, i) => coverMesh.setColorAt(i, b.col));
-  coverMesh.instanceColor.needsUpdate = true;
-  scene.add(coverMesh, pageMesh);
+  const cyl = new THREE.CylinderGeometry(1, 1, 1, 18, 1, true, -Math.PI / 2, Math.PI);
+  cyl.setAttribute('aVar', new THREE.InstancedBufferAttribute(new Float32Array(books.map(b => b.v)), 1));
+  boardMesh = new THREE.InstancedMesh(unit, boardMat, N * 2); spineMesh = new THREE.InstancedMesh(cyl, spineMat, N); pageMesh = new THREE.InstancedMesh(unit, pageMat, N);
+  [boardMesh, spineMesh, pageMesh].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
+  books.forEach((b, i) => { boardMesh.setColorAt(i * 2, b.col); boardMesh.setColorAt(i * 2 + 1, b.col); spineMesh.setColorAt(i, b.col); });
+  boardMesh.instanceColor.needsUpdate = spineMesh.instanceColor.needsUpdate = true;
+  scene.add(boardMesh, spineMesh, pageMesh);
 }
 
 /* ── the hero book: covers, spine and pages, with drawn pages ── */
@@ -111,18 +183,20 @@ let texCover, texLeft, texRight;
 function buildHero() {
   texCover = pageTexture(drawCover); texLeft = pageTexture(drawLeft); texRight = pageTexture(drawRight);
   const amber = new THREE.MeshPhysicalMaterial({ color: 0xF5A300, roughness: .4, clearcoat: .7, clearcoatRoughness: .25 });
-  const edge = new THREE.MeshStandardMaterial({ color: 0xF4EEDF, roughness: .9 });
+  const edgeV = new THREE.MeshStandardMaterial({ map: texPageV, roughness: .9 }), edgeH = new THREE.MeshStandardMaterial({ map: texPageH, roughness: .9 });
   const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, .04), amber); back.position.z = -T / 2 + .02;
   const spine = new THREE.Mesh(new THREE.BoxGeometry(.05, H, T), amber); spine.position.x = -W / 2 + .025;
   const pages = new THREE.Mesh(new THREE.BoxGeometry(W - .08, H - .08, T - .08),
-    [edge, edge, edge, edge, new THREE.MeshBasicMaterial({ map: texRight, toneMapped: false }), edge]);
+    [edgeV, edgeV, edgeH, edgeH, new THREE.MeshBasicMaterial({ map: texRight, toneMapped: false }), edgeV]);
   pages.position.x = .02;
   const front = new THREE.Mesh(new THREE.BoxGeometry(W, H, .04),
     [amber, amber, amber, amber, new THREE.MeshPhysicalMaterial({ map: texCover, roughness: .45, clearcoat: .6 }), new THREE.MeshBasicMaterial({ map: texLeft, toneMapped: false })]);
   front.position.set(W / 2, 0, .02);
   coverPivot.position.set(-W / 2, 0, T / 2 - .04); coverPivot.add(front);
-  [back, spine, pages, front].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
-  hero.add(back, spine, pages, coverPivot);
+  const round = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 24, 1, true, -Math.PI / 2, Math.PI), new THREE.MeshPhysicalMaterial({ color: 0xF5A300, roughness: .4, clearcoat: .7, clearcoatRoughness: .25, side: THREE.DoubleSide }));
+  round.scale.set(T / 2, H, .07); round.rotation.y = -Math.PI / 2; round.position.x = -W / 2 + .02;
+  [back, spine, pages, front, round].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
+  hero.add(back, spine, pages, round, coverPivot);
   hero.visible = false; scene.add(hero);
 }
 // redraw page textures once the fonts and logo have loaded
@@ -139,7 +213,7 @@ function size() {
   camera.fov = STACK ? 38 : 30; camera.updateProjectionMatrix();
 }
 /* ── pose every book for a scroll progress p and a clock t ── */
-const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qa = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(), off = new THREE.Vector3();
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qa = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(), off = new THREE.Vector3(), v2 = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
 let P = 0, clock = 0, chimed = false;
 function pose(p, t) {
   const kShelf = ease(seg(p, .02, .3)), kPull = ease(seg(p, .3, .44)), kTurn = ease(seg(p, .42, .6)), kOpen = ease(seg(p, .6, .78)), kCards = eOut(seg(p, .78, .95));
@@ -167,14 +241,15 @@ function pose(p, t) {
     let s = 1;
     if (i === HERO) s = kPull > 0 ? 0 : 1;   // the hero group takes over
     e.set(rx, ry, rz, 'YXZ'); q.setFromEuler(e);
-    if (STACK) { qa.setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry); e.set(0, 0, Math.PI / 2); q.setFromEuler(e).premultiply(qa); }
-    v.set(x, y, z); sc.set(b.t * s, b.h * s, b.d * s);
-    m4.compose(v, q, sc); coverMesh.setMatrixAt(i, m4);
-    off.set(0, 0, -.018).applyQuaternion(q);
-    sc.set(b.t * .8 * s, b.h * .95 * s, b.d * s);
-    m4.compose(v.add(off), q, sc); pageMesh.setMatrixAt(i, m4);
+    if (STACK) { qa.setFromAxisAngle(Y, ry); e.set(0, 0, Math.PI / 2); q.setFromEuler(e).premultiply(qa); }
+    const part = (mesh, idx, ox, oy, oz, w, hh, dd) => { off.set(ox, oy, oz).applyQuaternion(q); v2.set(x, y, z).add(off); sc.set(w * s || 1e-5, hh * s || 1e-5, dd * s || 1e-5); m4.compose(v2, q, sc); mesh.setMatrixAt(idx, m4); };
+    const bt = b.t, bh = b.h, bd = b.d;
+    part(boardMesh, i * 2, -(bt / 2 - BT / 2), 0, -.0125, BT, bh, bd - .025);
+    part(boardMesh, i * 2 + 1, bt / 2 - BT / 2, 0, -.0125, BT, bh, bd - .025);
+    part(pageMesh, i, 0, -.009, -.012, bt - BT * 2 - .004, bh - .026, bd - .05);
+    part(spineMesh, i, 0, 0, bd / 2 - .03, bt / 2, bh, SPD);
   }
-  coverMesh.instanceMatrix.needsUpdate = pageMesh.instanceMatrix.needsUpdate = true;
+  boardMesh.instanceMatrix.needsUpdate = spineMesh.instanceMatrix.needsUpdate = pageMesh.instanceMatrix.needsUpdate = true;
 
   // hero book: from its place in the shelf → pulled forward → turned to face you → opened
   const hb = books[HERO]; const sh = hb.h / H;
