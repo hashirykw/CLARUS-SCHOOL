@@ -127,7 +127,7 @@ let hSet = [], hAt = 0, hTimer = null;
 const theme = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
 function heroBuild() {
   hSet = HERO[theme()]; hAt = 0;
-  bgs.innerHTML = hSet.map((s, i) => `<div class="hr-s${i ? '' : ' on'}" style="--o:${s.o};${i ? 'clip-path:inset(0 0 0 100%)' : ''}"><img src="${pic(s.n)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></div>`).join('');
+  bgs.innerHTML = hSet.map((s, i) => `<div class="hr-s${i ? '' : ' on'}" style="--o:${s.o};--kx:${i % 2 ? '-1' : '1'};opacity:${i ? 0 : 1}"><img src="${pic(s.n)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></div>`).join('');
   dots.innerHTML = hSet.map((s, i) => `<button type="button" role="tab" aria-label="Photo ${i + 1}" class="${i ? '' : 'on'}"></button>`).join('');
   $$('button', dots).forEach((b, i) => b.addEventListener('click', () => heroGo(i)));
   cap.textContent = hSet[0].c;
@@ -137,11 +137,11 @@ function heroGo(i) {
   if (i === hAt) return;
   const sl = $$('.hr-s', bgs), from = sl[hAt], to = sl[i];
   $$('button', dots).forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); });
-  to.classList.add('on'); to.style.zIndex = 2; from.style.zIndex = 1;
   const img = to.querySelector('img'); img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
-  if (REDUCE) { to.style.clipPath = 'inset(0)'; from.classList.remove('on'); }
-  else gsap.fromTo(to, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.5, ease: 'expo.inOut', onComplete: () => { from.classList.remove('on'); from.style.clipPath = 'inset(0 0 0 100%)'; } });
-  if (!REDUCE) gsap.fromTo(cap, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out', delay: .4 });
+  to.classList.add('on'); to.style.zIndex = 2; from.style.zIndex = 1;
+  if (REDUCE) { to.style.opacity = 1; from.style.opacity = 0; from.classList.remove('on'); }
+  else gsap.fromTo(to, { opacity: 0 }, { opacity: 1, duration: 2.2, ease: 'power2.inOut', onComplete: () => { from.classList.remove('on'); from.style.opacity = 0; } });
+  if (!REDUCE) gsap.fromTo(cap, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', delay: .6 });
   cap.textContent = hSet[i].c; hAt = i; heroLoop();
 }
 function heroLoop() { clearTimeout(hTimer); if (!REDUCE) hTimer = setTimeout(() => heroGo((hAt + 1) % hSet.length), 7000); }
@@ -155,11 +155,16 @@ function heroIn() {
   if (REDUCE) return;
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from('.nav', { y: -30, opacity: 0, duration: 1 }, 0)
-    .from('.hr-bgs', { scale: 1.12, duration: 2.2, ease: 'expo.out' }, 0)
-    .from('.hr-photo', { opacity: 0, duration: 1.1, ease: 'power2.out' }, 0)
-    .from('.hr-h .ln>span', { yPercent: 110, duration: 1.3, stagger: .12 }, .25)
-    .from('.hr-scr, .hr-meta, .hr-p, .hr-ctas .btn, .hr-side, .hr-scroll', { y: 22, opacity: 0, duration: 1.1, stagger: .07 }, .4);
+    .from('.hr-photo', { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
+    .from('.hr-bgs', { scale: 1.14, duration: 3.2, ease: 'power3.out' }, 0)
+    .from('.hr-scr', { y: 16, opacity: 0, filter: 'blur(8px)', duration: 1.4 }, .3)
+    .from('.hr-h .ln>span', { yPercent: 105, opacity: 0, filter: 'blur(10px)', duration: 1.6, stagger: .16, ease: 'power4.out' }, .4)
+    .from('.hr-meta, .hr-p', { y: 18, opacity: 0, duration: 1.3, stagger: .1 }, .8)
+    .from('.hr-ctas .btn', { y: 18, opacity: 0, scale: .96, duration: 1.2, stagger: .1 }, 1)
+    .from('.hr-bar', { y: 30, opacity: 0, duration: 1.4 }, 1.1)
+    .from('.hr-classes li', { y: 10, opacity: 0, duration: .9, stagger: .06 }, 1.3);
   gsap.to('.hr-bgs', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hr-copy', { y: -60, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
 if (root.classList.contains('loading') && !REDUCE) {
   gsap.timeline()
@@ -199,14 +204,28 @@ $$('.fillwords').forEach(el => {
     onUpdate: st => { const k = Math.round(st.progress * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < k)); } });
 });
 if (!REDUCE) gsap.from('.wa-inset', { rotate: 18, x: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.way-art', start: 'top 75%' } });
+if (!REDUCE) gsap.from('.wa-card', { y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.way-art', start: 'top 70%' } });
+(function journey() {
+  const ol = $('.way-steps'), lis = $$('li', ol), ims = $$('.wa-main img'), stp = $('.wa-step'), NAMES = ['Spark', 'Discover', 'Illuminate', 'Shine'];
+  let at = -1, raf = 0;
+  const show = k => { if (k === at) return; at = k; ims.forEach((m, j) => m.classList.toggle('on', j === Math.max(0, k)));
+    if (k >= 0) { stp.innerHTML = `<b>0${k + 1}</b><span>${NAMES[k]}</span>`; if (!REDUCE) gsap.fromTo(stp, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out' }); S('tick'); } };
+  const tick = () => { raf = 0; const r = ol.getBoundingClientRect(), mid = innerHeight * .62; const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    ol.style.setProperty('--p', p.toFixed(3)); let last = -1; lis.forEach((li, i) => { const on = li.getBoundingClientRect().top + 28 < mid; li.classList.toggle('is-on', on); if (on) last = i; }); show(last); };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  if (REDUCE) { lis.forEach(l => l.classList.add('is-on')); ol.style.setProperty('--p', 1); return; }
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { req(); addEventListener('scroll', req, { passive: true }); } else removeEventListener('scroll', req); }, { rootMargin: '120px 0px' }).observe(ol);
+  lis.forEach(li => li.addEventListener('mouseenter', () => { if (li.classList.contains('is-on')) { ims.forEach((m, j) => m.classList.toggle('on', j === +li.dataset.i)); } }));
+})();
 
 /* ═════ six core values: the photo stack moves, the word beside it fills in ═════ */
 $('.vl-cards').innerHTML = VALUES.map((v, i) => `<article class="vc2"><img src="${pic(v.img)}" alt="${v.alt}" decoding="async"><span>${String(i + 1).padStart(2, '0')} · ${v.n}</span></article>`).join('');
 $('.vl-txts').innerHTML = VALUES.map((v, i) => `<div class="vt${i ? '' : ' on'}"><p class="vt-k"><b>${String(i + 1).padStart(2, '0')}</b>${v.line}</p><h3 class="vw"><span class="vw-o">${v.n}</span><span class="vw-f" aria-hidden="true">${v.n}</span></h3><p>${v.text}</p></div>`).join('');
-$('.vl-list').innerHTML = VALUES.map((v, i) => `<li class="${i ? '' : 'on'}">${v.n}</li>`).join('');
+$('.vl-list').innerHTML = VALUES.map((v, i) => `<li class="${i ? '' : 'on'}"><b>0${i + 1}</b>${v.n}</li>`).join('') + '<i class="vl-bar"><i></i></i>';
 const vcs = $$('.vc2'), vts = $$('.vt'), vls = $$('.vl-list li'), vCount = $('.vl-count b');
 let vAt = 0;
-const vSet = k => { if (k === vAt) return; vAt = k; vts.forEach((t, i) => t.classList.toggle('on', i === k)); vls.forEach((t, i) => t.classList.toggle('on', i === k)); vCount.textContent = String(k + 1).padStart(2, '0'); S('tick'); };
+const vSet = k => { if (k === vAt) return; vAt = k; vts.forEach((t, i) => t.classList.toggle('on', i === k)); vls.forEach((t, i) => t.classList.toggle('on', i === k)); vCount.textContent = String(k + 1).padStart(2, '0'); $('.vl-list').style.setProperty('--vp', ((k + 1) / 6).toFixed(3)); S('tick'); };
+$('.vl-list').style.setProperty('--vp', (1 / 6).toFixed(3));
 if (!REDUCE) {
   gsap.set(vcs, { filter: 'brightness(1)' }); gsap.set(vcs.slice(1), { yPercent: 115 });
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
@@ -220,26 +239,43 @@ if (!REDUCE) {
     onUpdate: st => vSet(Math.max(0, Math.min(5, Math.floor(st.progress * tl.duration() + .4)))) });
 } else $$('.vt').forEach(t => t.classList.add('on'));
 
-/* ═════ 3 · classes: a staircase that rises, one step a year ═════ */
-$('.stairs').innerHTML = CLASSES.map((c, i) => `<li class="stp ${c.open ? 'open' : 'plan'}" style="--h:${(38 + i * 10.3).toFixed(1)}%">
-  <span class="st-no">${String(i + 1).padStart(2, '0')}</span><small>${c.stage}</small><b>${c.title}</b><p>${c.text}</p><span class="st-tag">${c.open ? 'Open 2026' : 'Planned'}</span></li>`).join('');
-if (!REDUCE) {
-  gsap.from('.stp', { scaleY: 0, duration: 1.2, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: '.stairs', start: 'top 80%' } });
-  gsap.from('.stp > *', { opacity: 0, y: 12, duration: .8, stagger: .015, ease: 'expo.out', delay: .5, scrollTrigger: { trigger: '.stairs', start: 'top 80%' } });
-  $$('.cl-stats dt[data-count]').forEach(dt => { const o = { v: 0 }, n = +dt.dataset.count;
-    gsap.to(o, { v: n, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: dt, start: 'top 88%' }, onUpdate: () => dt.textContent = String(Math.round(o.v)).padStart(2, '0') }); });
-}
+/* ═════ 3 · classes: a rail of class cards; it slides sideways while the section is pinned ═════ */
+const CL_IMG = ['toddler', 'painting', 'boy-reading', 'girl-writing', 'boy-library', 'lab-boy', 'grand-library'];
+const CL_ST = { 'Clarus EYES': 'eyes', 'Clarus Rise': 'rise', 'Clarus Peak': 'peak' };
+$('.cl-rail').innerHTML = CLASSES.map((c, i) => `<li><button type="button" class="cc ${c.open ? 'open' : 'plan'} st-${CL_ST[c.stage]}" data-pop="classes" data-i="${i}">
+  <span class="cc-img"><img src="${pic(CL_IMG[i])}" alt="" loading="lazy" decoding="async"><span class="cc-stage">${c.stage}</span><span class="cc-no">${String(i + 1).padStart(2, '0')}</span></span>
+  <span class="cc-b"><span class="cc-st"><i></i>${c.open ? 'Open in 2026' : 'Opening year by year'}</span><b>${c.title}</b><span class="cc-p">${c.text}</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></span></button></li>`).join('');
+(function () {
+  const rail = $('.cl-rail'), wrapEl = $('.cl-rail-w'), fill = $('.cl-fill');
+  const wide = matchMedia('(min-width:901px)').matches;
+  if (!REDUCE && wide) {
+    const dist = () => Math.max(0, rail.scrollWidth - wrapEl.clientWidth);
+    gsap.to(rail, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.cl-pin', start: 'top top', end: () => '+=' + Math.round(dist() + innerHeight * .4), pin: true, scrub: .6, invalidateOnRefresh: true,
+      onUpdate: st => fill.style.transform = `scaleX(${st.progress.toFixed(3)})` } });
+  } else wrapEl.addEventListener('scroll', () => { const m = wrapEl.scrollWidth - wrapEl.clientWidth; fill.style.transform = `scaleX(${m ? (wrapEl.scrollLeft / m).toFixed(3) : 1})`; }, { passive: true });
+  if (!REDUCE) {
+    gsap.from('.cc', { y: 60, opacity: 0, duration: 1.2, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: '.cl-rail-w', start: 'top 85%' } });
+    $$('.cl-stats dt[data-count]').forEach(dt => { const o = { v: 0 }, n = +dt.dataset.count;
+      gsap.to(o, { v: n, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: dt, start: 'top 88%' }, onUpdate: () => dt.textContent = String(Math.round(o.v)).padStart(2, '0') }); });
+  }
+})();
 
 /* ═════ 4 · Clarus Steps: scroll moves from EYES to Rise to Peak ═════ */
-const spLis = $$('.sp-list li'), spCvs = $$('.sp-cv'), spNum = $('.sp-num'), spName = $('.sp-name');
+const spLis = $$('.sp-list li'), spCvs = $$('.sp-cv'), spNum = $('.sp-num');
 const SP_NAMES = ['Clarus EYES', 'Clarus Rise', 'Clarus Peak'];
+const SP_INFO = [['EYES', 'Open 2026', 'Early years', 'Montessori to KG'], ['Rise', 'Open 2026', 'Primary years', 'Class I to V'], ['Peak', 'Opening year by year', 'Secondary years', 'Class VI to O Levels']];
 let spAt = 0;
 function spGo(i) {
   if (i === spAt) return; spAt = i; S('slide');
   spLis.forEach((l, k) => l.classList.toggle('on', k === i));
   spCvs.forEach((c, k) => c.classList.toggle('on', k === i));
-  spNum.textContent = String(i + 1).padStart(2, '0'); spName.textContent = SP_NAMES[i];
-  if (!REDUCE) gsap.fromTo([spNum, spName], { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'expo.out' });
+  spNum.textContent = String(i + 1).padStart(2, '0');
+  const [big, st, a, c] = SP_INFO[i];
+  $('.sp-big').textContent = big; $('.spi-n').textContent = SP_NAMES[i]; $('.spi-st').textContent = st; $('.spi-a').textContent = a; $('.spi-c').textContent = c;
+  $('.sp-info').classList.toggle('soon', i === 2);
+  $$('.sp-bar i').forEach((b, k) => b.classList.toggle('on', k <= i));
+  if (!REDUCE) { gsap.fromTo([spNum, '.sp-big'], { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: 'expo.out' });
+    gsap.fromTo('.sp-info > *', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .05, ease: 'expo.out' }); }
 }
 ScrollTrigger.create({ trigger: '.sp-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.4), pin: true, invalidateOnRefresh: true,
   onUpdate: st => spGo(Math.min(2, Math.floor(st.progress * 3))) });
@@ -250,9 +286,10 @@ const sbg = $('.sl-bgs'), slT = $('.sl-t'), slK = $('.sl-k'), slP = $('.sl-p'), 
 let cur = 0, busy = false, want = 0;
 const lines = t => t.split('|').map(l => `<span class="ln"><span>${l}</span></span>`).join('');
 slList.innerHTML = SLIDES.map((s, i) => `<li class="${i ? '' : 'on'}" data-i="${i}"><small>${String(i + 1).padStart(2, '0')}</small><b>${s.card}</b><i></i></li>`).join('');
-function setCopy(i) { const s = SLIDES[i]; slK.textContent = s.k; slT.innerHTML = lines(s.t); slP.textContent = s.p; num.textContent = String(i + 1).padStart(2, '0'); slCap.textContent = s.cap; $$('li', slList).forEach((l, k) => l.classList.toggle('on', k === i)); }
+function setCopy(i) { const s = SLIDES[i]; slK.textContent = s.k; slT.innerHTML = s.t.split('|').map(l => `<span class="ln">${l}</span>`).join(''); slP.textContent = s.p; num.textContent = String(i + 1).padStart(2, '0'); slCap.textContent = s.cap; $$('li', slList).forEach((l, k) => l.classList.toggle('on', k === i)); }
 sbg.innerHTML = `<div class="sl-bg"><img src="${SLIDES[0].img}" alt=""></div>`;
 setCopy(0);
+let slTl = null;
 function go(i) {
   if (i === cur && !busy) return;
   want = i; if (busy) return;
@@ -261,13 +298,12 @@ function go(i) {
   const nb = document.createElement('div'); nb.className = 'sl-bg'; nb.innerHTML = `<img src="${SLIDES[i].img}" alt="">`; sbg.appendChild(nb);
   const done = () => { [...sbg.children].slice(0, -1).forEach(c => c.remove()); cur = i; busy = false; if (want !== cur) go(want); };
   if (REDUCE) { setCopy(i); return done(); }
-  gsap.fromTo(nb, { clipPath: dir > 0 ? 'inset(100% 0% 0% 0% round 0px)' : 'inset(0% 0% 100% 0% round 0px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.05, ease: 'expo.inOut', onComplete: done });
-  gsap.fromTo(nb.firstChild, { scale: 1.22 }, { scale: 1, duration: 1.6, ease: 'expo.out' });
-  gsap.timeline()
-    .to('.sl-t .ln span, .sl-k, .sl-p', { yPercent: -110 * dir, opacity: 0, duration: .4, ease: 'power3.in', stagger: .03 })
-    .add(() => setCopy(i))
-    .from('.sl-t .ln span', { yPercent: 110 * dir, duration: .85, ease: 'expo.out', stagger: .07 })
-    .from('.sl-k, .sl-p', { y: 16 * dir, opacity: 0, duration: .7, ease: 'expo.out', stagger: .05 }, '<.1');
+  slTl = gsap.timeline({ onComplete: done })
+    .fromTo(nb, { clipPath: dir > 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut' }, 0)
+    .fromTo(nb.firstChild, { scale: 1.2 }, { scale: 1, duration: 1.4, ease: 'expo.out' }, 0)
+    .to('.sl-copy .sl-anim', { y: -18 * dir, opacity: 0, duration: .32, ease: 'power2.in', stagger: .03 }, 0)
+    .add(() => setCopy(i), .36)
+    .fromTo('.sl-copy .sl-anim', { y: 22 * dir, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .05 }, .38);
 }
 const slST = ScrollTrigger.create({ trigger: slPin, start: 'top top', end: () => '+=' + Math.round(innerHeight * .85 * (SLIDES.length - 1) + innerHeight * .3), pin: true, invalidateOnRefresh: true,
   onUpdate: st => { slPin.style.setProperty('--sp', st.progress.toFixed(3)); go(Math.min(SLIDES.length - 1, Math.floor(st.progress * SLIDES.length))); } });
@@ -277,10 +313,11 @@ $$('li', slList).forEach(l => l.addEventListener('click', () => slJump(+l.datase
 /* ═════ the uniform: scroll and the polo changes colour; the swatches jump to a colour ═════ */
 (function () {
   const sec = $('.uniform'), imgs = $$('.un-img'), bs = $$('.un-cols button'), nm = $('.un-name b'), ni = $('.un-i');
-  const COLS = [['Navy', '#16214a'], ['Sky blue', '#5fa6e6'], ['Red', '#b3192c'], ['Yellow', '#e9c64a']];
+  const COLS = [['Navy', '#16214a'], ['Sky blue', '#7fb5e8'], ['Red', '#a8192b'], ['Yellow', '#ecd56a']];
   let k = -1;
   const pick = i => { if (i === k) return; k = i; imgs.forEach((m, j) => m.classList.toggle('on', j === i)); bs.forEach((b, j) => b.setAttribute('aria-checked', String(j === i)));
-    nm.textContent = COLS[i][0]; ni.textContent = `0${i + 1} / 04`; sec.style.setProperty('--uc', COLS[i][1]); S('tick'); };
+    nm.textContent = COLS[i][0]; ni.textContent = `0${i + 1} / 04`; sec.style.setProperty('--uc', COLS[i][1]); S('tick');
+    if (!REDUCE) gsap.fromTo(nm, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out' }); };
   imgs.forEach(m => { m.loading = 'eager'; });
   pick(0);
   const wide = matchMedia('(min-width:901px)').matches;
@@ -288,7 +325,7 @@ $$('li', slList).forEach(l => l.addEventListener('click', () => slJump(+l.datase
     const st = ScrollTrigger.create({ trigger: '.un-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.4), pin: true, invalidateOnRefresh: true,
       onUpdate: s => pick(Math.min(3, Math.floor(s.progress * 4))) });
     bs.forEach((b, i) => b.addEventListener('click', () => scrollTo(st.start + (st.end - st.start) * (i + .5) / 4, 1)));
-    gsap.from('.un-tag', { scale: .6, opacity: 0, duration: .9, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.un-stage', start: 'top 70%' } });
+    gsap.from('.un-feats li', { y: 16, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.un-stage', start: 'top 70%' } });
   } else {
     let auto = true, t = null;
     bs.forEach((b, i) => b.addEventListener('click', () => { auto = false; clearInterval(t); pick(i); }));
@@ -298,10 +335,10 @@ $$('li', slList).forEach(l => l.addEventListener('click', () => slJump(+l.datase
 
 /* ═════ houses: a banner photograph for each house, with a glass plate ═════ */
 const HOUSES = (window.CLARUS && window.CLARUS.houses) || [];
-$('.hs-list').innerHTML = HOUSES.map((h, i) => `<li class="hs2 rv" style="--c:${h.hex}">
+$('.hs-list').innerHTML = HOUSES.map((h, i) => `<li class="hs2 rv" style="--c:${h.hex}" data-pop="houses" data-i="${i}" tabindex="0" role="button">
   <img src="/assets/v2/gen/house-${h.name.toLowerCase()}${innerWidth < 760 ? '-m' : ''}.webp" alt="The ${h.name} house banner: ${h.colour} velvet with a gold emblem" loading="lazy" decoding="async">
   <span class="hs2-tag"><i></i>${h.colour[0].toUpperCase() + h.colour.slice(1)} house</span><span class="hs2-no">0${i + 1}</span>
-  <div class="hs2-plate"><small>“${h.meaning}”</small><b>${h.name}</b><p>${h.stands}.</p></div></li>`).join('');
+  <div class="hs2-plate"><small>“${h.meaning}”</small><b>${h.name}</b><p>${h.stands}.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></div></li>`).join('');
 
 /* ═════ 9 · life: rise, fan out, settle into a row; tap to open ═════ */
 const fan = $('.fan');
@@ -454,6 +491,81 @@ else {
   gsap.from('.end .e1 .w, .end-scr, .end-crest, .end .btns', { y: 40, opacity: 0, stagger: .06, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.end-card', start: 'top 75%' } });
   gsap.fromTo('.end-card', { scale: .94 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'top 30%', scrub: true } });
 }
+
+/* ═════ pop-ups: every card that opens shares one designed dialog ═════ */
+const PG = '/assets/v2/gen/';
+const POPS = {
+  tagline: [
+    { k: 'Our tagline · 01', t: 'Ignite Curiosity.', img: P + 'magnifier.webp', badge: 'The spark to begin',
+      p: "We spark a child's interest, encourage questions, inspire exploration and nurture a lifelong love of learning.",
+      list: ['Questions are welcomed in every lesson', 'Purposeful play and the Montessori approach in the early years', 'Jolly Phonics and daily DEAR Time', 'Science Week and hands-on discovery'] },
+    { k: 'Our tagline · 02', t: 'Illuminate Possibilities.', img: P + 'glass-library.webp', badge: 'The light to see further',
+      p: 'We give children the knowledge, understanding and confidence to recognise opportunities, discover their potential and create brighter futures.',
+      list: ['Clear thinking and meaningful understanding', 'The confidence to recognise opportunities', 'Cambridge O Levels and AKU-EB Matric', 'Robotics, life skills, music and art'] },
+  ],
+  assoc: [
+    { k: 'Examination board', t: 'Cambridge', logo: '/assets/partners/cambridge.webp', c: '#0b2a59', p: 'Cambridge O Levels will be offered at Clarus Peak, as the school opens one class each year.', list: ['Cambridge O Levels', 'Clarus Peak · Class VI to O Levels', 'Offered alongside AKU-EB Matric'] },
+    { k: 'Examination board', t: 'AKU-EB', logo: '/assets/partners/aku.webp', c: '#00703c', p: 'Matric (SSC) through the Aga Khan University Examination Board, offered alongside Cambridge O Levels.', list: ['Matric (SSC)', 'Clarus Peak', 'A choice of two pathways'] },
+    { k: 'Early reading', t: 'Jolly Phonics', logo: '/assets/partners/jolly-phonics.webp', c: '#e30613', p: 'Children learn to read and write with Jolly Phonics in Nursery and KG at Clarus EYES.', list: ['Nursery and KG', 'Clarus EYES', 'Builds towards daily DEAR Time'] },
+    { k: 'Robotics', t: 'LEGO Education', logo: PG + 'lego-education.webp', c: '#d01012', p: 'LEGO Education kits bring hands-on building and first coding into the robotics programme.', list: ['Hands-on building', 'First coding', 'Part of the weekly programmes'] },
+    { k: 'Robotics', t: 'VEX Robotics', logo: '/assets/partners/vex-robotics.webp', c: '#c8102e', p: 'VEX kits take the robotics programme further, into engineering and design challenges.', list: ['Engineering and design', 'Team challenges', 'Part of the weekly programmes'] },
+  ],
+  events: [
+    { k: 'Term 1 · Signature event', t: 'Science Week', img: PH + 'ev-science.webp', p: 'A week of hands-on experiments, from floating and sinking to growing seeds in the classroom, that turn questions into discoveries.', list: ['Every class takes part', 'Hands-on experiments', 'Questions become discoveries'] },
+    { k: 'Term 1 · Signature event', t: 'Sports Day', img: PH + 'ev-sports.webp', p: 'Races, relays and house competitions that celebrate effort and teamwork. Families are warmly invited to attend.', list: ['Races and relays', 'House competitions', 'Families welcome'] },
+    { k: 'Term 2 · Signature event', t: 'Annual Show', img: PH + 'ev-stage.webp', p: 'Every class performs on stage, with songs, short plays and recitations, before an audience of families and friends.', list: ['Every class on stage', 'Songs, plays and recitations', 'Families and friends invited'] },
+    { k: 'Term 2 · Signature event', t: 'Colour Day', img: PH + 'ev-art.webp', p: 'A celebration of colour through painting, craft and creative play, with every class dressed in its own colour.', list: ['Painting and craft', 'Creative play', 'Every class in its colour'] },
+  ],
+  progs: [
+    { k: 'Every week · 01', t: 'DEAR Time', img: PG + 'prog-dear.webp', p: 'Drop Everything And Read: once a day the whole school pauses and reads, building the habit, and the love, of reading.', list: ['Every day', 'The whole school', 'English and Urdu'] },
+    { k: 'Every week · 02', t: 'Robotics', img: PG + 'prog-robotics.webp', p: 'Building, testing and first coding with LEGO Education and VEX kits.', list: ['LEGO Education', 'VEX Robotics', 'Hands-on, in teams'] },
+    { k: 'Every week · 03', t: 'Life skills', img: PG + 'prog-life.webp', p: 'Communication, care and responsibility, practised every day in small, real ways.', list: ['Communication', 'Care for others', 'Responsibility'] },
+    { k: 'Every week · 04', t: 'Music', img: PG + 'prog-music.webp', p: 'Rhythm, singing and first instruments, so that every child finds their voice.', list: ['Rhythm and singing', 'First instruments', 'Ready for the Annual Show'] },
+    { k: 'Every week · 05', t: 'Sports', img: PG + 'prog-sports.webp', p: 'Daily activity and team games that build fitness, fair play and friendship.', list: ['Daily activity', 'Team games', 'House competitions'] },
+    { k: 'Every week · 06', t: 'Art & craft', img: PG + 'prog-art.webp', p: 'Painting, clay and craft: room to imagine, make and try again.', list: ['Painting', 'Clay and craft', 'Ready for Colour Day'] },
+  ],
+  faculty: [
+    { k: 'Our faculty · 01', t: 'Known by name', img: PG + 'fac-name.webp', p: 'Small classes allow every teacher to understand how each child learns, and what each child needs next.', list: ['Small classes', 'Every child known by name', 'Learning that follows the child'] },
+    { k: 'Our faculty · 02', t: 'Trained continuously', img: PG + 'fac-train.webp', p: 'Our Teacher Training & Quality team supports every teacher with regular professional development.', list: ['Teacher Training & Quality team', 'Regular professional development', 'Shared standards across classes'] },
+    { k: 'Our faculty · 03', t: 'Early-years specialists', img: PG + 'fac-ey.webp', p: 'Nursery and KG are led by teachers experienced in the Montessori approach and Jolly Phonics.', list: ['The Montessori approach', 'Jolly Phonics', 'Calm, purposeful early years'] },
+    { k: 'Our faculty · 04', t: 'Partners with parents', img: PG + 'fac-parents.webp', p: 'Teachers share progress every term and remain in regular contact with each family.', list: ['Progress shared every term', 'Regular contact with families', 'The parent portal'] },
+  ],
+};
+POPS.classes = CLASSES.map((c, i) => ({ k: `${c.stage} · ${c.open ? 'Open in 2026' : 'Opening year by year'}`, t: c.title, img: P + CL_IMG[i] + '.webp', badge: c.open ? 'Open in 2026' : 'Opening year by year',
+  p: c.text + (c.open ? ' Admissions for the 2026 session are open now.' : ' The school opens one class each year, so that our first students can continue at Clarus.'),
+  list: [c.stage, { 'Clarus EYES': 'Montessori to KG', 'Clarus Rise': 'Class I to V', 'Clarus Peak': 'Class VI to O Levels' }[c.stage], c.open ? 'Admissions open' : 'Opening year by year'] }));
+POPS.houses = HOUSES.map(h => ({ k: `The four houses · ${h.colour[0].toUpperCase() + h.colour.slice(1)} house`, t: h.name, img: `${PG}house-${h.name.toLowerCase()}.webp`, badge: `“${h.meaning}”`,
+  p: `${h.name} means “${h.meaning}”. The house stands for ${h.stands.toLowerCase()}. Every student is welcomed into one of four houses on their first day.`,
+  list: [`Meaning: ${h.meaning}`, `Stands for ${h.stands.toLowerCase()}`, `Colour: ${h.colour}`] }));
+(function () {
+  const m = $('.mdl'), card = $('.mdl-card', m), img = $('.mdl-img', m), fig = $('.mdl-fig', m);
+  let set = [], at = 0, last = null, key = '';
+  const fill = i => {
+    at = (i + set.length) % set.length; const d = set[at];
+    $('.mdl-k span', m).textContent = d.k; $('#mdl-t').textContent = d.t; $('.mdl-p', m).textContent = d.p;
+    $('.mdl-list', m).innerHTML = (d.list || []).map(x => `<li>${x.replace(/&/g, '&amp;')}</li>`).join('');
+    $('.mdl-n', m).textContent = `${String(at + 1).padStart(2, '0')} / ${String(set.length).padStart(2, '0')}`;
+    $('.mdl-badge', m).textContent = d.badge || d.k.split(' · ')[0]; fig.classList.toggle('is-logo', !!d.logo); fig.style.setProperty('--b', d.c || '#13254A');
+    img.classList.remove('in'); const pre = new Image(); pre.onload = pre.onerror = () => { img.src = pre.src; img.alt = d.logo ? d.t : ''; requestAnimationFrame(() => img.classList.add('in')); }; pre.src = d.logo || d.img;
+    if (!REDUCE) gsap.fromTo('.mdl-body > *', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .04, ease: 'expo.out' });
+  };
+  const open = (g, i, from) => { set = POPS[g] || []; if (!set.length) return; key = g; last = from; fill(i);
+    m.hidden = false; requestAnimationFrame(() => m.classList.add('open')); lenis && lenis.stop(); S('chime'); card.focus({ preventScroll: true }); };
+  const close = () => { m.classList.remove('open'); setTimeout(() => { m.hidden = true; }, 420); lenis && lenis.start(); last && last.focus({ preventScroll: true }); };
+  document.addEventListener('click', e => { const t = e.target.closest('[data-pop]'); if (!t || e.target.closest('a')) return; e.preventDefault(); open(t.dataset.pop, +t.dataset.i || 0, t); });
+  document.addEventListener('keydown', e => {
+    const t = e.target.closest && e.target.closest('[data-pop][role="button"]');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.pop, +t.dataset.i || 0, t); return; }
+    if (m.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') fill(at + 1); else if (e.key === 'ArrowLeft') fill(at - 1);
+  });
+  $('.mdl-x', m).addEventListener('click', close);
+  $('.mdl-prev', m).addEventListener('click', () => { fill(at - 1); S('tick'); });
+  $('.mdl-next', m).addEventListener('click', () => { fill(at + 1); S('tick'); });
+  $('[data-mdl-close]', m).addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); m.classList.remove('open'); m.hidden = true; lenis && lenis.start(); const t = $('#admissions'); setTimeout(() => scrollTo(t.getBoundingClientRect().top + scrollY - 70), 30); }, true);
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  let x0 = null; fig.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  fig.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) fill(at + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
 
 /* ═════ reveals ═════ */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

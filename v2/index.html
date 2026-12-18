@@ -29,6 +29,7 @@
 <link rel="preload" href="/assets/v2/ph/campus-white-m.webp" as="image" media="(max-width:759px)">
 <link rel="stylesheet" href="/css/v2.css">
 <link rel="stylesheet" href="/css/v2b.css">
+<link rel="stylesheet" href="/css/v2c.css">
 <script type="importmap">{ "imports": { "three": "/vendor/three/three.min.js", "three/addons/": "/vendor/three/addons/" } }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"The Clarus School","slogan":"Ignite Curiosity. Illuminate Possibilities.","url":"https://clarus.nexlyr.solutions/","logo":"https://clarus.nexlyr.solutions/assets/clarus-logo.svg","foundingDate":"2026"}</script>
 </head>
@@ -78,7 +79,7 @@
 
 <main id="main">
 
-<!-- ═════ 1 · HERO: the school across the whole screen; the words sit low on the left, clear of the building ═════ -->
+<!-- ═════ 1 · HERO: the school across the whole screen; the words in the calm left third; a glass bar along the foot ═════ -->
 <section class="hero" id="top" aria-labelledby="hero-h">
   <div class="hr-photo" aria-hidden="true"><div class="hr-bgs"></div></div>
   <div class="wrap hr-in">
@@ -92,13 +93,14 @@
         <a class="btn btn-glass btn-lg" href="#classes"><i class="b-ic"><svg><use href="#i-book"/></svg></i><span>Explore classes</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></a>
       </div>
     </div>
-    <aside class="hr-side" aria-label="Classes open in 2026">
-      <p class="hs-k"><i></i>Admissions 2026</p>
-      <ul class="hr-classes"><li><b>01</b>Nursery</li><li><b>02</b>KG</li><li><b>03</b>Class 1</li><li><b>04</b>Class 2</li></ul>
-      <div class="hr-card"><span class="hr-cap"></span><span class="hr-dots" role="tablist" aria-label="Photos"></span></div>
-    </aside>
   </div>
-  <a class="hr-scroll" href="#promise" aria-label="Scroll to the next section"><i></i><span>Scroll</span></a>
+  <div class="wrap hr-bar-w">
+    <div class="hr-bar" aria-label="Admissions 2026">
+      <p class="hb-k"><i></i><span><small>Admissions 2026</small><b>Now open</b></span></p>
+      <ul class="hr-classes" aria-label="Classes open in 2026"><li><b>01</b>Nursery</li><li><b>02</b>KG</li><li><b>03</b>Class 1</li><li><b>04</b>Class 2</li></ul>
+      <div class="hr-card"><span class="hr-cap"></span><span class="hr-dots" role="tablist" aria-label="Photos"></span></div>
+    </div>
+  </div>
 </section>
 
 <!-- ribbons (as on Sir Xahid Anwer's site): two thin bands crossing over the edge of the hero -->
@@ -116,7 +118,7 @@
   </div>
 </section>
 
-<!-- tagline: two compact cards -->
+<!-- tagline: two cards; each opens a pop-up -->
 <section class="tagline" aria-labelledby="tg-h">
   <div class="wrap">
     <div class="tg-head">
@@ -124,34 +126,49 @@
       <p class="tg-sum">We spark the desire to learn, and provide the light that helps every child discover what they can become.</p>
     </div>
     <div class="tg-grid">
-      <article class="tg-card tg-a rv">
-        <span class="tg-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c1.8 10.6 9.4 18.2 20 20-10.6 1.8-18.2 9.4-20 20-1.8-10.6-9.4-18.2-20-20 10.6-1.8 18.2-9.4 20-20Z"/></svg></span>
-        <div class="tg-b1"><span class="tg-n">01 · The spark to begin</span><h3>Ignite <em>Curiosity.</em></h3><p>We spark a child's interest, encourage questions, inspire exploration and nurture a lifelong love of learning.</p></div>
-      </article>
+      <button type="button" class="tg-card tg-a rv" data-pop="tagline" data-i="0" aria-label="Ignite Curiosity: read more">
+        <span class="tg-img"><img src="/assets/v2/ph/magnifier-m.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="tg-body">
+          <span class="tg-top"><span class="tg-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c1.8 10.6 9.4 18.2 20 20-10.6 1.8-18.2 9.4-20 20-1.8-10.6-9.4-18.2-20-20 10.6-1.8 18.2-9.4 20-20Z"/></svg></span><span class="tg-n">01 · The spark to begin</span></span>
+          <span class="tg-t">Ignite <em>Curiosity.</em></span>
+          <span class="tg-p">We spark a child's interest, encourage questions, inspire exploration and nurture a lifelong love of learning.</span>
+          <span class="tg-more">Read more<i class="b-ar"><svg><use href="#i-arrow"/></svg></i></span>
+        </span>
+      </button>
       <span class="tg-mid" aria-hidden="true"><img src="/assets/clarus-mark.svg" alt="" width="34" height="34"></span>
-      <article class="tg-card tg-b rv">
-        <span class="tg-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="8"/><path d="M24 4v5M24 35v9M8 22H3M45 22h-5M11 9l3.5 3.5M37 9l-3.5 3.5M18 44h12"/></svg></span>
-        <div class="tg-b1"><span class="tg-n">02 · The light to see further</span><h3>Illuminate <em>Possibilities.</em></h3><p>We give children the knowledge, understanding and confidence to recognise opportunities, discover their potential and create brighter futures.</p></div>
-      </article>
+      <button type="button" class="tg-card tg-b rv" data-pop="tagline" data-i="1" aria-label="Illuminate Possibilities: read more">
+        <span class="tg-img"><img src="/assets/v2/ph/glass-library-m.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="tg-body">
+          <span class="tg-top"><span class="tg-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="8"/><path d="M24 4v5M24 35v9M8 22H3M45 22h-5M11 9l3.5 3.5M37 9l-3.5 3.5M18 44h12"/></svg></span><span class="tg-n">02 · The light to see further</span></span>
+          <span class="tg-t">Illuminate <em>Possibilities.</em></span>
+          <span class="tg-p">We give children the knowledge, understanding and confidence to recognise opportunities, discover their potential and create brighter futures.</span>
+          <span class="tg-more">Read more<i class="b-ar"><svg><use href="#i-arrow"/></svg></i></span>
+        </span>
+      </button>
     </div>
   </div>
 </section>
 
-<!-- ═════ the Clarus Way (laid out like "her journey" on Evessé V3): a photo with a glass card, and four numbered steps ═════ -->
+<!-- ═════ the Clarus Way (Evessé "her journey"): the line fills and each step lights up as you scroll; the photo follows ═════ -->
 <section class="way2" aria-labelledby="way-h">
   <p class="big-art" aria-hidden="true">Spark</p>
   <div class="wrap way-in">
-    <figure class="way-art rv">
-      <div class="wa-main"><img src="/assets/v2/ph/drawing.webp" alt="A teacher and a young girl drawing together with coloured pencils" loading="lazy" decoding="async"></div>
+    <figure class="way-art">
+      <div class="wa-main">
+        <img class="on" src="/assets/v2/ph/drawing.webp" alt="A teacher and a young girl drawing together" loading="lazy" decoding="async">
+        <img src="/assets/v2/ph/lab-girl.webp" alt="" loading="lazy" decoding="async">
+        <img src="/assets/v2/ph/boy-reading.webp" alt="" loading="lazy" decoding="async">
+        <img src="/assets/v2/ph/boy-smile.webp" alt="" loading="lazy" decoding="async">
+        <span class="wa-step"><b>01</b><span>Spark</span></span>
+      </div>
       <div class="wa-inset"><img src="/assets/v2/ph/magnifier-m.webp" alt="" loading="lazy" decoding="async"></div>
       <figcaption class="wa-card">
-        <p class="wa-k"><span><i></i>At Clarus</span><span>Opening 2026</span></p>
+        <p class="wa-head"><span class="wa-crest"><img src="/assets/clarus-mark.svg" alt="" width="22" height="22"></span><span><b>At Clarus</b><small>Montessori to O Levels · 2026</small></span></p>
         <ul>
-          <li>Montessori to O Levels</li>
-          <li>Cambridge O Levels and AKU-EB Matric</li>
-          <li>Jolly Phonics and daily DEAR Time</li>
-          <li>Robotics with LEGO Education and VEX</li>
-          <li>Four houses: Luma, Nova, Sophia, Solar</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M3 7c3-1.4 6-1 9 1 3-2 6-2.4 9-1v12c-3-1.4-6-1-9 1-3-2-6-2.4-9-1z"/><path d="M12 8v12"/></svg></i><span><b>Cambridge &amp; AKU-EB</b>O Levels and Matric</span></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M5 19 9 5l4 14M6.5 14h5"/><path d="M15 5h3a3 3 0 0 1 0 6h-3zm0 6h3.5a3 3 0 0 1 0 6H15z"/></svg></i><span><b>Jolly Phonics</b>and daily DEAR Time</span></li>
+          <li><i><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="9" cy="14" r="1.4"/><circle cx="15" cy="14" r="1.4"/></svg></i><span><b>Robotics</b>LEGO Education and VEX</span></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M12 3c.8 4.7 4.3 8.2 9 9-4.7.8-8.2 4.3-9 9-.8-4.7-4.3-8.2-9-9 4.7-.8 8.2-4.3 9-9Z"/></svg></i><span><b>Four houses</b>Luma, Nova, Sophia, Solar</span></li>
         </ul>
       </figcaption>
     </figure>
@@ -160,10 +177,11 @@
       <h2 class="h2" id="way-h">The Clarus <span class="hollow">Way.</span></h2>
       <p class="sec-p">From the first spark of curiosity to the confidence to shine: four steps that guide every child at Clarus.</p>
       <ol class="way-steps">
-        <li class="rv"><span class="ws-n">01</span><div><b>Spark</b><small>Ignite curiosity</small><p>We spark a child's interest and encourage every question.</p></div></li>
-        <li class="rv"><span class="ws-n">02</span><div><b>Discover</b><small>Explore knowledge</small><p>Children explore, investigate and build real understanding.</p></div></li>
-        <li class="rv"><span class="ws-n">03</span><div><b>Illuminate</b><small>Create clarity</small><p>Clear thinking, meaningful learning and informed choices.</p></div></li>
-        <li class="rv ws-hi"><span class="ws-n">04</span><div><b>Shine</b><small>Unlock possibilities</small><p>The confidence to recognise opportunities and discover their potential.</p></div></li>
+        <i class="ws-line" aria-hidden="true"><i></i></i>
+        <li data-i="0"><span class="ws-n">01</span><div><b>Spark</b><small>Ignite curiosity</small><p>We spark a child's interest and encourage every question.</p></div></li>
+        <li data-i="1"><span class="ws-n">02</span><div><b>Discover</b><small>Explore knowledge</small><p>Children explore, investigate and build real understanding.</p></div></li>
+        <li data-i="2"><span class="ws-n">03</span><div><b>Illuminate</b><small>Create clarity</small><p>Clear thinking, meaningful learning and informed choices.</p></div></li>
+        <li data-i="3"><span class="ws-n">04</span><div><b>Shine</b><small>Unlock possibilities</small><p>The confidence to recognise opportunities and discover their potential.</p></div></li>
       </ol>
     </div>
   </div>
@@ -188,27 +206,26 @@
   </div>
 </section>
 
-<!-- ═════ 3 · CLASSES: one step up every year ═════ -->
+<!-- ═════ 3 · CLASSES: a rail of class cards that slides as you scroll; each card opens a pop-up ═════ -->
 <section class="classes" id="classes" aria-labelledby="cl-h">
-  <p class="big-art cl-art" aria-hidden="true">2026</p>
-  <div class="wrap">
-    <div class="cl-head">
-      <div>
-        <p class="scr">the journey</p>
-        <h2 class="h2" id="cl-h">Our <span class="hollow">classes.</span></h2>
+  <div class="cl-pin">
+    <p class="big-art cl-art" aria-hidden="true">Journey</p>
+    <div class="wrap cl-top">
+      <div><p class="scr">the journey</p><h2 class="h2" id="cl-h">Our <span class="hollow">classes.</span></h2></div>
+      <div class="cl-side">
         <p class="sec-p">Four classes open in 2026. Each year thereafter, the school opens the next class, so that our first students can continue at Clarus through to O Levels and Matric.</p>
+        <dl class="cl-stats">
+          <div><dt data-count="4">04</dt><dd>Open in 2026</dd></div>
+          <div><dt data-count="3">03</dt><dd>Clarus Steps</dd></div>
+          <div><dt>+1</dt><dd>Class every year</dd></div>
+        </dl>
       </div>
-      <dl class="cl-stats">
-        <div><dt data-count="4">04</dt><dd>Classes open in 2026</dd></div>
-        <div><dt data-count="3">03</dt><dd>Clarus Steps: EYES, Rise, Peak</dd></div>
-        <div><dt>+1</dt><dd>New class every year</dd></div>
-      </dl>
     </div>
-    <div class="stairs-wrap">
-      <div class="st-bands" aria-hidden="true"><span style="--w:2"><b>01</b>Clarus EYES<small>Montessori to KG</small></span><span style="--w:3"><b>02</b>Clarus Rise<small>Class I to V</small></span><span style="--w:2"><b>03</b>Clarus Peak<small>Class VI to O Levels</small></span></div>
-      <ol class="stairs"></ol>
+    <div class="cl-rail-w">
+      <div class="cl-path" aria-hidden="true"><i class="cl-fill"></i></div>
+      <ol class="cl-rail"></ol>
     </div>
-    <p class="st-key"><span><i class="k-open"></i>Open in 2026</span><span><i class="k-plan"></i>Opening one class each year</span></p>
+    <p class="wrap cl-hint" aria-hidden="true"><span>Scroll to walk through the classes</span><i></i><span>Tap a card for details</span></p>
   </div>
 </section>
 
@@ -220,11 +237,11 @@
       <p class="sec-p">The examination boards and the learning programmes that Clarus works with, from the first phonics lesson to O Levels and Matric.</p>
     </div>
     <ul class="as-grid">
-      <li class="as-c rv" style="--b:#0b2a59"><span class="as-no">01</span><span class="as-logo"><img src="/assets/partners/cambridge.webp" alt="Cambridge" loading="lazy"></span><small>Examination board</small><b>Cambridge</b><p>Cambridge O Levels, for Clarus Peak.</p></li>
-      <li class="as-c rv" style="--b:#00703c"><span class="as-no">02</span><span class="as-logo"><img src="/assets/partners/aku.webp" alt="Aga Khan University Examination Board" loading="lazy"></span><small>Examination board</small><b>AKU-EB</b><p>Matric (SSC), alongside O Levels.</p></li>
-      <li class="as-c rv" style="--b:#e30613"><span class="as-no">03</span><span class="as-logo"><img src="/assets/partners/jolly-phonics.webp" alt="Jolly Phonics" loading="lazy"></span><small>Early reading</small><b>Jolly Phonics</b><p>Phonics in Nursery and KG.</p></li>
-      <li class="as-c rv" style="--b:#d01012"><span class="as-no">04</span><span class="as-logo"><img src="/assets/partners/lego-education.webp" alt="LEGO Education" loading="lazy"></span><small>Robotics</small><b>LEGO Education</b><p>Building and first coding.</p></li>
-      <li class="as-c rv" style="--b:#c8102e"><span class="as-no">05</span><span class="as-logo"><img src="/assets/partners/vex-robotics.webp" alt="VEX Robotics" loading="lazy"></span><small>Robotics</small><b>VEX Robotics</b><p>Engineering for older students.</p></li>
+      <li class="as-c rv" style="--b:#0b2a59" data-pop="assoc" data-i="0" tabindex="0" role="button"><span class="as-no">01</span><span class="as-logo"><img src="/assets/partners/cambridge.webp" alt="Cambridge" loading="lazy"></span><small>Examination board</small><b>Cambridge</b><p>Cambridge O Levels, for Clarus Peak.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
+      <li class="as-c rv" style="--b:#00703c" data-pop="assoc" data-i="1" tabindex="0" role="button"><span class="as-no">02</span><span class="as-logo"><img src="/assets/partners/aku.webp" alt="Aga Khan University Examination Board" loading="lazy"></span><small>Examination board</small><b>AKU-EB</b><p>Matric (SSC), alongside O Levels.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
+      <li class="as-c rv" style="--b:#e30613" data-pop="assoc" data-i="2" tabindex="0" role="button"><span class="as-no">03</span><span class="as-logo"><img src="/assets/partners/jolly-phonics.webp" alt="Jolly Phonics" loading="lazy"></span><small>Early reading</small><b>Jolly Phonics</b><p>Phonics in Nursery and KG.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
+      <li class="as-c rv" style="--b:#d01012" data-pop="assoc" data-i="3" tabindex="0" role="button"><span class="as-no">04</span><span class="as-logo"><img src="/assets/v2/gen/lego-education.webp" alt="LEGO Education" loading="lazy"></span><small>Robotics</small><b>LEGO Education</b><p>Building and first coding.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
+      <li class="as-c rv" style="--b:#c8102e" data-pop="assoc" data-i="4" tabindex="0" role="button"><span class="as-no">05</span><span class="as-logo"><img src="/assets/partners/vex-robotics.webp" alt="VEX Robotics" loading="lazy"></span><small>Robotics</small><b>VEX Robotics</b><p>Engineering for older students.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
     </ul>
   </div>
 </section>
@@ -233,7 +250,7 @@
 <section class="steps3" id="campuses" aria-labelledby="sp-h">
   <div class="sp-pin">
     <div class="sp-copy">
-      <p class="kicker"><i></i>Campuses · Clarus Steps</p>
+      <p class="scr">three campuses</p>
       <h2 class="h2" id="sp-h">Three steps, <span class="hollow">one journey.</span></h2>
       <p class="sec-p">Each stage of a Clarus education has a dedicated campus: Clarus EYES for the early years, Clarus Rise for the primary years, and Clarus Peak for the secondary years as the school grows.</p>
       <ol class="sp-list">
@@ -244,12 +261,19 @@
       <a class="btn btn-key" href="#admissions" data-cta><i class="b-ic"><svg><use href="#i-cal"/></svg></i><span>Book a campus visit</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></a>
     </div>
     <div class="sp-stage">
+      <p class="sp-big" aria-hidden="true">EYES</p>
+      <div class="sp-bar" aria-hidden="true"><i class="on"><b>01</b>EYES</i><i><b>02</b>Rise</i><i><b>03</b>Peak</i></div>
       <p class="sp-num hollow" aria-hidden="true">01</p>
       <i class="sp-floor" aria-hidden="true"></i>
       <canvas class="sp-cv on" data-kind="junior" role="img" aria-label="3D model of the Clarus EYES campus: two gabled houses with a playground"></canvas>
-      <canvas class="sp-cv" data-kind="senior" role="img" aria-label="3D model of the Clarus Rise campus: a white classical hall with columns and a red dome"></canvas>
+      <canvas class="sp-cv" data-kind="senior" role="img" aria-label="3D model of the Clarus Rise campus: a white classical hall with columns and a dome"></canvas>
       <canvas class="sp-cv" data-kind="peak" role="img" aria-label="3D model of the Clarus Peak campus: a three-storey block with a tower and a sports court"></canvas>
-      <p class="sp-tag"><span>Concept model · 3D · drag to turn</span><span class="sp-name">Clarus EYES</span></p>
+      <div class="sp-info" aria-live="polite">
+        <p class="spi-k"><i></i><span class="spi-st">Open 2026</span></p>
+        <b class="spi-n">Clarus EYES</b>
+        <dl><div><dt>Stage</dt><dd class="spi-a">Early years</dd></div><div><dt>Classes</dt><dd class="spi-c">Montessori to KG</dd></div></dl>
+        <span class="spi-drag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Concept model · drag to turn</span>
+      </div>
     </div>
   </div>
 </section>
@@ -259,10 +283,10 @@
   <div class="sl-pin">
     <div class="wrap sl-grid">
       <div class="sl-copy">
-        <p class="kicker"><i></i><span class="sl-k"></span></p>
-        <p class="sl-count"><b class="sl-num">01</b><span>/ 04</span></p>
-        <h2 class="sl-t"></h2>
-        <p class="sl-p"></p>
+        <p class="kicker sl-anim"><i></i><span class="sl-k"></span></p>
+        <p class="sl-count sl-anim"><b class="sl-num">01</b><span>/ 04</span></p>
+        <h2 class="sl-t sl-anim"></h2>
+        <p class="sl-p sl-anim"></p>
         <ol class="sl-list"></ol>
         <a class="btn btn-key" href="#admissions" data-cta><i class="b-ic"><svg><use href="#i-cal"/></svg></i><span>Book a visit</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></a>
       </div>
@@ -274,24 +298,28 @@
   </div>
 </section>
 
-<!-- ═════ 5 · UNIFORM: scroll and the polo changes colour ═════ -->
+<!-- ═════ 5 · UNIFORM: scroll and the polo changes colour; the labels sit around the photo, never on it ═════ -->
 <section class="uniform" id="uniform" aria-labelledby="un-h">
   <div class="un-pin">
     <div class="wrap un-grid">
-      <figure class="un-stage">
-        <span class="un-glow" aria-hidden="true"></span>
-        <div class="un-imgs">
-          <img class="un-img on" src="/assets/v2/gen/uni-navy.webp" width="768" height="960" alt="The Clarus uniform with a navy polo, blue denim joggers and white trainers" decoding="async" loading="lazy">
-          <img class="un-img" src="/assets/v2/gen/uni-sky.webp" width="768" height="960" alt="The Clarus uniform with a sky-blue polo" decoding="async" loading="lazy">
-          <img class="un-img" src="/assets/v2/gen/uni-red.webp" width="768" height="960" alt="The Clarus uniform with a red polo" decoding="async" loading="lazy">
-          <img class="un-img" src="/assets/v2/gen/uni-yellow.webp" width="768" height="960" alt="The Clarus uniform with a yellow polo" decoding="async" loading="lazy">
-        </div>
-        <span class="un-tag ut-1"><img src="/assets/clarus-mark.svg" alt="" width="18" height="18">Clarus crest on every polo</span>
-        <span class="un-tag ut-2">Striped collar &amp; cuffs</span>
-        <span class="un-tag ut-3">Drawstring denim joggers</span>
-        <span class="un-tag ut-4">Plain white trainers</span>
-        <figcaption class="un-name"><small>Polo colour</small><b>Navy</b><span class="un-i">01 / 04</span></figcaption>
-      </figure>
+      <div class="un-art">
+        <p class="un-name" aria-live="polite"><span class="un-sw"></span><span><small>Polo colour</small><b>Navy</b></span><span class="un-i">01 / 04</span></p>
+        <figure class="un-stage">
+          <span class="un-glow" aria-hidden="true"></span>
+          <div class="un-imgs">
+            <img class="un-img on" src="/assets/v2/gen/uni-navy.webp" width="768" height="960" alt="The Clarus uniform with a navy polo, blue denim joggers and white trainers" decoding="async" loading="lazy">
+            <img class="un-img" src="/assets/v2/gen/uni-sky.webp" width="768" height="960" alt="The Clarus uniform with a sky-blue polo" decoding="async" loading="lazy">
+            <img class="un-img" src="/assets/v2/gen/uni-red.webp" width="768" height="960" alt="The Clarus uniform with a red polo" decoding="async" loading="lazy">
+            <img class="un-img" src="/assets/v2/gen/uni-yellow.webp" width="768" height="960" alt="The Clarus uniform with a yellow polo" decoding="async" loading="lazy">
+          </div>
+        </figure>
+        <ul class="un-feats">
+          <li><i><img src="/assets/clarus-mark.svg" alt="" width="16" height="16"></i>Crest on every polo</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M4 8h16M4 12h16M4 16h16"/></svg></i>Striped collar &amp; cuffs</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M7 3h10l1 18h-5l-1-10-1 10H6z"/></svg></i>Denim joggers</li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M3 16c3 0 5-2 6-5l3 2c2 1 5 1 9 1v3H3z"/></svg></i>White trainers</li>
+        </ul>
+      </div>
       <div class="un-txt">
         <p class="scr">dressed for the day</p>
         <h2 class="h2" id="un-h">The Clarus <span class="hollow">uniform.</span></h2>
@@ -361,7 +389,7 @@
   </div>
 </section>
 
-<!-- ═════ 8 · FACULTY: photographs with glass plates (as "Trust Evessé" on Evessé V3) ═════ -->
+<!-- ═════ 8 · FACULTY: four portrait cards, the words under each photograph; each opens a pop-up ═════ -->
 <section class="staff" id="teachers" aria-labelledby="st-h">
   <div class="wrap">
     <div class="sec-row">
@@ -369,10 +397,10 @@
       <p class="sec-p">Clarus teachers are selected for their subject knowledge, their warmth and their patience. Faculty profiles will be published ahead of the 2026 session.</p>
     </div>
     <ol class="fac">
-      <li class="fc2 fc2-big rv"><img src="/assets/v2/gen/fac-name.webp" alt="A teacher sitting beside a pupil and reading through his exercise book with him" loading="lazy" decoding="async"><span class="fc2-tag">Small classes</span><span class="fc2-no">01</span><div class="fc2-plate"><small>Our faculty</small><h3>Known by name</h3><p>Small classes allow every teacher to understand how each child learns, and what each child needs next.</p></div></li>
-      <li class="fc2 rv"><img src="/assets/v2/gen/fac-train-m.webp" alt="Teachers at a training workshop around a table" loading="lazy" decoding="async"><span class="fc2-tag">Teacher Training &amp; Quality</span><span class="fc2-no">02</span><div class="fc2-plate"><small>Our faculty</small><h3>Trained continuously</h3><p>Regular professional development for every teacher.</p></div></li>
-      <li class="fc2 rv"><img src="/assets/v2/gen/fac-ey-m.webp" alt="A teacher's hands and a toddler's hands arranging wooden Montessori blocks" loading="lazy" decoding="async"><span class="fc2-tag">Montessori · Jolly Phonics</span><span class="fc2-no">03</span><div class="fc2-plate"><small>Our faculty</small><h3>Early-years specialists</h3><p>Nursery and KG led by Montessori-trained teachers.</p></div></li>
-      <li class="fc2 fc2-wide rv"><img src="/assets/v2/gen/fac-parents.webp" alt="A teacher and a mother talking over a progress folder and tea" loading="lazy" decoding="async"><span class="fc2-tag">Every term</span><span class="fc2-no">04</span><div class="fc2-plate"><small>Our faculty</small><h3>Partners with parents</h3><p>Teachers share progress every term and remain in regular contact with each family.</p></div></li>
+      <li><button type="button" class="fc3 rv" data-pop="faculty" data-i="0"><span class="fc3-img"><img src="/assets/v2/gen/fac-name-m.webp" alt="A teacher reading through a pupil's exercise book with him" loading="lazy" decoding="async"><span class="fc3-no">01</span><span class="fc3-tag">Small classes</span></span><span class="fc3-b"><b>Known by name</b><span>Every teacher understands how each child learns.</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></span></button></li>
+      <li><button type="button" class="fc3 rv" data-pop="faculty" data-i="1"><span class="fc3-img"><img src="/assets/v2/gen/fac-train-m.webp" alt="Teachers at a training workshop" loading="lazy" decoding="async"><span class="fc3-no">02</span><span class="fc3-tag">Training &amp; Quality</span></span><span class="fc3-b"><b>Trained continuously</b><span>Regular professional development for every teacher.</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></span></button></li>
+      <li><button type="button" class="fc3 rv" data-pop="faculty" data-i="2"><span class="fc3-img"><img src="/assets/v2/gen/fac-ey-m.webp" alt="A teacher and a toddler arranging wooden Montessori blocks" loading="lazy" decoding="async"><span class="fc3-no">03</span><span class="fc3-tag">Montessori · Jolly Phonics</span></span><span class="fc3-b"><b>Early-years specialists</b><span>Nursery and KG led by Montessori-trained teachers.</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></span></button></li>
+      <li><button type="button" class="fc3 rv" data-pop="faculty" data-i="3"><span class="fc3-img"><img src="/assets/v2/gen/fac-parents-m.webp" alt="A teacher and a mother talking over a progress folder" loading="lazy" decoding="async"><span class="fc3-no">04</span><span class="fc3-tag">Every term</span></span><span class="fc3-b"><b>Partners with parents</b><span>Progress shared every term, in regular contact.</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></span></button></li>
     </ol>
   </div>
 </section>
@@ -414,18 +442,18 @@
       <p class="sec-p">Four signature events give every class a stage of its own, and six weekly programmes make room for reading, building, music and play.</p>
     </div>
     <ul class="ev-row">
-      <li class="ev rv" data-ev style="--c:#2C9BFF"><span class="ev-obj"></span><small>Term 1</small><b>Science Week</b><p>Hands-on experiments that turn questions into discoveries.</p></li>
-      <li class="ev rv" data-ev style="--c:#1D5CD0"><span class="ev-obj"></span><small>Term 1</small><b>Sports Day</b><p>Races, relays and house competitions; families welcome.</p></li>
-      <li class="ev rv" data-ev style="--c:#13254A"><span class="ev-obj"></span><small>Term 2</small><b>Annual Show</b><p>Every class on stage with songs, plays and recitations.</p></li>
-      <li class="ev rv" data-ev style="--c:#E0573F"><span class="ev-obj"></span><small>Term 2</small><b>Colour Day</b><p>Painting, craft and creative play, every class in its colour.</p></li>
+      <li class="ev rv" data-ev data-pop="events" data-i="0" tabindex="0" role="button" style="--c:#2C9BFF"><span class="ev-obj"></span><small>Term 1</small><b>Science Week</b><p>Hands-on experiments that turn questions into discoveries.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
+      <li class="ev rv" data-ev data-pop="events" data-i="1" tabindex="0" role="button" style="--c:#1D5CD0"><span class="ev-obj"></span><small>Term 1</small><b>Sports Day</b><p>Races, relays and house competitions; families welcome.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
+      <li class="ev rv" data-ev data-pop="events" data-i="2" tabindex="0" role="button" style="--c:#13254A"><span class="ev-obj"></span><small>Term 2</small><b>Annual Show</b><p>Every class on stage with songs, plays and recitations.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
+      <li class="ev rv" data-ev data-pop="events" data-i="3" tabindex="0" role="button" style="--c:#E0573F"><span class="ev-obj"></span><small>Term 2</small><b>Colour Day</b><p>Painting, craft and creative play, every class in its colour.</p><i class="b-ar c-go"><svg><use href="#i-arrow"/></svg></i></li>
     </ul>
     <ul class="wk-list">
-      <li><span class="wk-bg"><img src="/assets/v2/gen/prog-dear-m.webp" alt="" loading="lazy" decoding="async"></span><small>01</small><b>DEAR Time</b><span>The whole school pauses and reads.</span></li>
-      <li><span class="wk-bg"><img src="/assets/v2/gen/prog-robotics-m.webp" alt="" loading="lazy" decoding="async"></span><small>02</small><b>Robotics</b><span>LEGO Education and VEX kits.</span></li>
-      <li><span class="wk-bg"><img src="/assets/v2/gen/prog-life-m.webp" alt="" loading="lazy" decoding="async"></span><small>03</small><b>Life skills</b><span>Communication and care, daily.</span></li>
-      <li><span class="wk-bg"><img src="/assets/v2/gen/prog-music-m.webp" alt="" loading="lazy" decoding="async"></span><small>04</small><b>Music</b><span>Rhythm, singing, first instruments.</span></li>
-      <li><span class="wk-bg"><img src="/assets/v2/gen/prog-sports-m.webp" alt="" loading="lazy" decoding="async"></span><small>05</small><b>Sports</b><span>Daily activity and team games.</span></li>
-      <li><span class="wk-bg"><img src="/assets/v2/gen/prog-art-m.webp" alt="" loading="lazy" decoding="async"></span><small>06</small><b>Art &amp; craft</b><span>Painting, clay and craft.</span></li>
+      <li data-pop="progs" data-i="0" tabindex="0" role="button"><span class="wk-bg"><img src="/assets/v2/gen/prog-dear-m.webp" alt="" loading="lazy" decoding="async"></span><small>01</small><b>DEAR Time</b><span>The whole school pauses and reads.</span></li>
+      <li data-pop="progs" data-i="1" tabindex="0" role="button"><span class="wk-bg"><img src="/assets/v2/gen/prog-robotics-m.webp" alt="" loading="lazy" decoding="async"></span><small>02</small><b>Robotics</b><span>LEGO Education and VEX kits.</span></li>
+      <li data-pop="progs" data-i="2" tabindex="0" role="button"><span class="wk-bg"><img src="/assets/v2/gen/prog-life-m.webp" alt="" loading="lazy" decoding="async"></span><small>03</small><b>Life skills</b><span>Communication and care, daily.</span></li>
+      <li data-pop="progs" data-i="3" tabindex="0" role="button"><span class="wk-bg"><img src="/assets/v2/gen/prog-music-m.webp" alt="" loading="lazy" decoding="async"></span><small>04</small><b>Music</b><span>Rhythm, singing, first instruments.</span></li>
+      <li data-pop="progs" data-i="4" tabindex="0" role="button"><span class="wk-bg"><img src="/assets/v2/gen/prog-sports-m.webp" alt="" loading="lazy" decoding="async"></span><small>05</small><b>Sports</b><span>Daily activity and team games.</span></li>
+      <li data-pop="progs" data-i="5" tabindex="0" role="button"><span class="wk-bg"><img src="/assets/v2/gen/prog-art-m.webp" alt="" loading="lazy" decoding="async"></span><small>06</small><b>Art &amp; craft</b><span>Painting, clay and craft.</span></li>
     </ul>
   </div>
 </section>
@@ -497,6 +525,24 @@
     </div>
   </div>
 </section>
+
+<!-- one pop-up for every card that opens -->
+<div class="mdl" hidden role="dialog" aria-modal="true" aria-labelledby="mdl-t">
+  <div class="mdl-card" tabindex="-1">
+    <figure class="mdl-fig"><img class="mdl-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span class="mdl-badge"></span></figure>
+    <div class="mdl-body">
+      <p class="mdl-k"><i></i><span></span></p>
+      <h3 id="mdl-t"></h3>
+      <p class="mdl-p"></p>
+      <ul class="mdl-list"></ul>
+      <div class="mdl-foot">
+        <div class="mdl-nav"><button type="button" class="mdl-prev" aria-label="Previous"><svg><use href="#i-left"/></svg></button><span class="mdl-n">01 / 04</span><button type="button" class="mdl-next" aria-label="Next"><svg><use href="#i-right"/></svg></button></div>
+        <a class="btn btn-key" href="#admissions" data-cta data-mdl-close><i class="b-ic"><svg><use href="#i-cal"/></svg></i><span>Book a visit</span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i></a>
+      </div>
+    </div>
+    <button type="button" class="mdl-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="wrap ft-in">
