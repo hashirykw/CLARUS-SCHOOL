@@ -16,11 +16,10 @@ const pic = n => innerWidth < 760 ? `${P}${n}-m.webp` : `${P}${n}.webp`;
 /* ═════ content ═════ */
 const HERO = {
   light: [
-    { n: 'campus-white', c: 'A campus built for light, space and calm', o: '62% 50%' },
+    { n: 'campus-white', c: 'A campus built for light, space and calm', o: '70% 50%' },
     { n: 'grand-library', c: 'A library at the heart of the school', o: '60% 30%' },
     { n: 'ey-lounge', c: 'Clarus EYES · bright rooms for the early years', o: '50% 60%' },
     { n: 'glass-library', c: 'Reading rooms open to the garden', o: '45% 50%' },
-    { n: 'teacher', c: 'Every child known by name', o: '58% 40%' },
   ],
   dark: [
     { n: 'campus-dusk', c: 'The campus at dusk', o: '45% 50%' },
@@ -120,6 +119,7 @@ links.forEach(a => a.addEventListener('pointerenter', () => moveInd(a)));
 $('.nv-links').addEventListener('pointerleave', () => moveInd(null));
 links.forEach(a => { const s = $('#' + a.dataset.sec); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: st => $('.nav-in').style.setProperty('--sp', st.progress.toFixed(4)) });
+const navEl = $('.nav'); const navBand = () => navEl.classList.toggle('is-scrolled', scrollY > 40); navBand(); addEventListener('scroll', navBand, { passive: true });
 
 /* ═════ 1 · hero: copy on one side, the school on the other; photos cross every seven seconds ═════ */
 const bgs = $('.hr-bgs'), dots = $('.hr-dots'), cap = $('.hr-cap');
@@ -149,40 +149,16 @@ heroBuild();
 new MutationObserver(() => { if (hSet !== HERO[theme()]) heroBuild(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(hTimer) : heroLoop());
 
-// fireflies: over the hero photo and over the closing photo
-function fireflies(cv, max) {
-  const cx = cv.getContext('2d');
-  let flies = [], w = 0, h = 0, dpr = 1, run = true;
-  const size = () => {
-    dpr = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr;
-    const n = Math.round(Math.min(max, w * h / 26000));
-    flies = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 1.8, vx: (Math.random() - .5) * .25, vy: -.1 - Math.random() * .3, p: Math.random() * 6.28, s: .6 + Math.random() * 1.4 }));
-  };
-  const draw = t => {
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
-    for (const f of flies) {
-      f.x += f.vx + Math.sin(t / 1400 + f.p) * .25; f.y += f.vy; if (f.y < -10) { f.y = h + 10; f.x = Math.random() * w; }
-      const a = .3 + .7 * Math.max(0, Math.sin(t / 600 * f.s + f.p));
-      const g = cx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 7);
-      g.addColorStop(0, `rgba(255,214,140,${.45 * a})`); g.addColorStop(1, 'rgba(255,200,110,0)');
-      cx.fillStyle = g; cx.beginPath(); cx.arc(f.x, f.y, f.r * 7, 0, 6.283); cx.fill();
-      cx.fillStyle = `rgba(255,244,214,${a})`; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
-    }
-  };
-  size(); addEventListener('resize', size);
-  if (REDUCE) return;
-  new IntersectionObserver(es => { run = es[0].isIntersecting; }).observe(cv);
-  gsap.ticker.add(() => { if (run && !document.hidden) draw(performance.now()); });
-}
-fireflies($('.flies'), 28); fireflies($('.end-flies'), 60);
+
 
 function heroIn() {
   if (REDUCE) return;
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from('.nav', { y: -30, opacity: 0, duration: 1 }, 0)
-    .from('.hr-photo', { clipPath: 'inset(0 0 0 100%)', duration: 1.6, ease: 'expo.inOut' }, 0)
+    .from('.hr-bgs', { scale: 1.12, duration: 2.2, ease: 'expo.out' }, 0)
+    .from('.hr-photo', { opacity: 0, duration: 1.1, ease: 'power2.out' }, 0)
     .from('.hr-h .ln>span', { yPercent: 110, duration: 1.3, stagger: .12 }, .25)
-    .from('.hr-k, .hr-p, .hr-ctas, .hr-classes li, .hr-meta, .hr-card', { y: 22, opacity: 0, duration: 1.1, stagger: .06 }, .45);
+    .from('.hr-scr, .hr-meta, .hr-p, .hr-ctas .btn, .hr-side, .hr-scroll', { y: 22, opacity: 0, duration: 1.1, stagger: .07 }, .4);
   gsap.to('.hr-bgs', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
 if (root.classList.contains('loading') && !REDUCE) {
@@ -194,15 +170,13 @@ if (root.classList.contains('loading') && !REDUCE) {
     .add(heroIn, '-=.5');
 } else { root.classList.remove('loading'); heroIn(); }
 
-/* ═════ the ribbon: chips with a tinted icon tile; it runs faster while you scroll ═════ */
-const esc = t => t.replace(/&/g, '&amp;');
-const one = TOPICS.map(([ic, t, c], i) => `<span class="tk" style="--c:${c}"><b><svg viewBox="0 0 24 24">${ICONS[ic]}</svg></b><span><small>${String(i + 1).padStart(2, '0')}</small>${esc(t)}</span></span>`).join('');
-$('.tick-track').innerHTML = one + one;
-if (!REDUCE) {
-  const anim = $('.tick-track').getAnimations ? $('.tick-track').getAnimations()[0] : null;
-  if (anim) { let v = 1, last = scrollY; addEventListener('scroll', () => { v = Math.max(v, 1 + Math.min(Math.abs(scrollY - last) / 6, 7)); last = scrollY; }, { passive: true });
-    gsap.ticker.add(() => { v += (1 - v) * .05; anim.playbackRate = v; }); }
-}
+/* ═════ the ribbons: two thin bands crossing over the hero's edge (Sir Xahid Anwer's site) ═════ */
+(function () {
+  const A = ['Ignite curiosity', 'Illuminate possibilities', 'Montessori to O Levels', 'Admissions 2026', 'Nursery', 'KG', 'Class 1', 'Class 2', 'Cambridge O Levels', 'AKU-EB Matric'];
+  const B = ['Curiosity', 'Clarity', 'Creativity', 'Confidence', 'Compassion', 'Excellence', 'Jolly Phonics', 'DEAR Time', 'Robotics', 'Life skills', 'Music', 'Sports', 'Art & craft'];
+  const run = w => { const one = w.map(t => `<span>${t.replace(/&/g, '&amp;')}</span>`).join(''); return one + one + one + one; };
+  const [a, b] = $$('.rb-track'); a.innerHTML = run(A); b.innerHTML = run(B);
+})();
 
 /* ═════ the promise: words fill in, the small photos open as the sentence reaches them ═════ */
 (function () {
@@ -224,8 +198,7 @@ $$('.fillwords').forEach(el => {
   ScrollTrigger.create({ trigger: el, start: 'top 82%', end: 'bottom 45%', scrub: true,
     onUpdate: st => { const k = Math.round(st.progress * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < k)); } });
 });
-if (!REDUCE) gsap.fromTo('.way-line i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.way-list', start: 'top 85%', end: 'top 45%', scrub: true } });
-if (!REDUCE) gsap.from('.way-list li', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.way-list', start: 'top 85%' } });
+if (!REDUCE) gsap.from('.wa-inset', { rotate: 18, x: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.way-art', start: 'top 75%' } });
 
 /* ═════ six core values: the photo stack moves, the word beside it fills in ═════ */
 $('.vl-cards').innerHTML = VALUES.map((v, i) => `<article class="vc2"><img src="${pic(v.img)}" alt="${v.alt}" decoding="async"><span>${String(i + 1).padStart(2, '0')} · ${v.n}</span></article>`).join('');
@@ -301,22 +274,34 @@ const slST = ScrollTrigger.create({ trigger: slPin, start: 'top top', end: () =>
 function slJump(i) { scrollTo(slST.start + (slST.end - slST.start) * (i + .5) / SLIDES.length, 1.2); }
 $$('li', slList).forEach(l => l.addEventListener('click', () => slJump(+l.dataset.i)));
 
-/* ═════ the uniform: choose a colour and the others step back; it cycles until you choose ═════ */
+/* ═════ the uniform: scroll and the polo changes colour; the swatches jump to a colour ═════ */
 (function () {
-  const art = $('.un-art'), bs = $$('.un-cols button');
-  let k = 0, auto = true, t = null;
-  const pick = (i, user) => { k = i; art.dataset.pick = i; bs.forEach((b, j) => b.setAttribute('aria-checked', String(j === i))); if (user) { auto = false; clearInterval(t); S('tick'); } };
-  bs.forEach((b, i) => { b.addEventListener('click', () => pick(i, true)); b.addEventListener('pointerenter', () => { if (!auto) pick(i); }); });
-  art.addEventListener('pointerleave', () => {});
-  if (REDUCE) { art.classList.add('all'); return; }
-  new IntersectionObserver(es => { clearInterval(t); if (es[0].isIntersecting && auto) t = setInterval(() => pick((k + 1) % 4), 2200); }, { threshold: .4 }).observe(art);
+  const sec = $('.uniform'), imgs = $$('.un-img'), bs = $$('.un-cols button'), nm = $('.un-name b'), ni = $('.un-i');
+  const COLS = [['Navy', '#16214a'], ['Sky blue', '#5fa6e6'], ['Red', '#b3192c'], ['Yellow', '#e9c64a']];
+  let k = -1;
+  const pick = i => { if (i === k) return; k = i; imgs.forEach((m, j) => m.classList.toggle('on', j === i)); bs.forEach((b, j) => b.setAttribute('aria-checked', String(j === i)));
+    nm.textContent = COLS[i][0]; ni.textContent = `0${i + 1} / 04`; sec.style.setProperty('--uc', COLS[i][1]); S('tick'); };
+  imgs.forEach(m => { m.loading = 'eager'; });
+  pick(0);
+  const wide = matchMedia('(min-width:901px)').matches;
+  if (!REDUCE && wide) {
+    const st = ScrollTrigger.create({ trigger: '.un-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.4), pin: true, invalidateOnRefresh: true,
+      onUpdate: s => pick(Math.min(3, Math.floor(s.progress * 4))) });
+    bs.forEach((b, i) => b.addEventListener('click', () => scrollTo(st.start + (st.end - st.start) * (i + .5) / 4, 1)));
+    gsap.from('.un-tag', { scale: .6, opacity: 0, duration: .9, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.un-stage', start: 'top 70%' } });
+  } else {
+    let auto = true, t = null;
+    bs.forEach((b, i) => b.addEventListener('click', () => { auto = false; clearInterval(t); pick(i); }));
+    if (!REDUCE) new IntersectionObserver(es => { clearInterval(t); if (es[0].isIntersecting && auto) t = setInterval(() => pick((k + 1) % 4), 2400); }, { threshold: .4 }).observe($('.un-stage'));
+  }
 })();
 
-/* ═════ houses: a coloured crest panel over each card ═════ */
+/* ═════ houses: a banner photograph for each house, with a glass plate ═════ */
 const HOUSES = (window.CLARUS && window.CLARUS.houses) || [];
-$('.hs-list').innerHTML = HOUSES.map(h => `<li class="hs rv" style="--c:${h.hex}">
-  <div class="hs-top" data-l="${h.name[0]}"><svg class="hs-fly" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="22" fill="#fff" opacity=".22"/><ellipse cx="24" cy="20" rx="12" ry="7" fill="#fff" fill-opacity=".92" stroke="#13254A" stroke-width="2.4" transform="rotate(-35 24 20)"/><ellipse cx="40" cy="20" rx="12" ry="7" fill="#fff" fill-opacity=".92" stroke="#13254A" stroke-width="2.4" transform="rotate(35 40 20)"/><circle cx="32" cy="38" r="10" fill="${h.hex}" stroke="#13254A" stroke-width="2.4"/><circle cx="28" cy="24" r="2.2" fill="#13254A"/><circle cx="36" cy="24" r="2.2" fill="#13254A"/></svg></div>
-  <div class="hs-b"><b class="hs-n">${h.name}</b><span class="hs-m">“${h.meaning}”</span><p>${h.stands}.</p><span class="hs-c"><i></i>${h.colour[0].toUpperCase() + h.colour.slice(1)} house</span></div></li>`).join('');
+$('.hs-list').innerHTML = HOUSES.map((h, i) => `<li class="hs2 rv" style="--c:${h.hex}">
+  <img src="/assets/v2/gen/house-${h.name.toLowerCase()}${innerWidth < 760 ? '-m' : ''}.webp" alt="The ${h.name} house banner: ${h.colour} velvet with a gold emblem" loading="lazy" decoding="async">
+  <span class="hs2-tag"><i></i>${h.colour[0].toUpperCase() + h.colour.slice(1)} house</span><span class="hs2-no">0${i + 1}</span>
+  <div class="hs2-plate"><small>“${h.meaning}”</small><b>${h.name}</b><p>${h.stands}.</p></div></li>`).join('');
 
 /* ═════ 9 · life: rise, fan out, settle into a row; tap to open ═════ */
 const fan = $('.fan');
@@ -455,7 +440,7 @@ form.addEventListener('submit', e => {
 $$('input, select', form).forEach(f => f.addEventListener('input', () => f.closest('.field').classList.remove('bad')));
 
 /* ═════ buttons feel alive: a slight magnetic pull ═════ */
-if (!REDUCE && matchMedia('(hover:hover)').matches) $$('.btn-lg, .nv-cta, .sp-copy .btn, .vo-right .btn, .sl-copy .btn').forEach(b => {
+if (!REDUCE && matchMedia('(hover:hover)').matches) $$('.btn-lg, .sp-copy .btn, .vo-right .btn, .sl-copy .btn').forEach(b => {
   b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .16, y: (e.clientY - r.top - r.height / 2) * .28, duration: .5, ease: 'power3.out' }); });
   b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.45)' }));
 });
@@ -466,7 +451,7 @@ const e2 = $$('.end .e2 .w');
 if (REDUCE) e2.forEach(w => w.classList.add('on'));
 else {
   ScrollTrigger.create({ trigger: '.end-card', start: 'top 70%', end: 'center 45%', scrub: true, onUpdate: st => { const k = Math.round(st.progress * e2.length); e2.forEach((w, i) => w.classList.toggle('on', i < k)); } });
-  gsap.from('.end .e1 .w, .end .kicker, .end-fly, .end .btns', { y: 40, opacity: 0, stagger: .06, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.end-card', start: 'top 75%' } });
+  gsap.from('.end .e1 .w, .end-scr, .end-crest, .end .btns', { y: 40, opacity: 0, stagger: .06, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.end-card', start: 'top 75%' } });
   gsap.fromTo('.end-card', { scale: .94 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'top 30%', scrub: true } });
 }
 
