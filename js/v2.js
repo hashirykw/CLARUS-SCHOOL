@@ -161,8 +161,9 @@ function heroIn() {
     .from('.hr-h .ln>span', { yPercent: 105, opacity: 0, filter: 'blur(10px)', duration: 1.6, stagger: .16, ease: 'power4.out' }, .4)
     .from('.hr-meta, .hr-p', { y: 18, opacity: 0, duration: 1.3, stagger: .1 }, .8)
     .from('.hr-ctas .btn', { y: 18, opacity: 0, scale: .96, duration: 1.2, stagger: .1 }, 1)
-    .from('.hr-bar', { y: 30, opacity: 0, duration: 1.4 }, 1.1)
-    .from('.hr-classes li', { y: 10, opacity: 0, duration: .9, stagger: .06 }, 1.3);
+    .from('.hr-adm', { y: 40, opacity: 0, duration: 1.4 }, .9)
+    .from('.ha-cls li, .ha-cta', { y: 12, opacity: 0, duration: .9, stagger: .06 }, 1.15)
+    .from('.hr-scroll', { opacity: 0, duration: 1 }, 1.4);
   gsap.to('.hr-bgs', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hr-copy', { y: -60, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
@@ -219,7 +220,7 @@ if (!REDUCE) gsap.from('.wa-card', { y: 40, opacity: 0, duration: 1.3, ease: 'ex
 })();
 
 /* ═════ six core values: the photo stack moves, the word beside it fills in ═════ */
-$('.vl-cards').innerHTML = VALUES.map((v, i) => `<article class="vc2"><img src="${pic(v.img)}" alt="${v.alt}" decoding="async"><span>${String(i + 1).padStart(2, '0')} · ${v.n}</span></article>`).join('');
+$('.vl-cards').innerHTML = VALUES.map((v, i) => `<article class="vc2" data-pop="values" data-i="${i}" tabindex="0" role="button" aria-label="${v.n}: read more"><img src="${pic(v.img)}" alt="${v.alt}" decoding="async"><span>${String(i + 1).padStart(2, '0')} · ${v.n}</span></article>`).join('');
 $('.vl-txts').innerHTML = VALUES.map((v, i) => `<div class="vt${i ? '' : ' on'}"><p class="vt-k"><b>${String(i + 1).padStart(2, '0')}</b>${v.line}</p><h3 class="vw"><span class="vw-o">${v.n}</span><span class="vw-f" aria-hidden="true">${v.n}</span></h3><p>${v.text}</p></div>`).join('');
 $('.vl-list').innerHTML = VALUES.map((v, i) => `<li class="${i ? '' : 'on'}"><b>0${i + 1}</b>${v.n}</li>`).join('') + '<i class="vl-bar"><i></i></i>';
 const vcs = $$('.vc2'), vts = $$('.vt'), vls = $$('.vl-list li'), vCount = $('.vl-count b');
@@ -312,11 +313,11 @@ $$('li', slList).forEach(l => l.addEventListener('click', () => slJump(+l.datase
 
 /* ═════ the uniform: scroll and the polo changes colour; the swatches jump to a colour ═════ */
 (function () {
-  const sec = $('.uniform'), imgs = $$('.un-img'), bs = $$('.un-cols button'), nm = $('.un-name b'), ni = $('.un-i');
+  const sec = $('.uniform'), imgs = $$('.un-img'), bs = $$('.un-cols button'), nm = $('.un-name b'), uds = $$('.un-dots i');
   const COLS = [['Navy', '#16214a'], ['Sky blue', '#7fb5e8'], ['Red', '#a8192b'], ['Yellow', '#ecd56a']];
   let k = -1;
   const pick = i => { if (i === k) return; k = i; imgs.forEach((m, j) => m.classList.toggle('on', j === i)); bs.forEach((b, j) => b.setAttribute('aria-checked', String(j === i)));
-    nm.textContent = COLS[i][0]; ni.textContent = `0${i + 1} / 04`; sec.style.setProperty('--uc', COLS[i][1]); S('tick');
+    nm.textContent = COLS[i][0]; uds.forEach((d, j) => d.classList.toggle('on', j === i)); sec.style.setProperty('--uc', COLS[i][1]); S('tick');
     if (!REDUCE) gsap.fromTo(nm, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out' }); };
   imgs.forEach(m => { m.loading = 'eager'; });
   pick(0);
@@ -531,6 +532,18 @@ const POPS = {
     { k: 'Our faculty · 04', t: 'Partners with parents', img: PG + 'fac-parents.webp', p: 'Teachers share progress every term and remain in regular contact with each family.', list: ['Progress shared every term', 'Regular contact with families', 'The parent portal'] },
   ],
 };
+POPS.way = [
+  { k: 'The Clarus Way · 01', t: 'Spark', img: P + 'drawing.webp', badge: 'Ignite curiosity', p: "Curiosity comes first. We spark a child's interest, encourage questions and inspire exploration.", list: ['Questions welcomed in every lesson', 'Purposeful play in the early years', 'Science Week and hands-on discovery'] },
+  { k: 'The Clarus Way · 02', t: 'Discover', img: P + 'lab-girl.webp', badge: 'Explore knowledge', p: 'Children explore, investigate and build real understanding, through hands-on learning and their own questions.', list: ['Hands-on learning', 'Robotics with LEGO Education and VEX', 'DEAR Time every day'] },
+  { k: 'The Clarus Way · 03', t: 'Illuminate', img: P + 'boy-reading.webp', badge: 'Create clarity', p: 'We promote clear thinking, meaningful understanding, informed choices and purposeful learning.', list: ['Clear thinking', 'Meaningful understanding', 'Informed choices'] },
+  { k: 'The Clarus Way · 04', t: 'Shine', img: P + 'boy-smile.webp', badge: 'Unlock possibilities', p: 'We give children the knowledge, understanding and confidence to recognise opportunities, discover their potential and create brighter futures.', list: ['The confidence to shine', 'Cambridge O Levels and AKU-EB Matric', 'A stage at the Annual Show'] },
+];
+POPS.campus = [
+  { k: 'Clarus Steps · 01', t: 'Clarus EYES', img: P + 'ey-room.webp', badge: 'Open 2026', p: 'Where the journey begins: purposeful play, phonics and first friendships, in bright and calm rooms.', list: ['Montessori to KG', 'Open in 2026', 'Jolly Phonics and the Montessori approach'] },
+  { k: 'Clarus Steps · 02', t: 'Clarus Rise', img: P + 'teacher.webp', badge: 'Open 2026', p: 'Confident reading, writing and number work; thinking clearly and sharing ideas, in small classes.', list: ['Class I to V', 'Class 1 and Class 2 open in 2026', 'Every child known by name'] },
+  { k: 'Clarus Steps · 03', t: 'Clarus Peak', img: P + 'grand-library.webp', badge: 'Opening year by year', p: 'Specialist subject teachers, science and computer labs, Cambridge O Levels and AKU-EB Matric, opening as the school grows.', list: ['Class VI to O Levels', 'Opening one class each year', 'Cambridge O Levels and AKU-EB Matric'] },
+];
+POPS.values = VALUES.map((v, i) => ({ k: `Core value · 0${i + 1}`, t: v.n, img: P + v.img + '.webp', badge: v.line, p: v.text, list: [v.line, 'One of six core values', 'Part of every lesson at Clarus'] }));
 POPS.classes = CLASSES.map((c, i) => ({ k: `${c.stage} · ${c.open ? 'Open in 2026' : 'Opening year by year'}`, t: c.title, img: P + CL_IMG[i] + '.webp', badge: c.open ? 'Open in 2026' : 'Opening year by year',
   p: c.text + (c.open ? ' Admissions for the 2026 session are open now.' : ' The school opens one class each year, so that our first students can continue at Clarus.'),
   list: [c.stage, { 'Clarus EYES': 'Montessori to KG', 'Clarus Rise': 'Class I to V', 'Clarus Peak': 'Class VI to O Levels' }[c.stage], c.open ? 'Admissions open' : 'Opening year by year'] }));
