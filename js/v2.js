@@ -11,6 +11,7 @@ const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
 const S = n => window.SFX && SFX.play(n);
 const P = '/assets/v2/ph/', PH = '/assets/photos/';
+const MOB = () => innerWidth < 760;
 const pic = n => innerWidth < 760 ? `${P}${n}-m.webp` : `${P}${n}.webp`;
 
 /* ═════ content ═════ */
@@ -236,7 +237,7 @@ if (!REDUCE) {
       .to(vcs.slice(0, i), { scale: k => 1 - (i - k) * .05, yPercent: k => -(i - k) * 4, filter: 'brightness(.6)', duration: 1 }, i - 1);
   });
   tl.to({}, { duration: .4 });
-  ScrollTrigger.create({ trigger: '.vl-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.6), pin: true, scrub: .7, animation: tl, invalidateOnRefresh: true,
+  ScrollTrigger.create({ trigger: '.vl-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * (MOB() ? 2.1 : 3.6)), pin: true, scrub: .7, animation: tl, invalidateOnRefresh: true,
     onUpdate: st => vSet(Math.max(0, Math.min(5, Math.floor(st.progress * tl.duration() + .4)))) });
 } else $$('.vt').forEach(t => t.classList.add('on'));
 
@@ -278,7 +279,7 @@ function spGo(i) {
   if (!REDUCE) { gsap.fromTo([spNum, '.sp-big'], { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: 'expo.out' });
     gsap.fromTo('.sp-info > *', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .05, ease: 'expo.out' }); }
 }
-ScrollTrigger.create({ trigger: '.sp-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.4), pin: true, invalidateOnRefresh: true,
+ScrollTrigger.create({ trigger: '.sp-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * (MOB() ? 1.4 : 2.4)), pin: true, invalidateOnRefresh: true,
   onUpdate: st => spGo(Math.min(2, Math.floor(st.progress * 3))) });
 window.__spGo = spGo;
 
@@ -306,7 +307,7 @@ function go(i) {
     .add(() => setCopy(i), .36)
     .fromTo('.sl-copy .sl-anim', { y: 22 * dir, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .05 }, .38);
 }
-const slST = ScrollTrigger.create({ trigger: slPin, start: 'top top', end: () => '+=' + Math.round(innerHeight * .85 * (SLIDES.length - 1) + innerHeight * .3), pin: true, invalidateOnRefresh: true,
+const slST = ScrollTrigger.create({ trigger: slPin, start: 'top top', end: () => '+=' + Math.round(innerHeight * (MOB() ? .5 : .85) * (SLIDES.length - 1) + innerHeight * .3), pin: true, invalidateOnRefresh: true,
   onUpdate: st => { slPin.style.setProperty('--sp', st.progress.toFixed(3)); go(Math.min(SLIDES.length - 1, Math.floor(st.progress * SLIDES.length))); } });
 function slJump(i) { scrollTo(slST.start + (slST.end - slST.start) * (i + .5) / SLIDES.length, 1.2); }
 $$('li', slList).forEach(l => l.addEventListener('click', () => slJump(+l.dataset.i)));
@@ -372,7 +373,7 @@ if (REDUCE || !ROW()) {
     .to('.gal .tag-l', { x: -20, y: -60, rotation: -14, duration: .6 }, 1.5)
     .to('.gal .tag-r', { x: 20, y: -60, rotation: 14, duration: .6 }, 1.5)
     .to({}, { duration: .3 });
-  ScrollTrigger.create({ trigger: '.gal-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, scrub: .8, animation: tl, invalidateOnRefresh: true });
+  ScrollTrigger.create({ trigger: '.gal-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * (MOB() ? 1 : 1.7)), pin: true, scrub: .8, animation: tl, invalidateOnRefresh: true });
 }
 const box = $('.gal-open'), gimg = $('.go-img', box);
 let gcur = 0, lastFocus = null;

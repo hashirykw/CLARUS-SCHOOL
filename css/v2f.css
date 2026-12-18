@@ -1,0 +1,248 @@
+/* ═════════ Clarus V2 · round 9 — responsive everywhere: nothing wider than the screen, and a compact
+   phone layout (smaller cards, horizontal rows, tighter type and spacing, a shorter page) ═════════ */
+
+/* nothing may push the page wider than the screen: pinned sections become position:fixed, so they clip themselves */
+html{overflow-x:clip}
+.sp-pin,.vl-pin,.sl-pin,.cl-pin,.un-pin,.gal-pin,.sp-stage{overflow:clip}
+.sp-cv:not(.on){translate:0 -50%;visibility:hidden}
+
+/* ── tablet ── */
+@media (max-width:1020px){
+  .promise,.tagline,.classes,.assoc,.uniform,.houses,.junior,.msg,.staff,.week,.voices,.adm{padding-block:clamp(3.6rem,7vw,5rem)}
+  .way2{padding-block:3.6rem}
+}
+
+/* ── phone: compact everything ── */
+@media (max-width:640px){
+  body{font-size:.95rem}
+  .wrap{width:min(1240px,100% - 2rem)}
+  .promise,.tagline,.classes,.assoc,.uniform,.houses,.junior,.msg,.staff,.week,.voices,.adm{padding-block:2.6rem!important}
+  .way2{padding-block:2.6rem}
+  .h2{font-size:clamp(1.65rem,7.6vw,2.15rem);margin-top:.5rem}
+  .scr{font-size:1.55rem}
+  .sec-p{font-size:.9rem;line-height:1.55}
+  .sec-row{margin-bottom:1.2rem;gap:.6rem}
+  .kicker{font-size:.64rem}
+  .big-art{display:none}
+  .btn{min-height:2.7rem;font-size:.62rem}
+  .btn-lg{min-height:3rem}
+  .btn-lg .b-ic{width:2.2rem;height:2.2rem}
+  .b-ic{width:2rem;height:2rem}
+  .b-ic svg{width:1.25rem;height:1.25rem}
+
+  /* hero */
+  .hero{min-height:max(100svh,560px)}
+  .hr-in{padding-block:6.2rem 3.8rem;gap:1rem}
+  .hr-copy{gap:.7rem}
+  .hr-scr{font-size:1.9rem}
+  .hr-h{font-size:clamp(1.85rem,8.6vw,2.45rem)}
+  .hr-p{font-size:.88rem;line-height:1.5}
+  .hr-meta{font-size:.52rem}
+  .hr-ctas{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;width:100%}
+  .hr-ctas .btn{width:100%;padding-right:.35rem;justify-content:space-between}
+  .hr-ctas .btn .b-ic{display:none}
+  .hr-ctas .btn{padding-left:.9rem}
+  .hr-adm{padding:.55rem;border-radius:14px}
+  .ha-top{display:none}
+  .ha-c{padding:.55rem .2rem}
+
+  /* promise */
+  .promise{padding-top:3.4rem!important}
+  .pr-in{gap:1rem}
+  .pr-t{font-size:clamp(1.35rem,6.2vw,1.8rem);line-height:1.25}
+  .pr-sig img{width:2.4rem}
+
+  /* tagline: two small horizontal cards */
+  .tagline{padding-top:1rem!important}
+  .tg-head{margin-bottom:.9rem;gap:.5rem}
+  .tg-sum{font-size:.92rem}
+  .tg-grid{gap:.55rem}
+  .tg-card{grid-template-columns:32% 1fr;min-height:0;border-radius:12px}
+  .tg-img{height:auto}
+  .tg-body{padding:.8rem .85rem .75rem;gap:.35rem}
+  .tg-top .tg-ic{display:none}
+  .tg-n{font-size:.52rem}
+  .tg-t{font-size:1.2rem;margin-top:.1rem}
+  .tg-p{font-size:.8rem;-webkit-line-clamp:2}
+  .tg-more{padding-top:.5rem;margin-top:.1rem;font-size:.54rem}
+  .tg-more .b-ar{width:1.5rem;height:1.5rem}
+
+  /* the Clarus Way: a shorter photo, the steps compact */
+  .way-in{gap:1.4rem}
+  .way-art{padding:0;max-width:none}
+  .wa-main{aspect-ratio:16/10}
+  .wa-inset,.wa-card{display:none}
+  .wa-step{left:.6rem;top:.6rem}
+  .way-txt .sec-p{margin-top:.6rem}
+  .way-steps{margin-top:.8rem;gap:.15rem}
+  .way-steps li{grid-template-columns:2.2rem 1fr;gap:.7rem;padding:.6rem .6rem}
+  .ws-n{width:2.2rem;height:2.2rem;font-size:.85rem}
+  .ws-line{left:1.7rem;top:1.6rem}
+  .way-steps b{font-size:1.1rem}
+  .way-steps p{font-size:.82rem;margin-top:.2rem}
+
+  /* values */
+  .vl-grid{padding-top:4.4rem;gap:.8rem}
+  .vl-cards{height:30svh}
+  .vl-h{font-size:1.45rem}
+  .vl-txts{min-height:10.5rem}
+  .vt p{font-size:.86rem}
+  .vl-list{margin-top:.4rem}
+  .vl-list li{font-size:.54rem;padding:.45rem .1rem .5rem}
+  .vl-list li b{font-size:.8rem}
+
+  /* classes: a slimmer rail */
+  .cl-pin{gap:1rem;padding-block:2.6rem 1rem}
+  .cl-side{gap:.7rem}
+  .cl-stats div{padding:.6rem .6rem}
+  .cl-stats dt{font-size:1.45rem}
+  .cl-rail{gap:.55rem}
+  .cl-rail li{width:min(58vw,13.5rem)}
+  .cc{padding:.35rem}
+  .cc-img{aspect-ratio:4/3.2}
+  .cc-b{padding:.6rem .4rem .4rem;gap:.25rem}
+  .cc-b b{font-size:.95rem}
+  .cc-p{font-size:.76rem;min-height:0;padding-right:1.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cc-b .b-ar{width:1.5rem;height:1.5rem;right:.4rem;bottom:.4rem}
+  .cc-no{font-size:1.5rem}
+  .cl-hint{display:none}
+
+  /* programmes and boards: one swipeable row of small cards */
+  .as-head{margin-bottom:1rem;gap:.6rem}
+  .as-grid{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1rem;padding:0 1rem .5rem;scrollbar-width:none}
+  .as-grid::-webkit-scrollbar{display:none}
+  .as-c{flex:none;width:9.6rem;scroll-snap-align:start;padding:.8rem .8rem .9rem;gap:.3rem}
+  .as-c:last-child{grid-column:auto}
+  .as-c .as-logo{width:2.9rem;height:2.9rem;margin-bottom:.3rem}
+  .as-c b{font-size:.92rem}
+  .as-c p{font-size:.74rem;padding-right:1.6rem}
+  .as-no{font-size:1.15rem;right:.7rem;top:.7rem}
+  .c-go{width:1.5rem;height:1.5rem;right:.6rem;bottom:.6rem}
+
+  /* campuses */
+  .sp-pin{padding:4.6rem 1rem 1rem}
+  .sp-copy .h2{font-size:1.6rem}
+  .sp-list li{padding:.55rem .6rem}
+  .sp-list b{font-size:1rem}
+  .sp-list p{font-size:.8rem}
+  .sp-info{padding:.65rem .8rem;gap:.35rem;bottom:3.4rem}
+  .spi-n{font-size:1.1rem}
+  .sp-bar{display:none}
+
+  /* early years slider */
+  .sl-grid{padding-top:4.4rem}
+  .sl-frame{height:32svh}
+  .sl-t{font-size:clamp(1.7rem,8vw,2.2rem)}
+  .sl-p{font-size:.86rem}
+
+  /* uniform */
+  .un-pin{padding-block:2.6rem}
+  .un-grid{gap:1.2rem}
+  .un-art{gap:.55rem}
+  .un-stage{width:min(62vw,15.5rem)}
+  .un-feats{display:none}
+  .un-name{padding:.4rem .65rem .4rem .4rem}
+  .un-sw{width:1.8rem;height:1.8rem}
+  .un-nm b{font-size:1rem}
+  .un-cols{grid-template-columns:repeat(4,1fr);gap:.35rem;margin-top:1rem}
+  .un-cols button{padding:.45rem;gap:.4rem;font-size:.66rem}
+  .un-cols i{height:1.8rem}
+  .un-parts{margin-top:.9rem}
+  .un-parts li{padding:.6rem 0;grid-template-columns:2rem 1fr}
+  .un-parts strong{font-size:.84rem}
+  .un-parts span{font-size:.8rem}
+
+  /* houses: four compact banners */
+  .hs2{aspect-ratio:4/4.5;border-radius:12px}
+  .hs2-no{font-size:1.4rem;top:.5rem;right:.6rem}
+  .hs2-plate{left:.4rem;right:.4rem;bottom:.4rem;padding:.5rem .6rem .55rem}
+  .hs2-plate b{font-size:1rem;margin:.2rem 0 0}
+  .hs2-plate small{font-size:.5rem}
+
+  /* junior */
+  .jr-in{gap:1.2rem}
+  .junior .sec-p{margin:.6rem 0 1rem}
+  .jr-play{font-size:.74rem;padding:.35rem .8rem .35rem .35rem}
+  .jr-play i{width:2rem;height:2rem}
+
+  /* principal */
+  .ms-in{gap:1.2rem}
+  .ms-pic{aspect-ratio:16/9}
+  .ms-chips{margin-top:.8rem;gap:.35rem}
+  .ms-chips li{font-size:.54rem;padding:.35rem .6rem .35rem .35rem}
+  .ms-glance{padding:.6rem;margin-top:.6rem}
+  .ms-gk{margin-bottom:.5rem}
+  .ms-glance dl div{padding:.5rem .3rem}
+  .ms-glance dt{font-size:1.4rem}
+  .ms-glance dd{font-size:.5rem}
+  .ms-q{padding:.85rem .9rem .9rem 2.4rem;font-size:.98rem;line-height:1.45}
+  .ms-q::before{font-size:2.3rem;left:.7rem;top:.5rem}
+  .ms-txt .lt-sign{margin-top:.7rem}
+
+  /* faculty: 2 × 2 small portraits */
+  .fac{gap:.45rem}
+  .fc3{padding:.3rem;border-radius:12px}
+  .fc3-img{aspect-ratio:4/3.6;border-radius:8px}
+  .fc3-no{font-size:1.4rem}
+  .fc3-b{padding:.5rem .3rem .3rem}
+  .fc3-b b{font-size:.82rem}
+
+  /* gallery */
+  .gal-pin{padding-block:2.6rem 1.6rem}
+  .gal-note{font-size:.84rem}
+
+  /* days to remember: 2 × 2 events, 3 × 2 programmes */
+  .ev-row{grid-template-columns:1fr 1fr;gap:.45rem}
+  .ev{padding:0 .7rem .75rem;gap:.25rem;border-radius:12px}
+  .ev-obj{height:6.4rem;margin:0 -.7rem .4rem}
+  .ev-3d{--s:5.6rem}
+  .ev small{font-size:.5rem;padding:.25rem .4rem}
+  .ev b{font-size:.84rem}
+  .ev p{display:none}
+  .ev .c-go{right:.55rem;bottom:.55rem}
+  .wk-list{grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.45rem}
+  .wk-list li{min-height:7.4rem;padding:.6rem;border-radius:10px;gap:.15rem}
+  .wk-list li>span:not(.wk-bg){display:none}
+  .wk-list b{font-size:.66rem}
+  .wk-list small{font-size:.5rem}
+
+  /* voices */
+  .vo-in{gap:1.4rem}
+  .vo-stack{width:min(74vw,18rem)}
+  .vc-q{font-size:1rem}
+  .vo-right .gl-big{display:none}
+  .gl-note{font-size:.82rem}
+
+  /* admissions */
+  .adm-in{gap:1.4rem}
+  .adm-steps{margin-top:1rem;gap:.35rem}
+  .adm-steps li{padding:.65rem .8rem;font-size:.85rem}
+  .enq{padding:1rem;gap:.7rem;border-radius:18px}
+  .field input,.dd-btn{height:2.8rem}
+
+  /* closing */
+  .end-card{min-height:min(74svh,560px)}
+  .end-in{gap:1rem;padding:3rem 1.1rem}
+  .end h2{font-size:clamp(1.6rem,7.6vw,2.2rem)}
+  .end-crest{width:3.4rem;height:3.4rem}
+  .end .btns{display:grid;width:100%;gap:.5rem}
+  .end .btns .btn{justify-content:space-between}
+
+  /* lighter blur on phones, so scrolling stays smooth */
+  .tg-a,.cc,.fc3,.as-c,.ev,.cl-stats div,.ms-glance,.ms-q,.ms-chips li,.sp-info,.vl-list,.un-name{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+@media (max-width:380px){
+  .hr-h{font-size:1.75rem}
+  .tg-t{font-size:1.05rem}
+  .wk-list{grid-template-columns:repeat(2,1fr)}
+  .cl-rail li{width:62vw}
+}
+/* the hero goes to one column below tablet width (a later desktop rule had kept two) */
+@media (max-width:1020px){.hr-in{grid-template-columns:1fr}.hr-adm{max-width:30rem}}
+@media (max-width:900px){.hr-adm{max-width:none}}
+@media (max-width:640px){
+  .ev b{padding-right:1.7rem;font-size:.78rem;line-height:1.15}
+  .ev .c-go{width:1.4rem;height:1.4rem}
+}
+@media (max-width:640px){.hr-in{padding-bottom:5.4rem}}
+@media (max-width:380px){.hr-ctas .btn{font-size:.54rem;letter-spacing:.1em;padding-left:.7rem}.hr-ctas .btn .b-ar{width:1.6rem;height:1.6rem}}
