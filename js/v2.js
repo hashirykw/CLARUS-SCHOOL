@@ -113,10 +113,10 @@ mb.addEventListener('click', () => {
   if (o && !REDUCE) gsap.from(mp.children, { y: 12, opacity: 0, stagger: .035, duration: .55, ease: 'expo.out' });
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-const ind = $('.nv-ind'), links = $$('.nv-links a');
-const moveInd = a => { if (!a) { ind.style.opacity = 0; return; } ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; ind.style.opacity = 1; };
-links.forEach(a => a.addEventListener('pointerenter', () => moveInd(a)));
-$('.nv-links').addEventListener('pointerleave', () => moveInd(null));
+const links = $$('.nv-links a[data-sec]');
+$$('.nv-links').forEach(g => { const ind = $('.nv-ind', g);
+  const moveInd = a => { if (!a) { ind.style.opacity = 0; return; } ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; ind.style.opacity = 1; };
+  $$('a[data-sec]', g).forEach(a => a.addEventListener('pointerenter', () => moveInd(a))); g.addEventListener('pointerleave', () => moveInd(null)); });
 links.forEach(a => { const s = $('#' + a.dataset.sec); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: st => $('.nav-in').style.setProperty('--sp', st.progress.toFixed(4)) });
 const navEl = $('.nav'); const navBand = () => navEl.classList.toggle('is-scrolled', scrollY > 40); navBand(); addEventListener('scroll', navBand, { passive: true });
@@ -578,6 +578,25 @@ POPS.houses = HOUSES.map(h => ({ k: `The four houses · ${h.colour[0].toUpperCas
   m.addEventListener('click', e => { if (e.target === m) close(); });
   let x0 = null; fig.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   fig.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) fill(at + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+
+/* ═════ a themed scrollbar that looks the same on every device (the native one is hidden) ═════ */
+(function () {
+  const bar = $('.sbar'), tr = $('.sbar-t'), th = $('b', tr); if (!bar) return;
+  let hide = 0, drag = null;
+  const size = () => { const vh = innerHeight, sh = document.documentElement.scrollHeight, tH = tr.clientHeight;
+    const h = Math.max(48, tH * vh / sh); th.style.height = h + 'px'; return { vh, sh, tH, h }; };
+  let m = size();
+  const pos = () => { const max = m.sh - m.vh, y = Math.min(max, Math.max(0, scrollY)); th.style.transform = `translateY(${(max ? y / max : 0) * (m.tH - m.h)}px)`;
+    bar.classList.add('on'); clearTimeout(hide); hide = setTimeout(() => { if (!drag) bar.classList.remove('on'); }, 1400); };
+  addEventListener('scroll', pos, { passive: true }); addEventListener('resize', () => { m = size(); pos(); });
+  new ResizeObserver(() => { m = size(); }).observe(document.body);
+  th.addEventListener('pointerdown', e => { e.preventDefault(); drag = { y: e.clientY, s: scrollY }; th.setPointerCapture(e.pointerId); bar.classList.add('drag'); });
+  th.addEventListener('pointermove', e => { if (!drag) return; const k = (m.sh - m.vh) / (m.tH - m.h); const y = drag.s + (e.clientY - drag.y) * k; lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y); });
+  const end = () => { drag = null; bar.classList.remove('drag'); pos(); };
+  th.addEventListener('pointerup', end); th.addEventListener('pointercancel', end);
+  tr.addEventListener('pointerdown', e => { if (e.target !== tr) return; const r = tr.getBoundingClientRect(); const p = (e.clientY - r.top - m.h / 2) / (m.tH - m.h); scrollTo(Math.max(0, Math.min(1, p)) * (m.sh - m.vh), .9); });
+  pos();
 })();
 
 /* ═════ reveals ═════ */

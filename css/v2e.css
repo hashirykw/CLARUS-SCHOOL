@@ -1,0 +1,138 @@
+/* ═════════ Clarus V2 · round 6 — a themed scrollbar on every device, a balanced navbar, redrawn icons,
+   themed dropdowns and menu, a backdrop of its own for each section, the admissions card as a list ═════════ */
+
+/* ── scrollbar: the native one is hidden; this rail is drawn in the theme on desktop and phone alike ── */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none;width:0;height:0}
+.sbar{position:fixed;z-index:135;top:8px;bottom:8px;right:4px;width:12px;pointer-events:none;opacity:.55;transition:opacity .4s var(--ease)}
+.sbar.on,.sbar:hover,.sbar.drag{opacity:1}
+.sbar-t{position:absolute;inset:0;display:block;border-radius:12px;pointer-events:auto;cursor:pointer;
+  background:rgb(19 37 74 / .07);box-shadow:inset 0 0 0 1px rgb(19 37 74 / .08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s}
+.sbar:hover .sbar-t{background:rgb(19 37 74 / .12)}
+.sbar-t b{position:absolute;left:2px;right:2px;top:0;border-radius:10px;cursor:grab;
+  background:linear-gradient(180deg,#2E4783,#13254A);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14),inset 0 1px 0 rgb(255 255 255 / .25),0 4px 12px -4px rgb(19 37 74 / .6);transition:background .3s}
+.sbar-t b::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:16px;translate:-50% -50%;border-radius:2px;background:#E0A43A;opacity:.9}
+.sbar:hover .sbar-t b,.sbar.drag .sbar-t b{background:linear-gradient(180deg,#1D5CD0,#13254A)}
+.sbar.drag .sbar-t b{cursor:grabbing}
+html[data-theme="dark"] .sbar-t{background:rgb(255 255 255 / .05);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08)}
+html[data-theme="dark"] .sbar-t b{background:linear-gradient(180deg,#F7C766,#B07A22);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .2),0 4px 12px -4px rgb(0 0 0 / .6)}
+html[data-theme="dark"] .sbar-t b::after{background:#13254A}
+html[data-theme="dark"] .sbar:hover .sbar-t b,html[data-theme="dark"] .sbar.drag .sbar-t b{background:linear-gradient(180deg,#FFD889,#C88A1E)}
+@media (hover:none),(max-width:760px){
+  .sbar{width:6px;right:2px;opacity:0}
+  .sbar.on{opacity:1}
+  .sbar-t{pointer-events:none;background:rgb(19 37 74 / .06)}
+  .sbar-t b::after{display:none}
+}
+
+/* ── navbar: three links on the left, two on the right, the crest in the middle ── */
+.nv-l{gap:0}
+.nv-l .b3d{margin-right:.35rem}
+.nv-r{display:flex;align-items:center;margin:0 .3rem 0 0}
+.nv-end{gap:.2rem}
+.b3d svg{width:30px;height:30px;stroke-width:1.25}
+.b3d:hover svg{transform:scale(1.1) rotate(-5deg)}
+
+/* ── themed dropdowns: the form's selects and the phone menu ── */
+.dd-btn{transition:box-shadow .3s,background .3s}
+.dd-btn:hover{background:rgb(255 255 255 / .12)}
+.dd-list{padding:.4rem;border-radius:14px;background:linear-gradient(180deg,rgb(24 36 68 / .97),rgb(12 20 42 / .98));box-shadow:0 30px 60px -24px rgb(0 0 0 / .85),inset 0 0 0 1px rgb(255 255 255 / .12),inset 0 1px 0 rgb(255 255 255 / .1);
+  transform-origin:50% 0;scale:.97;transition:opacity .25s,translate .35s var(--ease),scale .35s var(--ease)}
+.dd.open .dd-list{scale:1}
+.dd-list li{position:relative;display:flex;align-items:center;gap:.7rem;padding:.75rem .8rem .75rem .75rem;border-radius:10px;transition:background .25s,color .25s,padding .3s var(--ease)}
+.dd-list li::before{content:"";flex:none;width:.95rem;height:.95rem;border-radius:5px;box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .3);transition:background .25s,box-shadow .25s}
+.dd-list li[aria-selected="true"]{color:#fff}
+.dd-list li[aria-selected="true"]::before{background:#8DB3F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5 7 11l5-6' fill='none' stroke='%230E1A33' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;box-shadow:none}
+html[data-theme="dark"] .dd-list li[aria-selected="true"]::before{background-color:#F2B84B}
+.dd-list li.act,.dd-list li:hover{background:rgb(141 179 245 / .14);padding-left:.95rem}
+html[data-theme="dark"] .dd-list li.act,html[data-theme="dark"] .dd-list li:hover{background:rgb(242 184 75 / .12)}
+.dd.open .dd-btn{box-shadow:inset 0 0 0 2px #8DB3F5,0 0 0 4px rgb(141 179 245 / .15)}
+html[data-theme="dark"] .dd.open .dd-btn,html[data-theme="dark"] .field input:focus{box-shadow:inset 0 0 0 2px #F2B84B,0 0 0 4px rgb(242 184 75 / .12)}
+.nv-pop{padding:.5rem;border-radius:18px;background:#13254A url(/assets/v2/gen/tex-dark.webp) center/cover;box-shadow:0 30px 60px -24px rgb(0 0 0 / .75),inset 0 0 0 1px rgb(255 255 255 / .1)}
+html[data-theme="dark"] .nv-pop{background-color:#0A1020}
+.nv-pop a:not(.btn){justify-content:space-between;align-items:center;padding:.9rem .9rem;border-radius:11px;font:700 1.15rem/1 var(--serif);text-transform:uppercase;letter-spacing:.04em;background:rgb(255 255 255 / .04);margin-bottom:.25rem}
+.nv-pop a:not(.btn)::after{content:"";width:.5rem;height:.5rem;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;rotate:45deg;opacity:.6}
+.nv-pop small{order:-1;margin-right:auto;padding-right:.8rem;font:700 .62rem/1 var(--grot);letter-spacing:.12em;color:#8DB3F5}
+html[data-theme="dark"] .nv-pop small{color:var(--acc)}
+.nv-pop a:not(.btn):hover{background:rgb(255 255 255 / .1)}
+
+/* ── a backdrop of its own for every section: patterns in the logo's navy, quiet and faded at the edges ── */
+:root{--pat:rgb(19 37 74 / .075);--glow:rgb(29 92 208 / .1)}
+html[data-theme="dark"]{--pat:rgb(255 255 255 / .05);--glow:rgb(242 184 75 / .07)}
+.promise,.tagline,.way2,.vl-pin,.cl-pin,.assoc,.sp-pin,.sl-pin,.un-pin,.houses,.msg,.staff,.week,.voices{isolation:isolate}
+.promise::before,.tagline::before,.way2::before,.vl-pin::before,.cl-pin::before,.assoc::before,.sp-pin::before,.sl-pin::before,.un-pin::before,.houses::before,.msg::before,.staff::before,.week::before,.voices::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+/* promise: rings of light around the sentence */
+.promise::before{background:repeating-radial-gradient(circle at 50% 46%,transparent 0 58px,var(--pat) 58px 59px),radial-gradient(40% 50% at 50% 46%,var(--glow),transparent 70%);
+  -webkit-mask:radial-gradient(60% 70% at 50% 46%,#000 30%,transparent 75%);mask:radial-gradient(60% 70% at 50% 46%,#000 30%,transparent 75%)}
+/* tagline: a fine diagonal weave */
+.tagline::before{background:repeating-linear-gradient(135deg,transparent 0 16px,var(--pat) 16px 17px);-webkit-mask:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent)}
+/* the Clarus Way: a soft glow on the left and a band of light */
+.way2::before{background:radial-gradient(40% 60% at 18% 50%,var(--glow),transparent 70%),linear-gradient(180deg,transparent,rgb(255 255 255 / .35) 40%,rgb(255 255 255 / .35) 60%,transparent)}
+html[data-theme="dark"] .way2::before{background:radial-gradient(40% 60% at 18% 50%,var(--glow),transparent 70%),linear-gradient(180deg,transparent,rgb(255 255 255 / .02) 40%,rgb(255 255 255 / .02) 60%,transparent)}
+/* values: a dot grid */
+.vl-pin::before{background:radial-gradient(circle at 1px 1px,var(--pat) 1.2px,transparent 1.6px) 0 0/24px 24px;-webkit-mask:radial-gradient(70% 80% at 30% 50%,#000 20%,transparent 75%);mask:radial-gradient(70% 80% at 30% 50%,#000 20%,transparent 75%)}
+/* classes: ruled lines, like an exercise book */
+.cl-pin::before{background:repeating-linear-gradient(180deg,transparent 0 35px,var(--pat) 35px 36px),linear-gradient(90deg,transparent 7.6%,rgb(224 82 82 / .12) 7.6%,rgb(224 82 82 / .12) calc(7.6% + 1px),transparent calc(7.6% + 1px));
+  -webkit-mask:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
+/* programmes and boards: a frosted band */
+.assoc::before{background:linear-gradient(180deg,transparent,rgb(255 255 255 / .42) 18%,rgb(255 255 255 / .42) 82%,transparent);border-block:1px solid transparent}
+html[data-theme="dark"] .assoc::before{background:linear-gradient(180deg,transparent,rgb(255 255 255 / .025) 18%,rgb(255 255 255 / .025) 82%,transparent)}
+/* campuses: a blueprint grid */
+.sp-pin::before{background:linear-gradient(var(--pat) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--pat) 1px,transparent 1px) 0 0/44px 44px;
+  -webkit-mask:radial-gradient(55% 70% at 66% 55%,#000 25%,transparent 78%);mask:radial-gradient(55% 70% at 66% 55%,#000 25%,transparent 78%)}
+/* early years: soft warm-neutral wash on the frame side */
+.sl-pin::before{background:radial-gradient(45% 70% at 72% 55%,rgb(255 255 255 / .55),transparent 70%),radial-gradient(30% 40% at 12% 30%,var(--glow),transparent 70%)}
+html[data-theme="dark"] .sl-pin::before{background:radial-gradient(45% 70% at 72% 55%,rgb(255 255 255 / .03),transparent 70%),radial-gradient(30% 40% at 12% 30%,var(--glow),transparent 70%)}
+/* uniform: a fine woven crosshatch, like piqué */
+.un-pin::before{background:repeating-linear-gradient(45deg,transparent 0 7px,var(--pat) 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,var(--pat) 7px 8px);opacity:.6;
+  -webkit-mask:radial-gradient(45% 65% at 27% 52%,#000 20%,transparent 72%);mask:radial-gradient(45% 65% at 27% 52%,#000 20%,transparent 72%)}
+/* houses: four glows in the house colours */
+.houses::before{background:radial-gradient(22% 40% at 14% 88%,oklch(58% .14 150 / .14),transparent 70%),radial-gradient(22% 40% at 38% 92%,oklch(52% .18 25 / .12),transparent 70%),radial-gradient(22% 40% at 62% 92%,oklch(50% .15 255 / .13),transparent 70%),radial-gradient(22% 40% at 86% 88%,oklch(80% .15 85 / .16),transparent 70%)}
+/* principal: a beam of light across the paper */
+.msg::before{background:linear-gradient(115deg,transparent 30%,rgb(255 255 255 / .5) 46%,transparent 62%),radial-gradient(35% 50% at 22% 55%,var(--glow),transparent 70%)}
+html[data-theme="dark"] .msg::before{background:linear-gradient(115deg,transparent 30%,rgb(255 255 255 / .03) 46%,transparent 62%),radial-gradient(35% 50% at 22% 55%,var(--glow),transparent 70%)}
+/* faculty: small crosses */
+.staff::before{background:radial-gradient(circle at 14px 14px,var(--pat) 1.6px,transparent 2.1px) 0 0/28px 28px;-webkit-mask:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent)}
+/* days to remember: a stage spotlight from above */
+.week::before{background:radial-gradient(50% 45% at 50% 0%,var(--glow),transparent 75%),repeating-linear-gradient(90deg,transparent 0 80px,var(--pat) 80px 81px);
+  -webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
+/* voices: a large soft quote-glow */
+.voices::after{background:radial-gradient(30% 50% at 50% 50%,var(--glow),transparent 72%),repeating-radial-gradient(circle at 50% 50%,transparent 0 90px,var(--pat) 90px 91px);
+  -webkit-mask:radial-gradient(45% 60% at 50% 50%,#000 30%,transparent 75%);mask:radial-gradient(45% 60% at 50% 50%,#000 30%,transparent 75%)}
+
+/* ── the admissions card in the hero: a big outlined 04 and a list of the four classes ── */
+.hr-adm{gap:.85rem;padding:1.05rem 1.05rem .95rem}
+.ha-top{justify-content:flex-start;gap:.6rem}
+.ha-crest{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px rgb(224 164 58 / .7)}
+.ha-crest img{width:60%;height:auto}
+.ha-k{margin-right:auto}
+.ha-t{display:flex;align-items:center;gap:.85rem;padding:.2rem 0 .85rem;border-bottom:1px solid rgb(255 255 255 / .14)}
+.ha-n{font:900 3.4rem/.8 var(--wide);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px #fff}
+.ha-t>span:last-child{display:grid;gap:.15rem;font:700 1.15rem/1.05 var(--serif);text-transform:uppercase;letter-spacing:.04em}
+.ha-t em{display:block}
+.ha-cls{grid-template-columns:1fr;gap:.3rem}
+.ha-c{position:relative;padding:.42rem .5rem .42rem .42rem;border-radius:10px;background:rgb(255 255 255 / .05);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}
+.ha-c>span:nth-child(2){display:flex;align-items:baseline;gap:.6rem;flex:1}
+.ha-c b{font:700 .9rem/1 var(--grot)}
+.ha-c small{margin:0}
+.ha-ic{width:2.1rem;height:2.1rem;border-radius:8px}
+.ha-ic svg{width:1.2rem;height:1.2rem}
+.ha-go{display:grid;place-items:center;flex:none;width:1.6rem;height:1.6rem;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .35);overflow:hidden;transition:background .3s,color .3s}
+.ha-go svg{width:.72rem;height:.72rem}
+.ha-c:hover .ha-go{background:#fff;color:#13254A}
+.ha-c:hover .ha-go svg{animation:chev .6s var(--ease)}
+.ha-c::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:2px;border-radius:2px;background:#8DB3F5;scale:1 0;transition:scale .4s var(--ease)}
+html[data-theme="dark"] .ha-c::before{background:var(--acc)}
+.ha-c:hover::before{scale:1 1}
+.hr-adm .hr-card{padding-top:.65rem}
+.hr-adm .hr-cap{font-size:.7rem}
+
+@media (max-width:1180px){.nv-l .b3d{display:none}.nv-r a,.nv-l a{padding:.85rem .55rem}}
+@media (max-width:1020px){.nv-r{display:none}}
+@media (max-width:900px){
+  .ha-t,.ha-top .ha-k{display:none}
+  .ha-cls{grid-template-columns:repeat(4,1fr)}
+  .ha-c>span:nth-child(2){display:block;flex:none}
+  .ha-go,.ha-c::before{display:none}
+}
