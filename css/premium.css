@@ -8,7 +8,7 @@
 /* ───────── 1 · home blocks ───────── */
 .meaning{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:1.2rem clamp(1.5rem,4vw,4rem);align-items:start;
   padding-top:clamp(1.6rem,3vw,2.4rem);border-top:1.5px solid var(--ink)}
-.mean-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem)}
+.mean-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem)}
 .mean-list dt{font:900 clamp(1.25rem,.9rem + 1.2vw,2rem)/1.05 var(--font-display);text-transform:uppercase;letter-spacing:-.005em}
 .mean-list dt em{font-style:normal;color:var(--crimson)}
 .mean-list dd{margin-top:.75rem;color:var(--ink-2);font-size:clamp(.95rem,.9rem + .2vw,1.06rem);line-height:1.55;max-width:44ch}

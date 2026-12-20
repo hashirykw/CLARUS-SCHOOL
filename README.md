@@ -65,6 +65,10 @@ The approved logo (20 Dec 2026: the C rising from open book pages, the star insi
 - `src/defs.html`: `clp1`–`clp5` (the mark's parts, drawn one by one in the opening), `cl-star` (the star alone, for the decorative stars), `cl-star-m` (the star in its place in the mark), `cl-word` (the wordmark used in the navbar and footer), `cmark-c` (the full-colour mark; its C follows `--logo-c`, ivory in dark mode) and the `cmark` symbol used everywhere.
 The older shapes (`cb1`–`cb4`, `cstar`) stay in `defs.html` because the decorative compass stars and 3D models still use them.
 
+## Share images
+
+`src/og/og-main.html` (→ `assets/og.jpg`, V1 pages), `src/og/og-junior.html` (→ `assets/og-junior.jpg`) and `src/og/og-v2.html` (→ `assets/v2/og-v2.jpg`): open each at 1200 × 630 through a local server, screenshot, save as JPEG, then bump the `?v=` on the og:image links.
+
 ## Approved colour palette (20 Dec 2026)
 
 | Name | Hex | Use |
@@ -80,12 +84,12 @@ Body text and dark-mode surfaces are darker shades of Deep Navy. House colours, 
 
 ## Brand lines (use only these)
 
-- Tagline: **Ignite Curiosity. Illuminate Possibilities.**
+- Tagline: **Ignite. Illuminate. Inspire.** (from the approved logo, 21 Dec 2026; replaces "Ignite Curiosity. Illuminate Possibilities.")
 - Brand philosophy: **Every Child Has a Spark. Every Spark Deserves to Shine.**
 - The Clarus Way: Spark · Discover · Illuminate · Shine
 - Brand promise: At Clarus, we see potential in every child, nurture the spark within and provide the light to help them discover how far they can go.
 
-The old line "Learn anywhere, succeed everywhere" has been retired everywhere, including the logo file and the OG image.
+The old lines "Ignite Curiosity. Illuminate Possibilities." and "Learn anywhere, succeed everywhere" have been retired everywhere, including the logo file and the OG image.
 
 ## Theme, cookies, share image
 

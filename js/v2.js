@@ -179,7 +179,7 @@ if (root.classList.contains('loading') && !REDUCE) {
 
 /* ═════ the ribbons: two thin bands crossing over the hero's edge (Sir Xahid Anwer's site) ═════ */
 (function () {
-  const A = ['Ignite curiosity', 'Illuminate possibilities', 'Montessori to O Levels', 'Admissions 2026', 'Nursery', 'KG', 'Class 1', 'Class 2', 'Cambridge O Levels', 'AKU-EB Matric'];
+  const A = ['Ignite. Illuminate. Inspire.', 'Montessori to O Levels', 'Admissions 2026', 'Nursery', 'KG', 'Class 1', 'Class 2', 'Cambridge O Levels', 'AKU-EB Matric'];
   const B = ['Curiosity', 'Clarity', 'Creativity', 'Confidence', 'Compassion', 'Excellence', 'Jolly Phonics', 'DEAR Time', 'Robotics', 'Life skills', 'Music', 'Sports', 'Art & craft'];
   const run = w => { const one = w.map(t => `<span>${t.replace(/&/g, '&amp;')}</span>`).join(''); return one + one + one + one; };
   const [a, b] = $$('.rb-track'); a.innerHTML = run(A); b.innerHTML = run(B);
@@ -498,12 +498,15 @@ else {
 const PG = '/assets/v2/gen/';
 const POPS = {
   tagline: [
-    { k: 'Our tagline · 01', t: 'Ignite Curiosity.', img: P + 'magnifier.webp', badge: 'The spark to begin',
-      p: "We spark a child's interest, encourage questions, inspire exploration and nurture a lifelong love of learning.",
+    { k: 'Our tagline · 01', t: 'Ignite.', img: P + 'magnifier.webp', badge: 'The spark to begin',
+      p: "We spark a child's interest, encourage questions, invite exploration and nurture a lifelong love of learning.",
       list: ['Questions are welcomed in every lesson', 'Purposeful play and the Montessori approach in the early years', 'Jolly Phonics and daily DEAR Time', 'Science Week and hands-on discovery'] },
-    { k: 'Our tagline · 02', t: 'Illuminate Possibilities.', img: P + 'glass-library.webp', badge: 'The light to see further',
-      p: 'We give children the knowledge, understanding and confidence to recognise opportunities, discover their potential and create brighter futures.',
+    { k: 'Our tagline · 02', t: 'Illuminate.', img: P + 'glass-library.webp', badge: 'The light to see further',
+      p: 'We give children the knowledge, understanding and confidence to recognise opportunities and discover their potential.',
       list: ['Clear thinking and meaningful understanding', 'The confidence to recognise opportunities', 'Cambridge O Levels and AKU-EB Matric', 'Robotics, life skills, music and art'] },
+    { k: 'Our tagline · 03', t: 'Inspire.', img: P + 'sunset-reader.webp', badge: 'The courage to shine',
+      p: 'We help every child believe in themselves, to lead, to create and to carry their own light into the world.',
+      list: ['Confidence built on stage, from class presentations to the Annual Show', 'Leadership and teamwork in the four houses: Luma, Nova, Sophia and Solar', 'Kindness and respect as everyday habits', 'Effort and progress recognised as much as results'] },
   ],
   assoc: [
     { k: 'Examination board', t: 'Cambridge', logo: '/assets/partners/cambridge.webp', c: '#0b2a59', p: 'Cambridge O Levels will be offered at Clarus Peak, as the school opens one class each year.', list: ['Cambridge O Levels', 'Clarus Peak · Class VI to O Levels', 'Offered alongside AKU-EB Matric'] },

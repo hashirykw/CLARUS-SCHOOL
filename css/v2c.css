@@ -69,7 +69,7 @@ html[data-theme="dark"] .nav{background-color:#0A1322}
 .ribbons{height:150px;margin-block:-75px}
 .ribbon{left:-6%;width:112%}
 
-/* ── tagline: two cards with a photograph; each opens a pop-up ── */
+/* ── tagline: three cards with a photograph; each opens a pop-up ── */
 .tg-grid{gap:1rem}
 .tg-card{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:grid;grid-template-columns:38% 1fr;min-height:15rem;border-radius:var(--r2);cursor:pointer;isolation:isolate;
   transition:translate .55s var(--spring),box-shadow .45s}
@@ -102,6 +102,11 @@ html[data-theme="dark"] .tg-a .tg-t em{color:var(--acc)}
 .tg-a:hover .b-ar{background:var(--pri)!important;color:var(--on-pri);box-shadow:inset 0 0 0 1px var(--pri)}
 .tg-b:hover .b-ar{background:#fff!important;color:#24477C;box-shadow:inset 0 0 0 1px #fff}
 .tg-mid{z-index:3}
+/* three cards in a row (Ignite · Illuminate · Inspire): the photo sits on top, Illuminate in the middle in navy */
+.tg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tg-card{grid-template-columns:1fr;grid-template-rows:12rem 1fr}
+.tg-mid{display:none}
+@media (max-width:1020px){.tg-grid{grid-template-columns:1fr}.tg-card{grid-template-rows:auto}}
 
 /* ── the Clarus Way: a cleaner "At Clarus" card, the line that fills, steps that light up ── */
 .wa-main{position:relative}
