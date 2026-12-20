@@ -7,32 +7,32 @@
 @font-face{font-family:'CT';src:url(/fonts/carlito-latin-700-normal.woff2);font-weight:700}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;background:#F4F1EA url(/assets/tex/paper-tile.webp) 0 0/1008px 1008px;color:#13254A;font-family:CT}
+body{position:relative;background:#F3F0E8 url(/assets/tex/paper-tile.webp) 0 0/1008px 1008px;color:#24477C;font-family:CT}
 .lbl{font:700 12px/1 CT;letter-spacing:.2em;text-transform:uppercase}
-.rule{position:absolute;left:44px;right:44px;top:34px;display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid #13254A;color:#5b6274}
-.rule b{color:#1D5CD0}
+.rule{position:absolute;left:44px;right:44px;top:34px;display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid #24477C;color:#5a6d87}
+.rule b{color:#24477C}
 /* side art: the campus models, outside the square safe zone */
 .side{position:absolute;top:96px;width:330px;height:420px;overflow:hidden}
 .side img{width:100%;height:100%;object-fit:cover}
 .side.l{left:-30px;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}
 .side.r{right:-30px;-webkit-mask:linear-gradient(270deg,#000 55%,transparent);mask:linear-gradient(270deg,#000 55%,transparent)}
-.glow{position:absolute;left:50%;top:50%;width:700px;height:560px;translate:-50% -50%;background:radial-gradient(closest-side,rgba(250,248,243,.97) 55%,rgba(250,248,243,0))}
+.glow{position:absolute;left:50%;top:50%;width:700px;height:560px;translate:-50% -50%;background:radial-gradient(closest-side,rgba(250,248,241,.97) 55%,rgba(250,248,241,0))}
 .safe{position:absolute;left:285px;top:0;width:630px;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:6px}
 .logo{width:430px}
 .tag{margin-top:26px;font:700 40px/1.02 CS;text-transform:uppercase;letter-spacing:-.005em}
 .tag span{display:block}
-.tag em{font-style:normal;color:#1D5CD0}
-.stamp{margin-top:22px;display:inline-flex;align-items:center;gap:12px;color:#5b6274}
-.stamp i{width:9px;height:9px;rotate:45deg;background:#F5A300}
-.band{position:absolute;left:0;right:0;bottom:0;height:40px;background:#0E1F42 url(/assets/tex/ink-tile.webp) 0 0/1008px;display:flex;align-items:center;justify-content:center;gap:22px;color:#e9e6dd}
-.band .g{color:#F5A300}
+.tag em{font-style:normal;color:#E7A94B}
+.stamp{margin-top:22px;display:inline-flex;align-items:center;gap:12px;color:#5a6d87}
+.stamp i{width:9px;height:9px;rotate:45deg;background:#E7A94B}
+.band{position:absolute;left:0;right:0;bottom:0;height:40px;background:#1A3A6A url(/assets/tex/ink-tile.webp) 0 0/1008px;display:flex;align-items:center;justify-content:center;gap:22px;color:#eae6db}
+.band .g{color:#E7A94B}
 </style></head><body>
 <div class="rule lbl"><span>Est. 2026</span><span><b>Admissions 2026</b></span></div>
 <figure class="side l"><img src="/assets/photos/campus-eyes.webp" alt=""></figure>
 <figure class="side r"><img src="/assets/photos/campus-peak-3q.webp" alt=""></figure>
 <div class="glow"></div>
 <div class="safe">
-  <img class="logo" src="/assets/clarus-logo.svg" alt="">
+  <img class="logo" src="/assets/clarus-logo.svg?v=2" alt="">
   <p class="tag"><span>Ignite Curiosity.</span><span>Illuminate <em>Possibilities.</em></span></p>
   <p class="stamp lbl"><i></i>Montessori to O Levels &amp; Matric<i></i></p>
 </div>

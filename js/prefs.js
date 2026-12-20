@@ -18,7 +18,7 @@ const META = $('meta[name="theme-color"]');
 const current = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
 function paint(t) {
   root.dataset.theme = t;
-  if (META) META.setAttribute('content', t === 'dark' ? '#121A2C' : '#F4F1EA');
+  if (META) META.setAttribute('content', t === 'dark' ? '#121E30' : '#F3F0E8');
   $$('.tgl').forEach(b => { b.setAttribute('aria-pressed', String(t === 'dark')); b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); });
   dispatchEvent(new CustomEvent('clarus:theme', { detail: t }));
 }

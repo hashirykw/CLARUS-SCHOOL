@@ -30,8 +30,8 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMa
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
 /* ── palette: the logo's navy and royal blues into sky, with amber and the house colours as accents ── */
-const STOPS = ['#13254A', '#0E3BA8', '#1D5CD0', '#2C9BFF', '#7CC2FF'].map(c => new THREE.Color(c));
-const ACCENTS = ['#F5A300', '#E5483B', '#3FA45B', '#F5B400'].map(c => new THREE.Color(c));
+const STOPS = ['#24477C', '#1F4070', '#24477C', '#91B5D6', '#ACCAE6'].map(c => new THREE.Color(c));
+const ACCENTS = ['#E7A94B', '#E5483B', '#3FA45B', '#EFB553'].map(c => new THREE.Color(c));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -47,14 +47,14 @@ function canvasTex(w, h, fn, data) {
 }
 // page edges: fine uneven lines, slightly warm
 function pageLines(g, w, h, vertical) {
-  g.fillStyle = '#F3ECDC'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#F1ECE0'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < (vertical ? w : h); i += 1) {
     const k = Math.random(); if (k < .45) continue;
-    g.fillStyle = k > .9 ? 'rgba(150,128,96,.32)' : 'rgba(170,150,120,.16)';
+    g.fillStyle = k > .9 ? 'rgba(149,128,100,.32)' : 'rgba(171,149,121,.16)';
     vertical ? g.fillRect(i, 0, 1, h) : g.fillRect(0, i, w, 1);
   }
   const gr = vertical ? g.createLinearGradient(0, 0, 0, h) : g.createLinearGradient(0, 0, w, 0);
-  gr.addColorStop(0, 'rgba(120,96,60,.10)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(120,96,60,.10)');
+  gr.addColorStop(0, 'rgba(116,97,69,.10)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(116,97,69,.10)');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
 }
 const texPageV = canvasTex(256, 64, (g, w, h) => pageLines(g, w, h, true));
@@ -128,7 +128,7 @@ function build() {
   }
   books.forEach(b => b.shelfX -= acc / 2);
   HERO = Math.floor(N / 2);
-  books[HERO].col = new THREE.Color('#F5A300');   // the book that opens
+  books[HERO].col = new THREE.Color('#E7A94B');   // the book that opens
   const cyl = new THREE.CylinderGeometry(1, 1, 1, 18, 1, true, -Math.PI / 2, Math.PI);
   cyl.setAttribute('aVar', new THREE.InstancedBufferAttribute(new Float32Array(books.map(b => b.v)), 1));
   boardMesh = new THREE.InstancedMesh(unit, boardMat, N * 2); spineMesh = new THREE.InstancedMesh(cyl, spineMat, N); pageMesh = new THREE.InstancedMesh(unit, pageMat, N);
@@ -145,37 +145,37 @@ function pageTexture(draw) {
   const g = c.getContext('2d'); draw(g, c.width, c.height);
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx;
 }
-const logo = new Image(); logo.src = '/assets/clarus-mark.svg';
+const logo = new Image(); logo.src = '/assets/clarus-mark.svg?v=2';
 function drawCover(g, w, h) {
-  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#F5A300'); gr.addColorStop(1, '#E08E00');
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#E7A94B'); gr.addColorStop(1, '#D09640');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  g.strokeStyle = 'rgba(19,37,74,.35)'; g.lineWidth = 6; g.strokeRect(60, 60, w - 120, h - 120);
-  if (logo.complete && logo.naturalWidth) g.drawImage(logo, w / 2 - 120, h * .26, 240, 240);
-  g.fillStyle = '#13254A'; g.textAlign = 'center';
+  g.strokeStyle = 'rgba(36,71,124,.35)'; g.lineWidth = 6; g.strokeRect(60, 60, w - 120, h - 120);
+  if (logo.complete && logo.naturalWidth) g.drawImage(logo, w / 2 - 130, h * .26 + 20, 260, 260 * 466 / 603);
+  g.fillStyle = '#24477C'; g.textAlign = 'center';
   g.font = '700 92px "Clarus Serif", Georgia, serif'; g.fillText('The Clarus', w / 2, h * .62); g.fillText('Steps', w / 2, h * .62 + 104);
   g.font = '700 30px "Clarus Sans", Arial, sans-serif'; g.fillText('EYES  ·  RISE  ·  PEAK', w / 2, h * .84);
 }
 function drawLeft(g, w, h) {
-  g.fillStyle = '#FBF7EE'; g.fillRect(0, 0, w, h);
-  const sh = g.createLinearGradient(w - 90, 0, w, 0); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(19,37,74,.14)'); g.fillStyle = sh; g.fillRect(w - 90, 0, 90, h);
-  g.fillStyle = '#F5A300'; g.fillRect(110, 150, 70, 8);
-  g.fillStyle = '#13254A'; g.textAlign = 'left';
+  g.fillStyle = '#FBF7ED'; g.fillRect(0, 0, w, h);
+  const sh = g.createLinearGradient(w - 90, 0, w, 0); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(36,71,124,.14)'); g.fillStyle = sh; g.fillRect(w - 90, 0, 90, h);
+  g.fillStyle = '#E7A94B'; g.fillRect(110, 150, 70, 8);
+  g.fillStyle = '#24477C'; g.textAlign = 'left';
   g.font = '700 96px "Clarus Serif", Georgia, serif'; g.fillText('Three steps,', 110, 300); g.fillText('one journey.', 110, 410);
-  g.font = '400 40px "Clarus Sans", Arial, sans-serif'; g.fillStyle = '#3C4A66';
+  g.font = '400 40px "Clarus Sans", Arial, sans-serif'; g.fillStyle = '#455E82';
   ['From Montessori to O Levels', 'and Matric, one class', 'opening every year.'].forEach((l, i) => g.fillText(l, 110, 540 + i * 56));
-  g.font = 'italic 400 40px "Clarus Serif", Georgia, serif'; g.fillStyle = '#1D5CD0'; g.fillText('Every child has a spark.', 110, h - 170);
+  g.font = 'italic 400 40px "Clarus Serif", Georgia, serif'; g.fillStyle = '#24477C'; g.fillText('Every child has a spark.', 110, h - 170);
 }
 function drawRight(g, w, h) {
-  g.fillStyle = '#FBF7EE'; g.fillRect(0, 0, w, h);
-  const sh = g.createLinearGradient(0, 0, 90, 0); sh.addColorStop(0, 'rgba(19,37,74,.14)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(0, 0, 90, h);
-  const rows = [['01', 'Clarus EYES', 'Montessori to KG', '#3FA45B'], ['02', 'Clarus Rise', 'Class I to V', '#1D5CD0'], ['03', 'Clarus Peak', 'Class VI to O Levels', '#E5483B']];
+  g.fillStyle = '#FBF7ED'; g.fillRect(0, 0, w, h);
+  const sh = g.createLinearGradient(0, 0, 90, 0); sh.addColorStop(0, 'rgba(36,71,124,.14)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(0, 0, 90, h);
+  const rows = [['01', 'Clarus EYES', 'Montessori to KG', '#3FA45B'], ['02', 'Clarus Rise', 'Class I to V', '#24477C'], ['03', 'Clarus Peak', 'Class VI to O Levels', '#E5483B']];
   rows.forEach(([n, t, s, c], i) => {
     const y = 210 + i * 330;
     g.fillStyle = c; g.beginPath(); g.roundRect(110, y - 70, 110, 110, 22); g.fill();
     g.fillStyle = '#fff'; g.font = '700 50px "Clarus Sans", Arial, sans-serif'; g.textAlign = 'center'; g.fillText(n, 165, y + 2);
-    g.textAlign = 'left'; g.fillStyle = '#13254A'; g.font = '700 70px "Clarus Serif", Georgia, serif'; g.fillText(t, 260, y - 6);
-    g.fillStyle = '#6B7488'; g.font = '400 38px "Clarus Sans", Arial, sans-serif'; g.fillText(s, 262, y + 46);
-    if (i < 2) { g.fillStyle = 'rgba(19,37,74,.1)'; g.fillRect(110, y + 120, w - 220, 3); }
+    g.textAlign = 'left'; g.fillStyle = '#24477C'; g.font = '700 70px "Clarus Serif", Georgia, serif'; g.fillText(t, 260, y - 6);
+    g.fillStyle = '#6A7C92'; g.font = '400 38px "Clarus Sans", Arial, sans-serif'; g.fillText(s, 262, y + 46);
+    if (i < 2) { g.fillStyle = 'rgba(36,71,124,.1)'; g.fillRect(110, y + 120, w - 220, 3); }
   });
 }
 const hero = new THREE.Group(), coverPivot = new THREE.Group();

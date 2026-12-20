@@ -22,12 +22,12 @@ function textures() {
   let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   TEX = {
     // card stock: a faint speckle so walls read as paper, not plastic
-    card: canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#F4F0E7'; x.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${rnd() > .5 ? '120,100,70' : '255,255,255'},${.05 + rnd() * .06})`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.5, 1 + rnd() * 1.5); } }, 3, 3),
+    card: canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#F4F0E6'; x.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${rnd() > .5 ? '120,100,70' : '255,255,255'},${.05 + rnd() * .06})`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.5, 1 + rnd() * 1.5); } }, 3, 3),
     // mown lawn: soft alternating stripes
     lawn: canvasTex(512, 64, (x, w, h) => { for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#A6B091' : '#9AA585'; x.fillRect(i * w / 16, 0, w / 16 + 1, h); } }),
     // board: light oak grain
-    board: canvasTex(512, 256, (x, w, h) => { x.fillStyle = '#D3BC97'; x.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const y = rnd() * h; x.strokeStyle = `rgba(140,100,60,${.06 + rnd() * .1})`; x.lineWidth = .6 + rnd() * 1.6; x.beginPath(); x.moveTo(0, y); for (let X = 0; X <= w; X += 32) x.lineTo(X, y + Math.sin(X / 60 + i) * 3); x.stroke(); } }, 2, 1),
-    stone: canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#E2D9C8'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(150,135,110,.25)'; x.lineWidth = 1.5; for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(0, i * h / 8); x.lineTo(w, i * h / 8); x.stroke(); for (let j = 0; j < 4; j++) { const xo = (j * w / 4 + (i % 2) * w / 8); x.beginPath(); x.moveTo(xo, i * h / 8); x.lineTo(xo, (i + 1) * h / 8); x.stroke(); } } }, 4, 4),
+    board: canvasTex(512, 256, (x, w, h) => { x.fillStyle = '#D2BC9E'; x.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const y = rnd() * h; x.strokeStyle = `rgba(131,104,70,${.06 + rnd() * .1})`; x.lineWidth = .6 + rnd() * 1.6; x.beginPath(); x.moveTo(0, y); for (let X = 0; X <= w; X += 32) x.lineTo(X, y + Math.sin(X / 60 + i) * 3); x.stroke(); } }, 2, 1),
+    stone: canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#E5D8C8'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(152,134,111,.25)'; x.lineWidth = 1.5; for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(0, i * h / 8); x.lineTo(w, i * h / 8); x.stroke(); for (let j = 0; j < 4; j++) { const xo = (j * w / 4 + (i % 2) * w / 8); x.beginPath(); x.moveTo(xo, i * h / 8); x.lineTo(xo, (i + 1) * h / 8); x.stroke(); } } }, 4, 4),
   };
   return TEX;
 }
@@ -108,11 +108,13 @@ export function starShape() {
   return s;
 }
 
-/* Building signs carry the real Clarus logo (assets/clarus-logo.svg): the C and star, then the name.
+/* Building signs carry the real Clarus logo (assets/clarus-mark.svg?v=2 + clarus-word.svg?v=2): the C and star, then the name.
  * The texture is drawn at once with the name in the school's serif, and the logo is painted in as soon as it loads. */
 let LOGO = null;
+const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
 function logoImage() {
-  if (!LOGO) LOGO = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/assets/clarus-logo.svg'; });
+  // the mark (C, star, book pages) and the wordmark, as separate files cut from the logo
+  if (!LOGO) LOGO = Promise.all([loadImg('/assets/clarus-mark.svg?v=2'), loadImg('/assets/clarus-word.svg?v=2')]).then(([mark, word]) => (mark ? { mark, word } : null));
   return LOGO;
 }
 function signTexture(text, w = 2048, h = 192, { word = false } = {}) {
@@ -120,18 +122,18 @@ function signTexture(text, w = 2048, h = 192, { word = false } = {}) {
   const x = c.getContext('2d');
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const paint = im => {
-    x.fillStyle = '#E8E1D2'; x.fillRect(0, 0, w, h);
-    x.fillStyle = 'rgba(28,35,56,.18)'; x.fillRect(0, h * .08, w, 2); x.fillRect(0, h * .92 - 2, w, 2);
-    // logo geometry (logo svg viewBox 40 95 1220 690): the C+star occupies x 321–912, y 113–634; the wordmark x 54–1243, y 672–757
-    const markH = h * .74, markW = markH * (591 / 521);
+    x.fillStyle = '#E6E1D5'; x.fillRect(0, 0, w, h);
+    x.fillStyle = 'rgba(34,50,74,.18)'; x.fillRect(0, h * .08, w, 2); x.fillRect(0, h * .92 - 2, w, 2);
+    // logo geometry: clarus-mark.svg?v=2 is 603 × 466, clarus-word.svg?v=2 is 1280 × 117
+    const markH = h * .74, markW = markH * (603 / 466);
     let nameW = 0, wordW = 0, wordH = 0;
-    if (word && im) { wordH = h * .36; wordW = wordH * (1189 / 85); }
+    if (word && im && im.word) { wordH = h * .4; wordW = wordH * (1280 / 117); }
     else { x.font = `900 ${Math.round(h * .42)}px "Clarus Serif", Cambria, Georgia, serif`; if ('letterSpacing' in x) x.letterSpacing = `${Math.round(h * .1)}px`; nameW = x.measureText(text).width; }
-    const gap = h * .3, total = (im ? markW + gap : 0) + (word && im ? wordW : nameW);
+    const gap = h * .3, total = (im ? markW + gap : 0) + (word && im && im.word ? wordW : nameW);
     let cx = (w - total) / 2;
-    if (im) { x.drawImage(im, 321 - 40, 113 - 95, 591, 521, cx, (h - markH) / 2, markW, markH); cx += markW + gap; }
-    if (word && im) x.drawImage(im, 54 - 40, 672 - 95, 1189, 85, cx, (h - wordH) / 2, wordW, wordH);
-    else { x.fillStyle = '#13254A'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(text, cx, h * .54); }
+    if (im) { x.drawImage(im.mark, cx, (h - markH) / 2, markW, markH); cx += markW + gap; }
+    if (word && im && im.word) x.drawImage(im.word, cx, (h - wordH) / 2, wordW, wordH);
+    else { x.fillStyle = '#24477C'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(text, cx, h * .54); }
     t.needsUpdate = true;
   };
   paint(null);

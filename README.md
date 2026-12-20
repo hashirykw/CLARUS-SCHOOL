@@ -58,11 +58,25 @@ The site structure follows the Academus School website (menus, sections, admissi
 
 ## Logo
 
-The final logo (5 Dec 2026: the C rising from open book pages, the gold star inside it, THE CLARUS SCHOOL with the dotted A) is traced to vectors:
-- `assets/clarus-logo.svg` / `assets/clarus-logo-dark.svg`: the full colour logo without a tagline line, light and dark versions (About → Our identity)
-- `assets/clarus-mark.svg`, `assets/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/icon-*.png`: the mark
-- `src/defs.html`: `clp1`–`clp5` (the mark's parts, drawn one by one in the opening), `cl-star`, `cl-word` (the wordmark used in the navbar and footer) and the `cmark` symbol used everywhere.
+The approved logo (20 Dec 2026: the C rising from open book pages, the star inside it, THE CLARUS SCHOOL with a blue dot in the A, and the line IGNITE. ILLUMINATE. INSPIRE.) is traced to vectors from the client's artwork:
+- `assets/clarus-logo.svg` / `assets/clarus-logo-dark.svg`: the full logo with its tagline line, light and dark (ivory) versions (About → Our identity)
+- `assets/clarus-mark.svg` (navy C) / `assets/clarus-mark-dark.svg` (ivory C, for dark surfaces), `assets/clarus-word.svg` (wordmark only, used on the 3D building signs)
+- `assets/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/icon-*.png`: the mark on ivory
+- `src/defs.html`: `clp1`–`clp5` (the mark's parts, drawn one by one in the opening), `cl-star` (the star alone, for the decorative stars), `cl-star-m` (the star in its place in the mark), `cl-word` (the wordmark used in the navbar and footer), `cmark-c` (the full-colour mark; its C follows `--logo-c`, ivory in dark mode) and the `cmark` symbol used everywhere.
 The older shapes (`cb1`–`cb4`, `cstar`) stay in `defs.html` because the decorative compass stars and 3D models still use them.
+
+## Approved colour palette (20 Dec 2026)
+
+| Name | Hex | Use |
+|---|---|---|
+| Deep Navy | `#24477C` | the C, wordmark, headings, buttons and accents |
+| Mist Blue | `#91B5D6` | book pages, dark-mode accents, soft highlights |
+| Sage Green | `#A8B7A1` | the middle book page |
+| Amber | `#E7A94B` | the star, ILLUMINATE, gold accents |
+| Ivory | `#F3F0E8` | paper backgrounds, the reversed logo |
+| Sand | `#B9A58B` | warm rules and neutral tints |
+
+Body text and dark-mode surfaces are darker shades of Deep Navy. House colours, uniform swatches, partner logos and the Nexlyr credit keep their own colours.
 
 ## Brand lines (use only these)
 
@@ -105,7 +119,7 @@ Main page photos (`classroom-sun`, `books-light`, `junior-room`, `hallway`, `pen
 
 ## Main page design
 
-- Palette: warm graph paper `oklch(96.4% .007 85)`, navy ink `oklch(19.5% .042 262)`, Clarus crimson `oklch(47% .16 20)` (one signal per screen), and the logo's star gold `oklch(80% .14 80)`. Junior Campus leans warm paper + gold highlighter; Senior Campus leans ink + crimson.
+- Palette: see "Approved colour palette" above (ivory paper, deep navy ink and accents, amber star gold). Junior Campus leans warm paper + gold highlighter; Senior Campus leans ink + crimson.
 - Type: Archivo Wide 900 caps for headings, Archivo Wide 700 for labels, Archivo for text, a handwritten face for notes.
 - Paper/ink textures and torn edges are in `assets/tex/`.
 - Buttons are square slabs (no pill shapes).
@@ -124,7 +138,7 @@ Main page photos (`classroom-sun`, `books-light`, `junior-room`, `hallway`, `pen
 - Preloader plays once per browser session; reduced-motion users skip it.
 - Theme follows the device the first time, then remembers the visitor's choice.
 - Pixel ratio is capped (1.6 on phones, 2 on desktop); the 3D stops rendering once the content sheet covers it.
-- Design language follows the Sir Xahid site: layered glass, grain and glows, rolling-label buttons, and the Light/Dark mode pill with the sound button bottom-left. Palette sampled from the logo: navy #182D47, gold #BE9D5E / #A5854C / #977945, cream #F6F2E7, with a glowing ember orb on buttons (from the user's glass button references). Admissions, fees and the footer use frosted ink glass.
+- Design language follows the Sir Xahid site: layered glass, grain and glows, rolling-label buttons, and the Light/Dark mode pill with the sound button bottom-left. Palette: the approved Clarus palette above, with a glowing ember orb on buttons (from the user's glass button references). Admissions, fees and the footer use frosted ink glass.
 - The logo's star is an eight-point compass star (src/defs.html), replacing the long-armed four-point star.
 - Sounds play only after the visitor's first tap, and can be switched off from the side controls.
 - Vendors are local: Three.js r187 (minified to `vendor/three/three.min.js`), GSAP 3.15, Lenis 1.3. Fonts are self-hosted: Cinzel (logo wordmark), Playfair Display (headings) and Poppins (text), plus Jost for the 3D labels on the junior page. Clarus Junior shares the main page's nav, buttons and footer (`js/chrome.js`) and is built from `src/junior.template.html` by `python3 src/build.py`.

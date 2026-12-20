@@ -52,7 +52,7 @@ function liveCanvas(canvas, scene, camera, { pr, onFrame } = {}) {
 function spineLabel(title, num, open) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
   const x = c.getContext('2d');
-  const ink = open ? '#F5A300' : '#1C2338';
+  const ink = open ? '#E7A94B' : '#22324A';
   x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = '700 20px "Clarus Serif", Cambria, Georgia, serif'; if ('letterSpacing' in x) x.letterSpacing = '4px';
   x.fillText(num, 256, 30);
@@ -65,7 +65,7 @@ function spineLabel(title, num, open) {
 }
 function coverLabel(title, num, open) {
   const c = document.createElement('canvas'); c.width = 640; c.height = 400;
-  const x = c.getContext('2d'), ink = open ? '#F5A300' : '#7A5A2A';
+  const x = c.getContext('2d'), ink = open ? '#E7A94B' : '#755C38';
   x.strokeStyle = ink; x.lineWidth = 4; x.strokeRect(22, 22, 596, 356); x.lineWidth = 1.5; x.strokeRect(36, 36, 568, 328);
   x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = '700 30px "Clarus Serif", Cambria, Georgia, serif'; if ('letterSpacing' in x) x.letterSpacing = '8px';
