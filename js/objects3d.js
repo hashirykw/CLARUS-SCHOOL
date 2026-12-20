@@ -14,7 +14,7 @@ const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SMALL = () => innerWidth <= 820;
 const { gsap, ScrollTrigger } = window;
 
-const NAVY = 0x13254A, CRIMSON = 0x1D4FB8, GOLD = 0xE9A21A, PAPER = 0xF4F0E7;  // the logo palette: navy, royal blue (name kept), amber
+const NAVY = 0x24477C, CRIMSON = 0x24477C, GOLD = 0xE7A94B, PAPER = 0xF4F0E7;  // the logo palette: navy, royal blue (name kept), amber
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .7, metalness: 0, ...o });
 const goldM = () => std(GOLD, { roughness: .26, metalness: .8, envMapIntensity: 1.4 });
 
@@ -26,7 +26,7 @@ function lightScene(renderer, { env = .5, shadow = 1024, span = 6, key = [-5, 9,
   Object.assign(k.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: .5, far: 40 });
   k.shadow.mapSize.set(shadow, shadow); k.shadow.bias = -.0005; k.shadow.normalBias = .02; scene.add(k);
   const f = new THREE.DirectionalLight(0xDCE6FF, .45); f.position.set(6, 4, -5); scene.add(f);
-  const c = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ color: 0x1A1F33, opacity: .16 }));
+  const c = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ color: 0x182539, opacity: .16 }));
   c.rotation.x = -Math.PI / 2; c.receiveShadow = true; scene.add(c);
   return scene;
 }
@@ -95,11 +95,11 @@ export async function books(canvas, classes) {
   if (document.fonts) { try { await document.fonts.load('900 40px "Clarus Serif"'); await document.fonts.load('700 20px "Clarus Serif"'); } catch (e) {} }
   const scene = lightScene(null, { span: 7, key: [-6, 10, 8], env: .65 });
   const leather = {
-    navy: std(0x13254A, { roughness: .42, metalness: .05, envMapIntensity: 1.2 }),
-    ox:   std(0x1D4FB8, { roughness: .45, metalness: .05, envMapIntensity: 1.2 }),
+    navy: std(0x24477C, { roughness: .42, metalness: .05, envMapIntensity: 1.2 }),
+    ox:   std(0x24477C, { roughness: .45, metalness: .05, envMapIntensity: 1.2 }),
     tan:  std(0x8E6038, { roughness: .5, envMapIntensity: 1.1 }),
     vell: std(0xEDE4D0, { roughness: .6 }),
-    green:std(0x0E3BA8, { roughness: .45, envMapIntensity: 1.1 }),
+    green:std(0x1F4070, { roughness: .45, envMapIntensity: 1.1 }),
   };
   const pages = std(0xF4EEDD, { roughness: .9 }), gilt = goldM();
   const marble = std(0xEEE8DC, { roughness: .28, envMapIntensity: 1.3 });
@@ -218,7 +218,7 @@ function flask() {
   const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, transmission: .92, thickness: .3, ior: 1.4, transparent: true });
   g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 48), glass));
   const liq = [[0, .06], [.88, .06], [.93, .14], [.62, .78], [0, .78]].map(([x, y]) => new THREE.Vector2(x, y));
-  g.add(new THREE.Mesh(new THREE.LatheGeometry(liq, 48), std(CRIMSON, { roughness: .2, emissive: 0x0a1a40, emissiveIntensity: .4 })));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(liq, 48), std(CRIMSON, { roughness: .2, emissive: 0x061F44, emissiveIntensity: .4 })));
   const cork = new THREE.Mesh(new THREE.CylinderGeometry(.36, .31, .32, 24), std(0xB08A5B, { roughness: .9 })); cork.position.y = 2.36; g.add(cork);
   [[.2, 1.1, .1, .11], [-.15, 1.5, .05, .08], [.05, 1.9, -.05, .06]].forEach(([x, y, z, r]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), std(0xF3D9DC, { roughness: .1, transparent: true, opacity: .8 })); b.position.set(x, y, z); g.add(b); });
   return g;
@@ -255,7 +255,7 @@ function palette() {
   const notch = new THREE.Path(); notch.absellipse(-1.45, -.05, .3, .25, 0, Math.PI * 2, true, 0); s.holes.push(notch);
   const pal = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .12, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2, curveSegments: 48 }), std(0xCDA673, { roughness: .55 }));
   pal.rotation.x = -Math.PI / 2; g.add(pal);
-  [[CRIMSON, .2, .55], [GOLD, .85, .3], [0x6FA9D6, .95, -.35], [0x8D9B7A, .25, -.6], [0xF4F0E7, -.35, .55]].forEach(([c, x, z]) => {
+  [[CRIMSON, .2, .55], [GOLD, .85, .3], [0x92B8DB, .95, -.35], [0x8D9B7A, .25, -.6], [0xF4F0E7, -.35, .55]].forEach(([c, x, z]) => {
     const b = new THREE.Mesh(new THREE.SphereGeometry(.24, 24, 16), std(c, { roughness: .25 })); b.scale.y = .35; b.position.set(x, .2, -z); g.add(b);
   });
   const brush = new THREE.Group();

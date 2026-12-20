@@ -43,16 +43,16 @@ export function makeMaterials() {
     stone:  std(0xffffff, { roughness: .95, map: T.stone }),
     marble: std(0xEFEAE0, { roughness: .35, envMapIntensity: 1.2 }),
     cypress:std(0x5E6E50, { roughness: .9 }),
-    water:  std(0x8EA4B6, { roughness: .05, metalness: .5, envMapIntensity: 2.2 }),
+    water:  std(0xA2B5C6, { roughness: .05, metalness: .5, envMapIntensity: 2.2 }),
     bloom:  std(0xC4485A, { roughness: .7 }),
     lawn:   std(0xffffff, { roughness: 1, map: T.lawn }),
     leaf:   std(0x8C9C78, { roughness: .9 }),
     leaf2:  std(0xA7B391, { roughness: .9 }),
-    glass:  new THREE.MeshPhysicalMaterial({ color: 0x55688A, roughness: .06, metalness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 2.2 }),
-    frame:  std(0x1C2338, { roughness: .5 }),
-    crimson:std(0x1D4FB8, { roughness: .55 }),  // the logo's royal blue (name kept for the build calls)
+    glass:  new THREE.MeshPhysicalMaterial({ color: 0x4E6D95, roughness: .06, metalness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 2.2 }),
+    frame:  std(0x22324A, { roughness: .5 }),
+    crimson:std(0x24477C, { roughness: .55 }),  // the logo's royal blue (name kept for the build calls)
     sand:   std(0xE9C98A, { roughness: .8 }),
-    gold:   std(0xD8A63C, { roughness: .28, metalness: .75, envMapIntensity: 1.3 }),
+    gold:   std(0xD4A65E, { roughness: .28, metalness: .75, envMapIntensity: 1.3 }),
     lamp:   new THREE.MeshStandardMaterial({ color: 0xFFF1C9, emissive: 0xFFD98A, emissiveIntensity: 1.2, roughness: .4 }),
   };
 }
@@ -393,7 +393,7 @@ export function stageScene(renderer, stages, { shadowSize = 2048, span = 11 } = 
   scene.add(key);
   const fill = new THREE.DirectionalLight(0xDCE6FF, .5); fill.position.set(8, 5, -6); scene.add(fill);
   // a soft contact shadow under the board, on the page itself
-  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ color: 0x1A1F33, opacity: .18 }));
+  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ color: 0x182539, opacity: .18 }));
   catcher.rotation.x = -Math.PI / 2; catcher.position.y = -.001; catcher.receiveShadow = true; scene.add(catcher);
   return { scene, model, key };
 }

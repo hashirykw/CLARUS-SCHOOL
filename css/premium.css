@@ -360,7 +360,7 @@ html[data-theme="dark"]{--logo-c:#F3F0E8}
 
 /* ───────── 18 · the logo's palette, everywhere ─────────
  * Every colour now comes from the Clarus logo (assets/clarus-logo.svg?v=2):
- *   navy #13254A (wordmark) · royal blues #2C9BFF → #1D63D8 → #0E3BA8 (book) and #1D5CD0 → #0F3597 → #0A2878 (the C) · amber #F5A300 (star).
+ *   Deep Navy #24477C (C, wordmark) · Mist Blue #91B5D6 / Sage Green #A8B7A1 (book pages) · Amber #E7A94B (star) · Ivory #F3F0E8 · Sand #B9A58B.
  * The old crimson accent token keeps its name (--crimson) so every component follows, but it now holds the logo's royal blue. */
 :root{
   --ink:#24477C;
@@ -592,7 +592,7 @@ html[data-theme="dark"] .tgl:hover .ic-moon{transform:rotate(-16deg)}
 /* ───────── 22 · Our classes: the three Clarus Steps as three panels ─────────
  * Heading, three figures and the 3D book staircase above; below, one panel per step (EYES, Rise, Peak),
  * each with its range and campus, its classes as rows, and a link to the step on the Academics page.
- * Accent per step from the logo: EYES #2C9BFF, Rise #1D5CD0, Peak #0A2878 (Peak is the deep-navy panel). */
+ * Accent per step from the logo palette: EYES Mist Blue #91B5D6, Rise Deep Navy #24477C, Peak deep navy #1A3560 (Peak is the deep-navy panel). */
 .cls-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;margin-bottom:clamp(2rem,4vw,3rem)}
 .cls-head .sec-head{margin:0}
 .cls-head .cls-3d{margin:0;aspect-ratio:1.7/1}

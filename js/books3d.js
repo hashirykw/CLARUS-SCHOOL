@@ -182,7 +182,7 @@ const hero = new THREE.Group(), coverPivot = new THREE.Group();
 let texCover, texLeft, texRight;
 function buildHero() {
   texCover = pageTexture(drawCover); texLeft = pageTexture(drawLeft); texRight = pageTexture(drawRight);
-  const amber = new THREE.MeshPhysicalMaterial({ color: 0xF5A300, roughness: .4, clearcoat: .7, clearcoatRoughness: .25 });
+  const amber = new THREE.MeshPhysicalMaterial({ color: 0xE7A94B, roughness: .4, clearcoat: .7, clearcoatRoughness: .25 });
   const edgeV = new THREE.MeshStandardMaterial({ map: texPageV, roughness: .9 }), edgeH = new THREE.MeshStandardMaterial({ map: texPageH, roughness: .9 });
   const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, .04), amber); back.position.z = -T / 2 + .02;
   const spine = new THREE.Mesh(new THREE.BoxGeometry(.05, H, T), amber); spine.position.x = -W / 2 + .025;
@@ -193,7 +193,7 @@ function buildHero() {
     [amber, amber, amber, amber, new THREE.MeshPhysicalMaterial({ map: texCover, roughness: .45, clearcoat: .6 }), new THREE.MeshBasicMaterial({ map: texLeft, toneMapped: false })]);
   front.position.set(W / 2, 0, .02);
   coverPivot.position.set(-W / 2, 0, T / 2 - .04); coverPivot.add(front);
-  const round = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 24, 1, true, -Math.PI / 2, Math.PI), new THREE.MeshPhysicalMaterial({ color: 0xF5A300, roughness: .4, clearcoat: .7, clearcoatRoughness: .25, side: THREE.DoubleSide }));
+  const round = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 24, 1, true, -Math.PI / 2, Math.PI), new THREE.MeshPhysicalMaterial({ color: 0xE7A94B, roughness: .4, clearcoat: .7, clearcoatRoughness: .25, side: THREE.DoubleSide }));
   round.scale.set(T / 2, H, .07); round.rotation.y = -Math.PI / 2; round.position.x = -W / 2 + .02;
   [back, spine, pages, front, round].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
   hero.add(back, spine, pages, round, coverPivot);
