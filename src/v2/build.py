@@ -5,7 +5,7 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from parts import *; from pages import P
 home = (ROOT / 'v2/index.html').read_text()
 defs = re.search(r'<svg width="0" height="0".*?</defs></svg>', home, re.S)[0]
-V = '6'
+V = '7'
 ENDS = {'academics': 'reading-hall', 'admissions': 'modern-dusk', 'life': 'tower-night'}
 def doc(slug, title, desc, body, pops, og):
     url = f'{SITE}/v2/{slug}'; ttl = f'{title} · The Clarus School'

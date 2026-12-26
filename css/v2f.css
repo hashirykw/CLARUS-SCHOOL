@@ -209,7 +209,7 @@ html{overflow-x:clip}
   /* voices */
   .vo-in{gap:1.4rem}
   .vo-stack{width:min(74vw,18rem)}
-  .vc-q{font-size:1.06rem}
+  .vc-q{font-size:.98rem;line-height:1.28}
   .vo-right .gl-big{display:none}
   .gl-note{font-size:.82rem}
 
