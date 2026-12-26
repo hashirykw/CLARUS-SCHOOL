@@ -160,3 +160,24 @@ Main page photos (`classroom-sun`, `books-light`, `junior-room`, `hallway`, `pen
 |---|---|
 | Fonts follow the proposal PDF: Cambria headings, Calibri text. Shipped as Caladea and Carlito (SIL OFL, metric twins) | `fonts/caladea-*`, `fonts/carlito-*`, `@font-face` at the top of `css/clarus.css` |
 | Interface sounds: tap, tick, open, close, panel, done (Kenney Interface Sounds, CC0, cleaned and levelled) | `assets/sfx/*.mp3`, `js/sfx.js`; speaker button in the navbar turns them off |
+
+
+## V2: the full site (Dec 2026)
+
+`/v2/` is the home page; every other V2 page is generated. The page structure follows the Academus site (About, Academic programme, Admissions, Life, Support), in the V2 design. V1 is not touched by any of this.
+
+| What | Where |
+| --- | --- |
+| Words and layout of every inner page | `src/v2/pages.py`, then `python3 src/v2/build.py` |
+| Menus (nav, phone menu, footer, page strips) | `NAV` in `src/v2/parts.py`; the build also refreshes the home page's nav and footer |
+| Building blocks (hero, cards, steps, tables, forms) | `src/v2/parts.py` |
+| Styles / behaviour | `css/v2-pages.css` / `js/v2-pages.js`, `js/v2-nav.js`, `js/v2-model.js` (3D campuses) |
+| Final logo (26 Dec 2026), traced from the client's artwork | `assets/v2/brand/` |
+| Share images | `python3 src/v2/og.py` (needs a local server on port 8123), then bump `V` in `build.py` |
+
+- **Colours (final):** Deep Navy `#192559`, Mist Blue `#88B7E1`, Sage `#A0BCA5`, Amber `#EBA546`, Ivory `#F4EBE2`, Sand `#BEA68E`.
+- **Type (final):** Myriad Roman and Myriad Bold, served by the Adobe Fonts kit `jud5xim`. Source Sans 3 (self-hosted) shows while it loads or if the kit is unavailable.
+- **Generated photographs:** `assets/v2/pg/reception`, `assets/v2/pg/interview`.
+
+### To confirm with the school
+Drafted wording that is not in the school's brief: the class placement guide, the fee questions, the shape of the day, department duties, the teacher training cycle, Clarus Cares steps, house points, the careers process and the Nursery to Class 2 year summaries. Still missing: phone, WhatsApp, email, address and hours (`js/school.js`), leadership names, fee schedule, prospectus, calendar dates.

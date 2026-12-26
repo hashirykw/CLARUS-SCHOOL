@@ -30,9 +30,9 @@ const HERO = {
   ],
 };
 const TOPICS = [
-  ['spark', 'Curiosity', '#24477C'], ['eye', 'Clarity', '#91B5D6'], ['brush', 'Creativity', '#E0573F'], ['star', 'Confidence', '#E7A94B'], ['heart', 'Compassion', '#D94F7A'], ['up', 'Excellence', '#24477C'],
-  ['blocks', 'Montessori', '#24477C'], ['abc', 'Jolly Phonics', '#E0573F'], ['book', 'DEAR Time', '#91B5D6'], ['bot', 'Robotics', '#24477C'], ['leaf', 'Life skills', '#2E9D62'], ['note', 'Music', '#8A5CD0'],
-  ['ball', 'Sports', '#C98A3D'], ['brush', 'Art & craft', '#D94F7A'], ['cap', 'Cambridge O Levels', '#24477C'], ['cap', 'AKU-EB Matric', '#2E9D62'],
+  ['spark', 'Curiosity', '#192559'], ['eye', 'Clarity', '#88B7E1'], ['brush', 'Creativity', '#E0573F'], ['star', 'Confidence', '#EBA546'], ['heart', 'Compassion', '#D94F7A'], ['up', 'Excellence', '#192559'],
+  ['blocks', 'Montessori', '#192559'], ['abc', 'Jolly Phonics', '#E0573F'], ['book', 'DEAR Time', '#88B7E1'], ['bot', 'Robotics', '#192559'], ['leaf', 'Life skills', '#2E9D62'], ['note', 'Music', '#8A5CD0'],
+  ['ball', 'Sports', '#C98A3D'], ['brush', 'Art & craft', '#D94F7A'], ['cap', 'Cambridge O Levels', '#192559'], ['cap', 'AKU-EB Matric', '#2E9D62'],
 ];
 const ICONS = {
   spark: '<path d="M12 2c.9 5.3 4.7 9.1 10 10-5.3.9-9.1 4.7-10 10-.9-5.3-4.7-9.1-10-10 5.3-.9 9.1-4.7 10-10Z"/>',
@@ -116,7 +116,7 @@ mb.addEventListener('click', () => {
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 const links = $$('.nv-links a[data-sec]');
 $$('.nv-links').forEach(g => { const ind = $('.nv-ind', g);
-  const moveInd = a => { if (!a) { ind.style.opacity = 0; return; } ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; ind.style.opacity = 1; };
+  const moveInd = a => { if (!a) { ind.style.opacity = 0; return; } const r0 = g.getBoundingClientRect(), r1 = a.getBoundingClientRect(); ind.style.left = r1.left - r0.left + 'px'; ind.style.width = r1.width + 'px'; ind.style.opacity = 1; };
   $$('a[data-sec]', g).forEach(a => a.addEventListener('pointerenter', () => moveInd(a))); g.addEventListener('pointerleave', () => moveInd(null)); });
 links.forEach(a => { const s = $('#' + a.dataset.sec); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: st => $('.nav-in').style.setProperty('--sp', st.progress.toFixed(4)) });
@@ -408,7 +408,7 @@ const stack = $('.vo-stack');
 stack.innerHTML = VOICES.map(v => `<article class="vc" aria-label="${v.who}">
   <img src="${pic(v.img)}" alt="" loading="lazy" decoding="async">
   <div class="vc-t"><p class="vc-q">${v.q}</p>
-  <div class="vc-foot"><img src="/assets/clarus-mark.svg?v=2" alt=""><span><b>${v.who}</b><small>${v.src}</small></span></div></div></article>`).join('');
+  <div class="vc-foot"><img src="/assets/v2/brand/mark.svg" alt=""><span><b>${v.who}</b><small>${v.src}</small></span></div></div></article>`).join('');
 const vos = $$('.vc', stack), NV = vos.length;
 let oAt = 0, oBusy = false;
 function oPose(instant) {
@@ -562,7 +562,7 @@ POPS.houses = HOUSES.map(h => ({ k: `The four houses · ${h.colour[0].toUpperCas
     $('.mdl-k span', m).textContent = d.k; $('#mdl-t').textContent = d.t; $('.mdl-p', m).textContent = d.p;
     $('.mdl-list', m).innerHTML = (d.list || []).map(x => `<li>${x.replace(/&/g, '&amp;')}</li>`).join('');
     $('.mdl-n', m).textContent = `${String(at + 1).padStart(2, '0')} / ${String(set.length).padStart(2, '0')}`;
-    $('.mdl-badge', m).textContent = d.badge || d.k.split(' · ')[0]; fig.classList.toggle('is-logo', !!d.logo); fig.style.setProperty('--b', d.c || '#24477C');
+    $('.mdl-badge', m).textContent = d.badge || d.k.split(' · ')[0]; fig.classList.toggle('is-logo', !!d.logo); fig.style.setProperty('--b', d.c || '#192559');
     img.classList.remove('in'); const pre = new Image(); pre.onload = pre.onerror = () => { img.src = pre.src; img.alt = d.logo ? d.t : ''; requestAnimationFrame(() => img.classList.add('in')); }; pre.src = d.logo || d.img;
     if (!REDUCE) gsap.fromTo('.mdl-body > *', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .04, ease: 'expo.out' });
   };
