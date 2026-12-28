@@ -108,7 +108,7 @@ html::-webkit-scrollbar{display:block!important;width:10px}html::-webkit-scrollb
 .ok input:checked{background:#EBA546 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111A40' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.500 4 4L18 8'/%3E%3C/svg%3E") center/88% no-repeat;box-shadow:none}
 .rg .dd{position:relative}.rg .dd select{position:absolute;inset:0;opacity:0;pointer-events:none}
 .rg .dd-btn{height:3.2rem;background:rgb(255 255 255 / .1);font:400 1.08rem/1 var(--grot);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .3);cursor:pointer}.rg .dd-btn.ph span{color:rgb(255 255 255 / .74)}.rg .dd-btn[data-bad]{box-shadow:inset 0 0 0 1px #FF9A8D}
-.rg .dd-list{max-height:16rem;overflow-y:auto;overscroll-behavior:contain;min-width:8rem;list-style:none;scrollbar-width:thin;scrollbar-color:#88B7E1 transparent;visibility:hidden}.rg .dd.open .dd-list{visibility:visible}.rg .dd-list li{font-size:1.02rem;padding-block:.6rem}
+.rg .dd-list{max-height:16rem;overflow-y:auto;overscroll-behavior:contain;min-width:8rem;list-style:none;;visibility:hidden}.rg .dd.open .dd-list{visibility:visible}.rg .dd-list li{font-size:1.02rem;padding-block:.6rem}
 .gal{position:relative;overflow:clip;padding-block:clamp(3.6rem,7vw,6rem) clamp(4rem,7vw,6.4rem)}
 .gal-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 3rem}.gal-h .sec-p{max-width:32rem;margin:0}
 .fan{position:relative;height:clamp(23rem,36vw,33rem);max-width:96rem;margin:1.5rem auto 0}
@@ -211,3 +211,22 @@ html::-webkit-scrollbar{display:block!important;width:10px}html::-webkit-scrollb
   .nx .nx-c{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.fact .up,.fact .sh3{animation:none;transition:none;transform:none!important}}
+
+/* the page's own scroll bar: a floating navy pill with the Clarus star. Mouse devices only; phones keep theirs, and without JavaScript the browser's bar stays */
+html.own-bar{scrollbar-width:none!important}
+html.own-bar::-webkit-scrollbar{display:none!important;width:0!important}
+.cbar{position:fixed;z-index:60;inset:6px 0 6px auto;width:20px;touch-action:none;-webkit-user-select:none;user-select:none}
+.cbar[hidden]{display:none}
+.cbar::before{content:"";position:absolute;inset:0 9px;border-radius:2px;background:rgb(136 183 225 / .45);opacity:0;transition:opacity .35s var(--ease)}
+.cbar-t{position:absolute;top:0;right:5px;width:10px;height:var(--h,80px);border-radius:10px;background:linear-gradient(90deg,#4358B4,#24357F 45%,#141E4C);box-shadow:0 0 0 1.5px rgb(255 255 255 / .8),0 6px 16px -4px rgb(13 20 54 / .6);cursor:grab;will-change:transform}
+.cbar-t svg{position:absolute;top:50%;left:50%;width:18px;height:18px;max-width:none;margin:-9px 0 0 -9px;fill:#F5BC6C;stroke:#141E4C;stroke-width:3;paint-order:stroke;transition:rotate .6s var(--ease),scale .4s var(--ease)}
+.cbar:hover::before,.cbar.on::before{opacity:1}
+.cbar:hover svg,.cbar.on svg{rotate:90deg;scale:1.25}
+.cbar.on .cbar-t{cursor:grabbing}
+.rg .dd-list{scrollbar-color:auto;scrollbar-width:auto}
+.dd-list::-webkit-scrollbar{width:12px}
+.dd-list::-webkit-scrollbar-button{display:none}
+.dd-list::-webkit-scrollbar-track{background:none}
+.dd-list::-webkit-scrollbar-thumb{border:4px solid transparent;border-radius:12px;background:#EBA546 padding-box}
+@supports not selector(::-webkit-scrollbar){.rg .dd-list{scrollbar-width:thin;scrollbar-color:#EBA546 transparent}}
+@media print{.cbar{display:none}}
