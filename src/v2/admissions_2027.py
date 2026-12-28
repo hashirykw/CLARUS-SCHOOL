@@ -2,7 +2,7 @@
 import json, re, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from parts import *
-V = '14'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admission-form'
+V = '15'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admission-form'
 defs = re.search(r'<svg width="0" height="0".*?</defs></svg>', (ROOT / 'v2/index.html').read_text(), re.S)[0]
 T = 'Admissions Open 2027–28 | The Clarus School, North Karachi'
 D = 'Register at The Clarus School, North Karachi. Admissions open 1 January 2027 for Playgroup, Nursery, Kindergarten, Grade 1 and Grade 2, session 2027–28.'

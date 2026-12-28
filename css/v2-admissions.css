@@ -215,14 +215,17 @@ html::-webkit-scrollbar{display:block!important;width:10px}html::-webkit-scrollb
 /* the page's own scroll bar: a floating navy pill with the Clarus star. Mouse devices only; phones keep theirs, and without JavaScript the browser's bar stays */
 html.own-bar{scrollbar-width:none!important}
 html.own-bar::-webkit-scrollbar{display:none!important;width:0!important}
-.cbar{position:fixed;z-index:60;inset:6px 0 6px auto;width:20px;touch-action:none;-webkit-user-select:none;user-select:none}
+.cbar{position:fixed;z-index:60;inset:12px 0 12px auto;width:34px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
 .cbar[hidden]{display:none}
-.cbar::before{content:"";position:absolute;inset:0 9px;border-radius:2px;background:rgb(136 183 225 / .45);opacity:0;transition:opacity .35s var(--ease)}
-.cbar-t{position:absolute;top:0;right:5px;width:10px;height:var(--h,80px);border-radius:10px;background:linear-gradient(90deg,#4358B4,#24357F 45%,#141E4C);box-shadow:0 0 0 1.5px rgb(255 255 255 / .8),0 6px 16px -4px rgb(13 20 54 / .6);cursor:grab;will-change:transform}
-.cbar-t svg{position:absolute;top:50%;left:50%;width:18px;height:18px;max-width:none;margin:-9px 0 0 -9px;fill:#F5BC6C;stroke:#141E4C;stroke-width:3;paint-order:stroke;transition:rotate .6s var(--ease),scale .4s var(--ease)}
-.cbar:hover::before,.cbar.on::before{opacity:1}
-.cbar:hover svg,.cbar.on svg{rotate:90deg;scale:1.25}
-.cbar.on .cbar-t{cursor:grabbing}
+.cbar::before,.cbar::after{content:"";position:absolute;inset:0 15px 0 auto;width:3px;border-radius:3px}
+.cbar::before{background:rgb(136 183 225 / .5);box-shadow:0 0 0 1px rgb(25 37 89 / .12)}
+.cbar::after{background:linear-gradient(#F7C983,#EBA546);transform:scaleY(var(--p,0));transform-origin:50% 0}
+.cbar-t{position:absolute;z-index:1;top:0;right:1.5px;width:30px;height:30px;cursor:grab;will-change:transform}
+.cbar-t svg{display:block;width:30px;height:30px;max-width:none;overflow:visible;filter:drop-shadow(0 5px 7px rgb(13 20 54 / .45));transition:scale .4s var(--ease)}
+.cbar-t .st{transform-box:fill-box;transform-origin:50% 50%;transition:rotate .7s var(--ease)}
+.cbar:hover svg,.cbar.on svg{scale:1.14}
+.cbar:hover .st,.cbar.on .st{rotate:90deg}
+.cbar.on,.cbar.on .cbar-t{cursor:grabbing}
 .rg .dd-list{scrollbar-color:auto;scrollbar-width:auto}
 .dd-list::-webkit-scrollbar{width:12px}
 .dd-list::-webkit-scrollbar-button{display:none}
