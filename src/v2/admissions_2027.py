@@ -2,7 +2,7 @@
 import json, re, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from parts import *
-V = '12'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admission-form'
+V = '13'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admission-form'
 defs = re.search(r'<svg width="0" height="0".*?</defs></svg>', (ROOT / 'v2/index.html').read_text(), re.S)[0]
 T = 'Admissions Open 2027–28 | The Clarus School, North Karachi'
 D = 'Register at The Clarus School, North Karachi. Admissions open 1 January 2027 for Playgroup, Nursery, Kindergarten, Grade 1 and Grade 2, session 2027–28.'
@@ -81,7 +81,44 @@ body = f'''<section class="phero ad-hero" id="top"><div class="ph-bg" aria-hidde
 <section class="gal" id="gallery" aria-labelledby="gal-h"><svg class="tw tw4" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1.600 9.400 8.600 16.400 18 18-9.400 1.600-16.400 8.600-18 18C18.400 28.600 11.400 21.600 2 20c9.400-1.600 16.400-8.600 18-18Z"/></svg><svg class="tw tw5" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1.600 9.400 8.600 16.400 18 18-9.400 1.600-16.400 8.600-18 18C18.400 28.600 11.400 21.600 2 20c9.400-1.600 16.400-8.600 18-18Z"/></svg><div class="wrap gal-h"><div><p class="scr">take a look</p><h2 class="h2" id="gal-h">Inside <span class="hollow">Clarus.</span></h2></div><p class="sec-p">A first look at the spaces we are building. These are design concepts, and the campus is under construction now.</p></div><div class="fan">{cards}</div></section>
 <div class="lbx" hidden role="dialog" aria-modal="true" aria-label="Picture"><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><figcaption><b></b><span></span></figcaption></figure><button type="button" class="lb-b lb-p" aria-label="Previous picture">{CH("m14.500 6-6 6 6 6")}</button><button type="button" class="lb-b lb-n" aria-label="Next picture">{CH("m9.500 6 6 6-6 6")}</button><button type="button" class="lb-b lb-x" aria-label="Close">{CH("M6.500 6.500l11 11M17.500 6.500l-11 11")}</button></div>'''
 NX = (ROOT / 'src/nexlyr.html').read_text().strip()
-FT = f'''<footer class="ad-ft"><div class="wrap"><div><img src="/assets/v2/brand/logo-dark.svg" width="1720" height="920" alt="The Clarus School" loading="lazy"><p class="pinp">{svg("pin")}<span>Sector 11-B, North Karachi, Karachi</span></p></div><a class="nx" href="https://nexlyr.solutions" target="_blank" rel="noopener">{NX}<span><small>Designed and built by</small><b>NEXLYR</b></span><span class="nx-c">Connect</span></a></div></footer>'''
+STAR = lambda x, y, r: f'M{x} {y - r}Q{x + r * .16:.2f} {y - r * .16:.2f} {x + r} {y}Q{x + r * .16:.2f} {y + r * .16:.2f} {x} {y + r}Q{x - r * .16:.2f} {y + r * .16:.2f} {x - r} {y}Q{x - r * .16:.2f} {y - r * .16:.2f} {x} {y - r}Z'
+# Modelled icons for the footer: lit from the top left, shaded sides, soft contact shadow
+I3D = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="k-navy" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#6C82D6"/><stop offset=".38" stop-color="#2B3C8C"/><stop offset="1" stop-color="#111A45"/></radialGradient>
+<linearGradient id="k-nav2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B4EA6"/><stop offset="1" stop-color="#192559"/></linearGradient>
+<linearGradient id="k-amb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD48C"/><stop offset=".5" stop-color="#EBA546"/><stop offset="1" stop-color="#C87F22"/></linearGradient>
+<linearGradient id="k-mist" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4E0F5"/><stop offset="1" stop-color="#7FB0DA"/></linearGradient>
+<linearGradient id="k-sage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6DACA"/><stop offset="1" stop-color="#8FB096"/></linearGradient>
+<linearGradient id="k-ivo" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EADCCB"/></linearGradient>
+<linearGradient id="k-rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E9BC9"/><stop offset=".4" stop-color="#F6F8FF"/><stop offset="1" stop-color="#5A679C"/></linearGradient>
+<radialGradient id="k-sh"><stop offset="0" stop-color="#192559" stop-opacity=".42"/><stop offset="1" stop-color="#192559" stop-opacity="0"/></radialGradient></defs></svg>"""
+def box(x, y, w, face, top, side, d=6):  # one toy block, seen from the front, top and right
+    return f'<path d="M{x} {y}l{d} {-d * .7:.1f}h{w}l{-d} {d * .7:.1f}z" fill="{top}"/><path d="M{x + w} {y}l{d} {-d * .7:.1f}v{w}l{-d} {d * .7:.1f}z" fill="{side}"/><rect x="{x}" y="{y}" width="{w}" height="{w}" fill="{face}"/><path d="M{x + .6} {y + w - 1}V{y + .6}H{x + w - 1}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><rect x="{x + 3}" y="{y + 3}" width="{w - 6}" height="{w - 6}" rx="1.6" fill="none" stroke="#192559" stroke-opacity=".16"/>'
+D3 = {
+ 'pin': f"""<ellipse cx="34" cy="59" rx="28" ry="5" fill="url(#k-sh)"/>
+<path d="M4 47v3.600l18 8 13-6 14 6.200 12-6.400v-3.600L49 55l-14-6-13 6z" fill="#B9A488"/>
+<path d="M4 47l13-11 12 4.500-7 14.500z" fill="url(#k-ivo)"/><path d="M22 55l7-14.500L41 36l-6 13z" fill="#E4D5C1"/><path d="M35 49l6-13 11 4.200L49 55z" fill="url(#k-ivo)"/><path d="M49 55l3-14.800 6-2.700 3 11.300z" fill="#DCCBB4"/>
+<path d="M7.500 46.500 13.800 41.200l6.700 2.600-2.300 6.900z" fill="url(#k-sage)"/><path d="M40 47.700l3-7.500 7 2.800-1.700 8.200z" fill="url(#k-mist)"/>
+<path d="M12 50.500 27 44l14-4.500 16 4" fill="none" stroke="#fff" stroke-width="2.600"/><path d="M12 50.500 27 44l14-4.500 16 4" fill="none" stroke="#EBA546" stroke-width="1" stroke-dasharray="2.200 1.800"/>
+<ellipse class="sh3" cx="32" cy="46.500" rx="7.500" ry="2.700" fill="#192559" fill-opacity=".34"/>
+<g class="up"><path d="M32 46C24 35.500 17.500 28.500 17.500 19.200a14.500 14.500 0 0 1 29 0C46.500 28.500 40 35.500 32 46z" fill="url(#k-navy)"/><path d="M32 46c8-10.500 14.500-17.500 14.500-26.800 0-3.400-1.200-6.600-3.100-9 .9 10.300-3.400 22.300-11.400 35.800z" fill="#0B1233" fill-opacity=".45"/>
+<circle cx="32" cy="19" r="9.300" fill="url(#k-amb)"/><circle cx="32" cy="19.500" r="7.500" fill="#A9681A" fill-opacity=".55"/><circle cx="32" cy="19" r="7.300" fill="url(#k-ivo)"/><path d="{STAR(32, 19, 5.4)}" fill="url(#k-amb)"/>
+<path d="M20.600 17.500c.5-4.600 3.200-8 7.300-9.600" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.800" stroke-linecap="round"/></g>""",
+ 'date': f"""<ellipse class="sh3" cx="33" cy="59" rx="26" ry="4.600" fill="url(#k-sh)"/><g class="up">
+<path d="M8 15l7-5h41l-7 5z" fill="#FFE0AB"/><path d="M49 15l7-5v41l-7 6z" fill="#C9B79D"/><path d="M49 15l7-5v11l-7 5z" fill="#B87320"/>
+<path d="M49 53.500l7-5.600M49 50.500l7-5.400" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>
+<path d="M8 25h41v29.500a2.500 2.500 0 0 1-2.500 2.500h-36A2.500 2.500 0 0 1 8 54.500z" fill="url(#k-ivo)"/><path d="M8 15h41v11H8z" fill="url(#k-amb)"/><path d="M8 26h41v1.800H8z" fill="#192559" fill-opacity=".13"/><path d="M8.600 25V15.600H48" fill="none" stroke="#fff" stroke-opacity=".65"/>
+<g fill="#7A4A10" fill-opacity=".55"><ellipse cx="18" cy="19.500" rx="2.700" ry="2"/><ellipse cx="39" cy="19.500" rx="2.700" ry="2"/></g><g fill="none" stroke="url(#k-rod)" stroke-width="2.800" stroke-linecap="round"><path d="M18 19.500V9.200c0-3 4.600-3 4.600 0v1.400"/><path d="M39 19.500V9.200c0-3 4.600-3 4.600 0v1.400"/></g>
+<path d="M21.500 37.800l7-4.800h3.700v17.800h3.600v3.500H22.200v-3.500h5.300V38.600l-4 2.500z" fill="url(#k-nav2)"/><path d="M42 47.500l5 9.500H33z" fill="none"/><path d="M49 45.500V54.500A2.500 2.500 0 0 1 46.500 57H37.500z" fill="#D9C7AE"/><path d="M37.500 57l2.500-9.200 9-2.300z" fill="#fff"/>
+<path d="{STAR(15, 34, 3.6)}" fill="url(#k-amb)"/></g>""",
+ 'blocks': f"""<ellipse cx="33" cy="58.500" rx="29" ry="5" fill="url(#k-sh)"/>
+{box(5, 34, 23, 'url(#k-mist)', '#E3F1FB', '#5F92BF')}{box(33, 34, 23, 'url(#k-sage)', '#E0ECE2', '#6E9076')}
+<path d="M11 53l5.500-14.500h2L24 53h-3.400l-1-2.900h-4.700l-1 2.900zm4.700-5.500h3l-1.500-4.600z" fill="#192559"/>
+<circle cx="44.500" cy="46" r="6" fill="none" stroke="#192559" stroke-width="2.600"/><circle cx="44.500" cy="46" r="1.700" fill="#192559"/>
+<ellipse class="sh3" cx="32" cy="33.500" rx="13" ry="1.800" fill="#192559" fill-opacity=".3"/><g class="up">{box(19, 10, 23, 'url(#k-nav2)', '#7387D2', '#0E1740')}<path d="{STAR(30.5, 21.5, 7.6)}" fill="url(#k-amb)"/></g>"""}
+fact = lambda k, v, l: f'<p class="fact"><svg viewBox="0 0 64 64" aria-hidden="true">{D3[k]}</svg><span><b>{v}</b><small>{l}</small></span></p>'
+FT = f'''<footer class="ad-ft">{I3D}<div class="wrap"><div class="ft-bar"><div class="ft-top"><img class="ft-logo" src="/assets/v2/brand/logo.svg" width="1720" height="920" alt="The Clarus School" loading="lazy">{fact("pin", "Sector 11-B", "North Karachi, Karachi")}{fact("date", "1 January 2027", "Admissions open")}{fact("blocks", "Playgroup to Grade 2", "Academic year 2027–28")}</div>
+<div class="ft-end"><p>© The Clarus School</p><a class="nx" href="https://nexlyr.solutions" target="_blank" rel="noopener">{NX}<span><small>Designed and built by</small><b>NEXLYR</b></span><span class="nx-c">Connect</span></a></div></div></div></footer>'''
 # One stylesheet for this page, joined from the V2 files, so it loads in one request and never changes other live pages
 CSS = '\n'.join((ROOT / f'css/{c}.css').read_text() for c in ['v2', 'v2b', 'v2c', 'v2d', 'v2e', 'v2f', 'v2-pages', 'v2-admissions'])
 (ROOT / 'css/admission-form.css').write_text(CSS)
