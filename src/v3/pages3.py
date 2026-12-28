@@ -1,7 +1,7 @@
 from build import *
 TT=' | The Clarus School, North Karachi'
 # ---------------- HOME ----------------
-LET=[('C',98,'mist',-3),('L',287,'sage',2),('A',462,'amber',-2),('R',668,'ivory',2.5),('U',888,'mist',-2),('S',1097,'sand',3)]
+LET=[('C',90,'mist',-3),('L',272,'sage',2),('A',466,'amber',-2),('R',668,'ivory',2.5),('U',888,'mist',-2),('S',1097,'sand',3)]
 SCRB='M{a} 60 {b} 40 {a} 110 {b} 92 {a} 162 {b} 146 {a} 214 {b} 198 {a} 266 {b} 250 {a} 318 {b} 304 {a} 368 {b} 356'
 def letter(i,l,x,c,r):
     a,b=x-120,x+120

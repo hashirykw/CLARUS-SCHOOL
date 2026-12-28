@@ -296,3 +296,6 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 @media (min-width:561px) and (max-width:900px){.badges .ico{width:5rem}.badges b{font-size:1.05rem}}
 
 @media (max-width:900px){.lane-t{font-size:12.6vw}.lane{--rh:clamp(5.4rem,20vw,9rem)}}
+/* the uniform heading keeps "playground" whole */
+.unp .cut{overflow-wrap:normal}
+@media(min-width:901px){.unp .cut{font-size:min(var(--h2),4.1vw,3.9rem)}}
