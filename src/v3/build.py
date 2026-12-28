@@ -2,7 +2,7 @@
 import re, os, sys, html, json, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='12'; SITE='https://www.theclarusschool.org.pk'
+V='13'; SITE='https://www.theclarusschool.org.pk'
 KID=json.load(open(os.path.join(os.path.dirname(__file__),'kids.json')))  # sizes written by art-tools/pack2.py
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911),**{k:(960,768) for k in ('hands-on','parents-talk','staff-room','painting','dear-time','planting','music','robotics')}}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]

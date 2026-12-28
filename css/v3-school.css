@@ -63,13 +63,19 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 
 /* ---- buttons: crayon outline that gets coloured in ---- */
 .btns{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
-.btn{--b:var(--navy);--f:var(--paper);position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:.7rem;min-height:3.4rem;padding:.5rem 1.7rem;color:var(--b);font-weight:700;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:color .25s var(--out),transform .25s var(--out)}
+.btn{--b:var(--navy);--f:var(--paper);--h:var(--b);--t:var(--f);position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:.7rem;min-height:3.4rem;padding:.5rem 1.7rem;color:var(--b);font-weight:700;letter-spacing:.02em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .2s var(--out),transform .6s var(--set)}
 .btn::before,.btn::after{content:'';position:absolute;inset:-3px;z-index:-1;background:var(--b);-webkit-mask:url(/assets/v3/tex/btn-line.webp) center/100% 100%;mask:url(/assets/v3/tex/btn-line.webp) center/100% 100%}
-.btn::after{-webkit-mask-image:url(/assets/v3/tex/btn-fill.webp);mask-image:url(/assets/v3/tex/btn-fill.webp);clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--out)}
+.btn::after{background:var(--h);-webkit-mask-image:url(/assets/v3/tex/btn-fill.webp);mask-image:url(/assets/v3/tex/btn-fill.webp);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .55s var(--out)}
 :is(.bg-navy,.bg-blue) .btn:not(.b-in){--b:var(--paper);--f:var(--navy)}:is(.bg-navy,.bg-blue) .b-navy:not(.b-in){--b:var(--amber)}
-.b-navy{color:var(--f)}.b-navy::after{clip-path:inset(0)}
-@media (hover:hover){.btn:hover{color:var(--f);transform:rotate(-1.2deg)}.btn:hover::after{clip-path:inset(0)}.b-navy:hover{color:var(--b)}.b-navy:hover::after{clip-path:inset(0 0 0 100%)}}
-.btn:active{transform:translateY(2px)}.btn:disabled{opacity:.55;cursor:default}.btn .dd{width:1.3rem;height:1.3rem;--sw:9}
+.b-navy{color:var(--f);--h:var(--amber);--t:var(--navy)}.b-navy::before{-webkit-mask-image:url(/assets/v3/tex/btn-fill.webp);mask-image:url(/assets/v3/tex/btn-fill.webp)}
+:is(.bg-navy,.bg-blue,.bg-amber) .b-navy,.nxb .btn{--h:var(--paper);--t:var(--navy)}:is(.note,.cpan) .b-navy{--h:var(--amber)}
+/* over: crayon floods out from the pointer, the button springs up and the words jump. Press: it squashes and throws sparks */
+@media (hover:hover){.btn:not(:disabled):hover,.nxb:hover .btn{color:var(--t);transform:translateY(-4px) rotate(-2.2deg) scale(1.07)}.btn:not(:disabled):hover::after,.nxb:hover .btn::after{clip-path:circle(150% at var(--x,50%) var(--y,50%));transition-duration:.75s}.btn:not(:disabled):hover>span,.nxb:hover .btn>span{animation:hopin .42s var(--out)}.btn:not(:disabled):hover>svg,.nxb:hover .btn>svg{animation:shoot .55s var(--out)}}
+@keyframes hopin{0%{transform:none;opacity:1}22%{transform:translateY(-.6em);opacity:.9}32%{transform:translateY(-.95em);opacity:0}33%{transform:translateY(.95em);opacity:0}46%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes shoot{0%{transform:none}40%{transform:translateX(.7em) rotate(14deg) scale(1.25)}100%{transform:none}}
+.btn.zap{color:var(--t)}.btn.zap::after{clip-path:circle(150% at var(--x,50%) var(--y,50%));transition-duration:.42s}.btn.pull{translate:var(--dx,0) var(--dy,0);transition:color .2s var(--out),transform .6s var(--set),translate .25s var(--out)}
+.spk{position:fixed;z-index:80;left:0;top:0;width:7px;height:22px;margin:-11px -3.5px;border-radius:4px;background:var(--amber);pointer-events:none}.spk:nth-child(3n){background:var(--mist)}.spk:nth-child(3n+1){background:var(--sage)}
+.btn:not(:disabled):active,.nxb:active .btn{transform:scale(.92) rotate(1deg)!important;transition:color .2s,transform .12s var(--out)}.btn:disabled{opacity:.55;cursor:default}.btn .dd{width:1.3rem;height:1.3rem;--sw:9}
 .more{display:inline-block;margin-top:.9rem;font-weight:700;text-decoration:none}.more .wob{width:100%;height:9px;margin-top:.1rem}.more .wob :is(path,use){stroke-width:3}
 
 /* ---- stickers and menu ---- */
@@ -88,9 +94,9 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 .menu li a:is(:hover,:focus-visible,[aria-current]) .mu{clip-path:inset(0)}
 .menu-c{align-self:center;text-decoration:none;font-size:1rem;line-height:1.35}.menu-c b{display:block;margin:1.4rem 0 .4rem;font-size:1.25rem}
 .join{position:fixed;z-index:40;right:-.6rem;bottom:clamp(1rem,5vh,3rem);width:clamp(6.4rem,9vw,8.4rem);aspect-ratio:1;display:grid;place-items:center;color:var(--navy);text-align:center;text-decoration:none;transition:transform .5s var(--out)}
-.join[hidden]{display:none}.join.gone{transform:translateX(130%)}.join svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.join .a{fill:var(--amber);stroke:var(--paper);stroke-width:6}.join .b{fill:none;stroke:var(--navy);stroke-width:2.4;transform:scale(.86);transform-origin:50% 50%}
+.join[hidden]{display:none}.join.gone{transform:translateX(130%)}.join svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.join .a{transform-origin:50% 50%;transform-box:view-box;fill:var(--amber);stroke:var(--paper);stroke-width:6}.join .b{fill:none;stroke:var(--navy);stroke-width:2.4;transform:scale(.86);transform-origin:50% 50%}
 .join b{position:relative;font-size:clamp(1.05rem,1.5vw,1.4rem);line-height:1.02;text-transform:uppercase;rotate:-6deg;filter:url(#cut-s)}
-@media (hover:hover){.join:hover{transform:rotate(-7deg) scale(1.06)}.join svg path{transition:d .4s}}
+@media (hover:hover){.join:hover{transform:rotate(-9deg) scale(1.12)}.join :is(.a,.b){transition:transform .9s var(--set)}.join:hover .a{transform:rotate(60deg)}.join:hover .b{transform:scale(.86) rotate(-60deg)}.join svg path{transition:d .4s}}
 
 /* ---- hero ---- */
 .hero{height:215svh;background:var(--navy)}
@@ -246,7 +252,6 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 .ft-l{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem}.ft-l a{display:inline-block;padding:.42rem 0;font-weight:600;text-decoration:none;white-space:nowrap}.ft-l a:hover{text-decoration:underline wavy var(--amber) 2px;text-underline-offset:6px}
 .ft-c{margin-top:clamp(2.5rem,5vw,4rem);padding-block:0 clamp(3.2rem,6vw,5rem);color:#C9D2EC;font-size:1rem}
 .nxb{display:block;position:relative;width:100%;background:var(--amber) url(/assets/v3/tex/grain-dark.webp);background-size:512px;color:var(--navy);text-decoration:none;--fr:var(--navy)}.nxb-i{display:flex;align-items:center;gap:clamp(1rem,2vw,1.7rem);padding-block:1.1rem 1.5rem}.nxl{flex:none;width:auto;height:4.6rem}.nxb-t{margin-right:auto;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.25}.nxb-t b{display:block;font-size:1.32em;line-height:1.1}.nxb .btn{min-height:3.1rem}
-@media (hover:hover){.nxb:hover .btn{color:var(--b);transform:rotate(-1.2deg)}.nxb:hover .btn::after{clip-path:inset(0 0 0 100%)}}
 
 /* ---- scroll bar: a paper ruler with a crayon that draws as you go ---- */
 .own-bar{scrollbar-width:none}.own-bar::-webkit-scrollbar{display:none}
@@ -321,7 +326,7 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 .stp{display:grid;gap:0;max-width:60rem}.stp li{position:relative;display:grid;grid-template-columns:6rem 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;padding:1.3rem 0}.stp li+li::before{content:'';position:absolute;left:2.95rem;top:-1.1rem;height:2.2rem;border-left:4px dotted var(--navy);opacity:.55}.stp .ico{width:6rem;height:6rem}.stp h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}.mid-b{justify-content:center;margin-top:2.6rem}
 .opn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-top:2.6rem}.opn li{display:grid;align-content:start;gap:.2rem;padding:1.6rem 1.4rem 1.5rem;background:var(--c);clip-path:var(--torn2)}.opn li:nth-child(even){clip-path:var(--torn5)}.opn .more{--ln:var(--navy)}
 .nws{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,5rem) clamp(2.5rem,6vw,6rem)}.nws li:nth-child(even){translate:0 3rem}.nws{padding-bottom:3rem}.nws li>div{margin-top:1.7rem}.nws h2{margin:.2rem 0 .5rem;font-size:clamp(1.5rem,2.3vw,2.2rem)}
-.nx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:2.6rem}.nx3 a{display:grid;grid-template-columns:4.2rem 1fr;column-gap:1.3rem;align-items:center;height:100%;padding:1.7rem 1.6rem 1.8rem;text-decoration:none;background:var(--mist-l);clip-path:var(--torn4);transition:background .25s}.nx3 li:nth-child(2) a{background:var(--amber-l);clip-path:var(--torn2)}.nx3 li:nth-child(3) a{background:var(--sage-l);clip-path:var(--torn6)}.nx3 .ico{grid-row:1/3;width:4.2rem;height:4.2rem}.nx3 .cut-t{align-self:end;font-size:1.35rem}.nx3 span{align-self:start;line-height:1.3}@media (hover:hover){.nx3 a:hover{background:var(--amber)!important}}.nx3 a:focus-visible{outline-offset:-8px}
+.nx3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:2.6rem}.nx3 a{display:grid;grid-template-columns:4.2rem 1fr;column-gap:1.3rem;align-items:center;height:100%;padding:1.7rem 1.6rem 1.8rem;text-decoration:none;background:var(--mist-l);clip-path:var(--torn4);transition:background .3s var(--out),transform .6s var(--set)}.nx3 li:nth-child(2) a{background:var(--amber-l);clip-path:var(--torn2)}.nx3 li:nth-child(3) a{background:var(--sage-l);clip-path:var(--torn6)}.nx3 .ico{grid-row:1/3;width:4.2rem;height:4.2rem}.nx3 .cut-t{align-self:end;font-size:1.35rem}.nx3 span{align-self:start;line-height:1.3}@media (hover:hover){@media (hover:hover){.nx3 a:hover{background:var(--amber)!important;transform:translateY(-8px) rotate(-1deg) scale(1.025)}.nx3 a:hover .ico{animation:shoot .55s var(--out)}}.nx3 a:active{transform:scale(.96);transition-duration:.12s}}.nx3 a:focus-visible{outline-offset:-8px}
 .nxp{padding-block:clamp(3.4rem,6vw,5rem) calc(var(--gap) + 1rem)}.nxp .cut:not(.cut-t){font-size:clamp(1.9rem,3.2vw,2.8rem)}
 .mid-n{padding-block:clamp(3.5rem,6vw,5rem)}
 .dots{display:none}
@@ -419,3 +424,5 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 /* the reading girl is wide: in small boxes she fits by width */
 :is(.vl-a,.clr-a) .k-read{width:104%;height:auto;margin-bottom:6%}
 @media (max-width:900px){.ad-k{margin-bottom:-.6rem}}
+@media (hover:hover){.more:hover{color:var(--navy)}.more .wob{transform-origin:0 50%;transition:transform .55s var(--set)}.more:hover .wob{transform:scaleY(2.1) scaleX(1.04)}}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active,.nxb:hover .btn,.nx3 a,.nx3 a:hover{transform:none!important;translate:none!important}.btn>span,.btn>svg,.nx3 .ico{animation:none!important}.btn::after{transition:none!important}}
