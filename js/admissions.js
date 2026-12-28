@@ -154,7 +154,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.dob select').fo
   draw();
 });
 /* ---- icons draw themselves once as they come into view, and again at each step ---- */
-const inkable = '.in,.pick label,.cls label,.btn,.pinp,.fee,.path button'; const ink = el => { el.classList.remove('draw'); void el.offsetWidth; el.classList.add('draw'); setTimeout(() => el.classList.remove('draw'), 1700); };
+const inkable = '.in,.pick label,.cls label,.btn,.fact,.fee,.path button'; const ink = el => { el.classList.remove('draw'); void el.offsetWidth; el.classList.add('draw'); setTimeout(() => el.classList.remove('draw'), 1700); };
 const inkIO = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { inkIO.unobserve(e.target); setTimeout(() => ink(e.target), i * 90); }), { threshold: .6 }); $$(inkable).forEach(e => inkIO.observe(e));
 /* ---- gallery: a fanned deck that deals itself, opens in a viewer, swipes on phones ---- */
 const fan = $('.fan'), fc = $$('.fcard'), lbx = $('.lbx'); let gi = 0, last;
