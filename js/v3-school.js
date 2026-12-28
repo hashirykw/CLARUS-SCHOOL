@@ -9,7 +9,20 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   const t = e.target, once = t.matches('.draw,.bunt');
   if (e.isIntersecting) { t.classList.add('seen'); if (once) io.unobserve(t); } else if (!once) t.classList.remove('seen');
 }), { rootMargin: '0px 0px -6% 0px' });
-$$('.draw,.kid,.wob,.bunt').forEach(e => io.observe(e));
+$$('.draw,.wob,.bunt').forEach(e => io.observe(e));
+
+/* pop-up book: pictures below the first screen lie flat, and stand up as you reach them. Words are never held back */
+if (!calm) {
+  const up = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { up.unobserve(e.target); e.target.classList.remove('flat'); } }), { rootMargin: '0px 0px -14% 0px', threshold: .12 });
+  $$('.ph,.vl-a,.clr-a,.nx3 li,.jug-big,.two-p > .kid,.start .kid,.fq .kid,.houses li,.hs li,.pal li').forEach(e => { if (e.getBoundingClientRect().top > innerHeight * .9 && !e.closest('.why')) { e.classList.add('pop3', 'flat'); up.observe(e); } });
+}
+/* with a mouse: pictures turn towards you, and the children stand at different depths */
+if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  $$('.ph,.clr-a,.vl-a').forEach(e => { let b; e.addEventListener('pointerenter', () => b = e.getBoundingClientRect()); e.addEventListener('pointermove', v => { if (!b) return; e.style.setProperty('--tx', ((.5 - (v.clientY - b.top) / b.height) * 13).toFixed(1) + 'deg'); e.style.setProperty('--ty', (((v.clientX - b.left) / b.width - .5) * 15).toFixed(1) + 'deg'); }); e.addEventListener('pointerleave', () => { e.style.removeProperty('--tx'); e.style.removeProperty('--ty'); b = null; }); });
+  $$('.hero-s,.tp').forEach(e => e.addEventListener('pointermove', v => { e.style.setProperty('--mx', (v.clientX / innerWidth - .5).toFixed(3)); e.style.setProperty('--my', (v.clientY / innerHeight - .5).toFixed(3)); }));
+}
+/* tap a child and they jump */
+document.addEventListener('click', e => { const k = e.target.closest('.kid'); if (!k || calm) return; const i = $('img', k); i.getAnimations().forEach(a => a.id === 'hop' && a.cancel()); i.animate([{ transform: 'none' }, { transform: 'scale(1.05,.93)', offset: .16 }, { transform: 'translateY(-15%) scale(.97,1.04) rotate(-3deg)', offset: .46 }, { transform: 'scale(1.04,.95)', offset: .78 }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.3,1)', id: 'hop' }); });
 
 /* page change: a crayon scribbles over the page, then rubs itself out on the next one */
 const wipe = $('.wipe');
@@ -62,23 +75,23 @@ function flyIn() {
 /* ---- why: walk sideways over the hills. Feet stay on the path: his step length matches the ground he covers ---- */
 const why = $('[data-side]'), track = why && $('.why-t', why), walk = why && $('.walk', why), whyG = why && $('.why-g', why), hill = why && $('.hill', why), pns = why ? $$('.pn', why) : [];
 const spr = el => { const im = $('img', el); let f = -1; return n => { n = ((n % 16) + 16) % 16; if (n !== f) { f = n; im.style.transform = `translateX(${-n * 6.25}%)`; } }; };
-let run = 0, whyTop = 0, gH = 0, wP = null, wPh = 0; const gY = why ? whyG.dataset.y.split(',').map(Number) : [], wBox = why && $('.walker', why), wSpr = why && spr(wBox);
+let run = 0, whyTop = 0, gH = 0, wP = null, wPh = 0; const gY = why ? whyG.dataset.y.split(',').map(Number) : [], wBox = why && $('.walker', why), wSpr = why && spr(wBox), wD = why && wBox.dataset;
 const ground = x => { const i = clamp(x / 30, 0, gY.length - 1.001), k = Math.floor(i); return mix(gY[k], gY[k + 1], i - k); };
 const sizeWhy = () => { if (!why) return; if (small.matches) { why.style.height = ''; track.style.transform = ''; run = 0; } else { run = track.scrollWidth - vw; why.style.height = run + vh + 'px'; } whyTop = topOf(why); gH = whyG.offsetHeight; };
 function stepWalk(p, dt) {
   if (wP === null || calm) wP = p; const s = gH / 300, h = wBox.offsetHeight, X = q => mix(230, 2990, q), before = X(wP);
   wP += (p - wP) * Math.min(1, dt * 3.4); if (Math.abs(p - wP) < .0004) wP = p;
-  const x = X(wP), d = (x - before) * s, stride = 128.66 / 360 * h, dph = d / stride, cap = 3.6 * dt; wPh += clamp(dph, -cap, cap); wSpr(Math.floor(wPh * 16));
+  const x = X(wP), d = (x - before) * s, stride = wD.st * h, dph = d / stride, cap = 3.6 * dt; wPh += clamp(dph, -cap, cap); wSpr(Math.floor(wPh * 16));
   const shift = wP * (3600 * s - vw), y = ground(x + 6) * s, slope = (ground(x + 24) - ground(x - 24)) / 48;
-  hill.style.transform = `translate3d(${-shift}px,0,0)`; walk.style.transform = `translate3d(${x * s - shift - h * 201 / 360 * .47}px,${y - h * .967}px,0)`; wBox.style.transform = `rotate(${(Math.atan(slope) * 22).toFixed(2)}deg)` + (d < -.05 ? ' scaleX(-1)' : '');
+  hill.style.transform = `translate3d(${-shift}px,0,0)`; walk.style.transform = `translate3d(${x * s - shift - wBox.offsetWidth * wD.cx}px,${y - h * wD.ft}px,0)`; wBox.style.transform = `rotate(${(Math.atan(slope) * 22).toFixed(2)}deg)` + (d < -.05 ? ' scaleX(-1)' : '');
   return Math.abs(p - wP) > .0004;
 }
 
 /* ---- "Every spark deserves to shine": he runs along the tops of the letters and lights each one ---- */
 const lane = $('[data-lane]'); let laneOn = false;
 if (lane) {
-  const rn = $('.runner', lane), set = spr(rn), L = $$('i', lane); let rows = [], t0 = 0, H = 0, prev = 0, ph = 0, x = 0, hitN = null, rest = 0;
-  const measure = () => { H = rn.offsetHeight; rows = []; for (const e of L) { let ox = 0, oy = 0, n = e; while (n && n !== lane) { ox += n.offsetLeft; oy += n.offsetTop; n = n.offsetParent; } const r = rows.find(q => Math.abs(q.y - oy) < 12); const o = { e, a: ox, b: ox + e.offsetWidth }; r ? r.l.push(o) : rows.push({ y: oy, l: [o] }); } rows.forEach(r => { r.a = r.l[0].a; r.b = r.l.at(-1).b; }); };
+  const rn = $('.runner', lane), rD = rn.dataset, set = spr(rn), L = $$('i', lane); let rows = [], t0 = 0, H = 0, W = 0, prev = 0, ph = 0, x = 0, hitN = null, rest = 0;
+  const measure = () => { H = rn.offsetHeight; W = rn.offsetWidth; rows = []; for (const e of L) { let ox = 0, oy = 0, n = e; while (n && n !== lane) { ox += n.offsetLeft; oy += n.offsetTop; n = n.offsetParent; } const r = rows.find(q => Math.abs(q.y - oy) < 12); const o = { e, a: ox, b: ox + e.offsetWidth }; r ? r.l.push(o) : rows.push({ y: oy, l: [o] }); } rows.forEach(r => { r.a = r.l[0].a; r.b = r.l.at(-1).b; }); };
   // path: hop on, run row 1 to the right, hop down, run row 2 to the left, and so on, then hop off
   let legs = []; const plan = () => { measure(); legs = []; const g = H * .55; let d = 1, r0 = rows[0]; legs.push({ hop: 1, x0: -H, y0: r0.y + H * .5, x1: r0.a + 10, y1: r0.y, d: 1, up: H * .55 }); rows.forEach((r, i) => { const x0 = d > 0 ? r.a + 10 : r.b - 10, x1 = d > 0 ? r.b - 10 : r.a + 10; legs.push({ x0, x1, y0: r.y, y1: r.y, d, r }); const nx = rows[i + 1]; if (nx) { const out = d > 0 ? Math.max(x1, nx.b) : Math.min(x1, nx.a); legs.push({ hop: 1, x0: x1, y0: r.y, x1: d > 0 ? nx.b - 10 : nx.a + 10, y1: nx.y, d, up: H * .28, turn: 1, out }); d = -d; } else legs.push({ hop: 1, x0: x1, y0: r.y, x1: d > 0 ? vw + H : -H * 1.5, y1: r.y + H * .7, d, up: H * .4 }); }); };
   let k = 0, u = 0; const reset = () => { k = 0; u = 0; L.forEach(e => e.classList.remove('lit', 'hit')); };
@@ -86,13 +99,13 @@ if (lane) {
   const tick = now => {
     if (!laneOn) { prev = 0; return; } const dt = Math.min(.05, prev ? (now - prev) / 1000 : 0); prev = now; requestAnimationFrame(tick);
     if (rest > 0) { rest -= dt; if (rest <= 0) reset(); return; }
-    const stride = 253 / 360 * H, v = stride * 2.35, g = legs[k]; let px, py;
+    const stride = rD.st * H, v = stride * 2.35, g = legs[k]; let px, py;
     if (g.hop) { const T = Math.max(.42, Math.abs(g.x1 - g.x0) / v * .9); u += dt / T; const q = Math.min(1, u); px = mix(g.x0, g.x1, q); py = mix(g.y0, g.y1, q) - g.up * 4 * q * (1 - q); if (g.turn && g.out) px += (g.out - Math.max(g.x0, g.x1) * (g.d > 0) - Math.min(g.x0, g.x1) * (g.d < 0)) * 0; set(6); if (q >= 1) { k++; u = 0; ph = .02; } }
     else { const len = Math.abs(g.x1 - g.x0); u += v * dt / len; const q = Math.min(1, u); px = mix(g.x0, g.x1, q); py = g.y0; ph += v * dt / stride; set(Math.floor(ph * 16)); const o = g.r.l.find(c => px >= c.a - 4 && px <= c.b + 4); if (o && !o.done) { if (hitN) hitN.classList.remove('hit'); hitN = o.e; if (!o.e.classList.contains('lit')) pop((o.a + o.b) / 2, g.y0 - 6); o.e.classList.add('hit', 'lit'); const e = o.e; setTimeout(() => e.classList.remove('hit'), 130); } if (q >= 1) { k++; u = 0; } }
-    const dir = g.hop && g.turn && u > .55 ? -g.d : g.d; rn.style.transform = `translate3d(${px - H * 277 / 360 * (dir > 0 ? .43 : .57)}px,${py - H * .962}px,0) scaleX(${dir})`;
+    const dir = g.hop && g.turn && u > .55 ? -g.d : g.d; rn.style.transform = `translate3d(${px - W * (dir > 0 ? +rD.cx : 1 - rD.cx)}px,${py - H * rD.ft}px,0) scaleX(${dir})`;
     if (k >= legs.length) { k = 0; u = 0; rest = 2.6; }
   };
-  const go = () => { plan(); if (calm) { L.forEach(e => e.classList.add('lit')); const r = rows[0]; set(0); rn.style.transform = `translate3d(${r.a}px,${r.y - H * .962}px,0)`; } };
+  const go = () => { plan(); if (calm) { L.forEach(e => e.classList.add('lit')); const r = rows[0]; set(0); rn.style.transform = `translate3d(${r.a}px,${r.y - H * rD.ft}px,0)`; } };
   rn.style.transform = 'translate3d(-60vw,0,0)';
   new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !laneOn) { laneOn = true; go(); if (!calm) requestAnimationFrame(tick); } else if (!on) laneOn = false; }, { threshold: .15 }).observe(lane);
   addEventListener('resize', () => { if (laneOn) { reset(); go(); } }); document.fonts?.ready.then(() => laneOn && go());
