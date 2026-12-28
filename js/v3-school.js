@@ -25,13 +25,14 @@ const mb = $('.mb'), menu = $('.menu');
 const setMenu = o => { mb.setAttribute('aria-expanded', o); menu.classList.toggle('open', o); menu.inert = !o; R.style.overflow = o ? 'hidden' : ''; if (o) $('a', menu).focus({ preventScroll: true }); };
 mb.onclick = () => setMenu(mb.getAttribute('aria-expanded') !== 'true');
 menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
+$$('.mt').forEach(b => b.onclick = () => { const o = b.getAttribute('aria-expanded') !== 'true'; $$('.mt').forEach(x => x.setAttribute('aria-expanded', x === b && o)); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); mb.focus(); } });
 
 /* ---- things that move with the page: data-m="x:-120,80;y:40,-40;r:-4,4" ---- */
 const small = matchMedia('(max-width:900px)'), unit = v => /vw$/.test(v) ? parseFloat(v) * innerWidth / 100 : parseFloat(v);
 let movers = [], vh = innerHeight, vw = innerWidth;
 const topOf = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
-const readMovers = () => { vh = innerHeight; vw = innerWidth; movers = $$('[data-m]').map(el => { const m = {}; el.dataset.m.split(';').forEach(p => { const [k, v] = p.split(':'); const [a, b] = v.split(','); m[k] = [unit(a), unit(b ?? a)]; }); if (small.matches && m.y) m.y = m.y.map(v => v * .4); return { el, m, top: topOf(el), h: el.offsetHeight }; }); };
+const readMovers = () => { vh = innerHeight; vw = innerWidth; movers = small.matches ? [] : $$('[data-m]').map(el => { const m = {}; el.dataset.m.split(';').forEach(p => { const [k, v] = p.split(':'); const [a, b] = v.split(','); m[k] = [unit(a), unit(b ?? a)]; }); return { el, m, top: topOf(el), h: el.offsetHeight }; }); };
 
 /* ---- hero: the little underline grows into the next colour ---- */
 const hero = $('[data-hero]'), band = hero && $('.band', hero), bp = band && $$('path', band), hy = hero && $('.hero-y', hero), cue = hero && $('.cue', hero);
@@ -54,7 +55,7 @@ function flyIn() {
     const q = clamp((now - t0) / D), e = ease(q), sr = s.getBoundingClientRect(), pt = tp.getPointAtLength(e * L), ar = $('.ol', A).getBoundingClientRect();
     const ex = ar.right - sr.left - jh.clientWidth * .1, ey = ar.top - sr.top + ar.height * .16 - jh.clientHeight * .55, px = pt.x / 1000 * vw - jh.clientWidth / 2, py = pt.y / 500 * vh - jh.clientHeight / 2, k = ease(clamp((q - .72) / .28)), bob = calm ? 0 : Math.sin(now / 420) * 7;
     jh.style.transform = `translate(${mix(px, ex, k)}px,${mix(py, ey, k) + bob}px) rotate(${calm ? 0 : Math.sin(now / 600) * 6}deg)`;
-    if (scrollY < vh * 1.3 && !(calm && q >= 1)) requestAnimationFrame(step); else jh.idle = () => { jh.idle = null; requestAnimationFrame(step); };
+    if (small.matches && q >= 1) { jh.classList.add('bob'); return; } if (scrollY < vh * 1.3 && !(calm && q >= 1)) requestAnimationFrame(step); else jh.idle = () => { jh.idle = null; requestAnimationFrame(step); };
   }; requestAnimationFrame(step);
 }
 
@@ -101,14 +102,15 @@ let last = -1, tick = 0, dirty = true, tPrev = 0, wBusy = false;
 function frame(now) {
   const y = scrollY, moved = y !== last || dirty, dt = Math.min(.05, (now - tPrev) / 1000 || 0); tPrev = now;
   if (hero && y < hero.offsetHeight) {
-    if (moved || (!calm && now - tick > 130)) { if (now - tick > 130) tick = now; const p = clamp(y / (hero.offsetHeight - vh || 1)); drawBand(calm ? 0 : p, calm ? 0 : Math.floor(now / 130) * .035 + y * .0012); cue.style.opacity = clamp(1 - p * 6); }
+    if (moved || (!calm && !small.matches && now - tick > 130)) { if (now - tick > 130) tick = now; const p = clamp(y / (hero.offsetHeight - vh || 1)); drawBand(calm ? 0 : p, calm ? 0 : (small.matches ? 0 : Math.floor(now / 130) * .035) + y * .0012); cue.style.opacity = clamp(1 - p * 6); }
     jh?.idle && y < vh * 1.2 && jh.idle();
   }
   if (moved && !calm) {
     for (const o of movers) { const p = (y + vh - o.top) / (vh + o.h); if (p < -.25 || p > 1.25) continue; const q = clamp(p), g = o.m; o.el.style.transform = `translate3d(${g.x ? mix(...g.x, q).toFixed(1) : 0}px,${g.y ? mix(...g.y, q).toFixed(1) : 0}px,0)` + (g.r ? ` rotate(${mix(...g.r, q).toFixed(2)}deg)` : ''); }
   }
   if (why && (moved || wBusy)) {
-    const p = run ? clamp((y - whyTop) / run) : clamp((y + vh - whyTop - why.offsetHeight + gH) / vh);
+    const sw = !run && track.scrollWidth - track.clientWidth, p = run ? clamp((y - whyTop) / run) : sw > 0 ? clamp(track.scrollLeft / sw) : 0;
+    if (sw > 0) why.dataset.now = pns[clamp(Math.round(p * (pns.length - 1)), 0, pns.length - 1)].dataset.tone;
     if (run && moved) { track.style.transform = `translate3d(${-p * run}px,0,0)`; why.dataset.now = pns[clamp(Math.floor((p * run + vw / 2) / vw), 0, pns.length - 1)].dataset.tone; }
     if (y + vh > whyTop - 200 && y < whyTop + why.offsetHeight + 200) wBusy = stepWalk(p, dt); else { wP = null; wBusy = false; }
   }
@@ -116,8 +118,12 @@ function frame(now) {
 }
 function size() { vh = innerHeight; vw = innerWidth; if (hero) { band.setAttribute('viewBox', `0 0 ${vw} ${$('.hero-s').offsetHeight}`); const s = $('.hero-s').getBoundingClientRect(), r = hy.getBoundingClientRect(); lineY = r.top - s.top + 14; } sizeWhy(); readMovers(); dirty = true; }
 /* on phones the sticker steps aside while reading down, and comes back on the way up */
-const join = $('.join'); let jy = scrollY; addEventListener('scroll', () => { const d = scrollY - jy; if (Math.abs(d) > 12) { join?.classList.toggle('away', d > 0 && scrollY > 200); jy = scrollY; } }, { passive: true });
+const join = $('.join'); let jy = scrollY; addEventListener('scroll', () => { const d = scrollY - jy; if (Math.abs(d) > 12) { join?.classList.toggle('away', d > 0 && scrollY > 200); mb.classList.toggle('away', small.matches && d > 0 && scrollY > 260 && !menu.classList.contains('open')); jy = scrollY; } }, { passive: true });
 if (join) new IntersectionObserver(es => join.classList.toggle('gone', es[0].isIntersecting), { rootMargin: '0px 0px -40px 0px' }).observe($('.nxb'));
+/* rows you swipe on a phone: dots show where you are */
+const dots = (row, items, host) => { if (!row || !items.length) return; const b = document.createElement('div'); b.className = 'dots'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i></i>'.repeat(items.length); host ? host.append(b) : row.after(b); let on = -1; const put = () => { const m = row.scrollWidth - row.clientWidth, i = m > 0 ? Math.round(row.scrollLeft / m * (items.length - 1)) : 0; if (i !== on) { b.children[on]?.classList.remove('on'); b.children[on = i].classList.add('on'); } }; row.addEventListener('scroll', put, { passive: true }); put(); };
+if (why) { dots(track, pns, $('.why-h', why)); track.addEventListener('scroll', () => dirty = true, { passive: true }); }
+$$('[data-swipe]').forEach(r => dots(r, [...r.children]));
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 120); }); addEventListener('load', size); document.fonts?.ready.then(size); size();
 new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(size, 150); }).observe(document.body);
 requestAnimationFrame(frame); flyIn();

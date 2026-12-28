@@ -2963,7 +2963,7 @@ body.is-light-hero .nav:not(.is-scrolled){background:#192559 url(/assets/v2/gen/
 /* standalone page: top logo, gallery, footer */
 html{scrollbar-width:thin!important;scrollbar-color:#192559 #F4EBE2;scroll-behavior:smooth}
 html::-webkit-scrollbar{display:block!important;width:10px}html::-webkit-scrollbar-thumb{background:#192559;border-radius:6px}
-.ad-top{position:absolute;top:clamp(1.2rem,2.4vw,2rem);left:0;right:0;z-index:2}.ad-top img{width:clamp(8.6rem,13vw,12rem);height:auto}
+.ad-top{position:absolute;top:clamp(1.2rem,2.4vw,2rem);left:0;right:0;z-index:2}.ad-top img{width:clamp(3.6rem,5vw,4.8rem);height:auto}
 .rg .btn{font-size:.92rem;letter-spacing:.06em}.path svg{width:1.75rem;height:1.75rem;stroke-width:1.6;overflow:visible}.cls svg{width:2.5rem;height:2.5rem;stroke-width:1.5;overflow:visible}.fee svg{width:2.3rem;height:2.3rem;stroke-width:1.5}
 .dt{opacity:.75}.path .now .dt,.cls label:has(input:checked) .dt{animation:adm-pop .7s .35s var(--ease) both}@keyframes adm-pop{from{opacity:0}}
 @media (hover:hover){.cls label:hover .hd{animation:hd-draw .9s var(--ease) both}}
