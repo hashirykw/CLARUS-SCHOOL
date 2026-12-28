@@ -181,3 +181,10 @@ Main page photos (`classroom-sun`, `books-light`, `junior-room`, `hallway`, `pen
 
 ### To confirm with the school
 Drafted wording that is not in the school's brief: the class placement guide, the fee questions, the shape of the day, department duties, the teacher training cycle, Clarus Cares steps, house points, the careers process and the Nursery to Class 2 year summaries. Still missing: phone, WhatsApp, email, address and hours (`js/school.js`), leadership names, fee schedule, prospectus, calendar dates.
+
+## Admissions 2027–28 page (`/admissions-2027-28`)
+
+- Built in the V2 design by `python3 src/v2/admissions_2027.py` (text, classes, questions and SEO tags are all in that file). Styles: `css/v2-admissions.css`. Form: `js/admissions.js`.
+- **Where registrations go:** set `SAVE` at the top of `js/admissions.js` (Supabase URL + publishable key, after running `supabase/admissions.sql` in the school's own project), or fill in `whatsapp` in `js/school.js`. With neither, parents are told the form was not sent.
+- The page asks Google to index it from 1 January 2027 (Pakistan time); before that it carries `noindex`. The rest of the site stays `noindex`.
+- Pictures: `assets/v2/pg/adm-*.webp` (each has an `-m` version for phones). Children pictures are AI-made; `adm-room` is the ground-floor design concept.
