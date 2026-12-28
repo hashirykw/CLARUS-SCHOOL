@@ -21,6 +21,19 @@ if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
   $$('.ph,.clr-a,.vl-a').forEach(e => { let b; e.addEventListener('pointerenter', () => b = e.getBoundingClientRect()); e.addEventListener('pointermove', v => { if (!b) return; e.style.setProperty('--tx', ((.5 - (v.clientY - b.top) / b.height) * 13).toFixed(1) + 'deg'); e.style.setProperty('--ty', (((v.clientX - b.left) / b.width - .5) * 15).toFixed(1) + 'deg'); }); e.addEventListener('pointerleave', () => { e.style.removeProperty('--tx'); e.style.removeProperty('--ty'); b = null; }); });
   $$('.hero-s,.tp').forEach(e => e.addEventListener('pointermove', v => { e.style.setProperty('--mx', (v.clientX / innerWidth - .5).toFixed(3)); e.style.setProperty('--my', (v.clientY / innerHeight - .5).toFixed(3)); }));
 }
+/* buttons: colour floods out from where you touch, they lean towards the pointer, and a press throws crayon sparks */
+{
+  const at = (b, e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); b.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); return r; };
+  const own = e => { const b = e.target.closest?.('.btn,.nxb'); return b && (b.matches('.nxb') ? $('.btn', b) : b.closest('.nxb') ? null : b); };
+  document.addEventListener('pointerover', e => { const b = own(e); if (!b || e.pointerType === 'touch' || b.contains(e.relatedTarget)) return; at(b, e); });
+  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) document.addEventListener('pointermove', e => { const b = e.target.closest?.('.btn'), o = document.querySelector('.btn.pull'); if (o && o !== b) { o.style.setProperty('--dx', '0px'); o.style.setProperty('--dy', '0px'); setTimeout(() => o.matches(':hover') || o.classList.remove('pull'), 260); } if (!b || b.disabled) return; const w = b.offsetWidth, h = b.offsetHeight, r = b.getBoundingClientRect(); b.classList.add('pull'); b.style.setProperty('--dx', (clamp((e.clientX - r.left - r.width / 2) / w, -.5, .5) * 14).toFixed(1) + 'px'); b.style.setProperty('--dy', (clamp((e.clientY - r.top - r.height / 2) / h, -.5, .5) * 9).toFixed(1) + 'px'); }, { passive: true });
+  document.addEventListener('pointerdown', e => {
+    const b = own(e) || e.target.closest?.('.nxb')?.querySelector('.btn'); if (!b || b.disabled || e.button) return; at(b, e); b.classList.add('zap'); setTimeout(() => b.classList.remove('zap'), 620); if (calm) return;
+    const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); document.body.append(box);
+    for (let i = 0; i < 9; i++) { const k = document.createElement('i'), a = i * 40 + Math.random() * 22, d = 62 + Math.random() * 46, m = `translate(${e.clientX}px,${e.clientY}px) rotate(${a}deg)`; k.className = 'spk'; box.append(k); k.animate([{ transform: m + ' translateY(-16px) scale(.4)', opacity: 1 }, { transform: m + ` translateY(${-d}px) scale(1)`, opacity: 1, offset: .55 }, { transform: m + ` translateY(${-d * 1.25}px) scale(.1)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.12,.8,.3,1)', fill: 'both' }); }
+    setTimeout(() => box.remove(), 560);
+  });
+}
 /* tap a child and they jump */
 document.addEventListener('click', e => { const k = e.target.closest('.kid'); if (!k || calm) return; const i = $('img', k); i.getAnimations().forEach(a => a.id === 'hop' && a.cancel()); i.animate([{ transform: 'none' }, { transform: 'scale(1.05,.93)', offset: .16 }, { transform: 'translateY(-15%) scale(.97,1.04) rotate(-3deg)', offset: .46 }, { transform: 'scale(1.04,.95)', offset: .78 }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.3,1)', id: 'hop' }); });
 
