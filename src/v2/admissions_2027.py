@@ -2,13 +2,16 @@
 import json, re, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from parts import *
-V = '10'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admissions-2027-28'
+V = '11'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admissions-2027-28'
 defs = re.search(r'<svg width="0" height="0".*?</defs></svg>', (ROOT / 'v2/index.html').read_text(), re.S)[0]
 T = 'Admissions Open 2027–28 | The Clarus School, North Karachi'
 D = 'Register at The Clarus School, North Karachi. Admissions open 1 January 2027 for Playgroup, Nursery, Kindergarten, Grade 1 and Grade 2, session 2027–28.'
+# What WhatsApp, Facebook, iMessage and the rest show when the link is shared
+OT = 'Admissions Open 2027–28 | The Clarus School'; OD = 'Register your child online. Playgroup to Grade 2, North Karachi.'
+OI = U + '/assets/v2/og/admissions-2027-share.jpg'; OA = 'Admissions open 2027–28 at The Clarus School, with two pupils in uniform'
 LD = {'@context': 'https://schema.org', '@graph': [
- {'@type': ['School', 'Preschool'], '@id': U + '/#school', 'name': 'The Clarus School', 'slogan': 'Ignite. Illuminate. Inspire.', 'url': U + '/', 'logo': U + '/assets/icon-512.png', 'image': U + '/assets/v2/og/admissions-2027.jpg', 'address': {'@type': 'PostalAddress', 'streetAddress': 'Sector 11-B, North Karachi', 'addressLocality': 'Karachi', 'addressRegion': 'Sindh', 'addressCountry': 'PK'}, 'areaServed': ['North Karachi', 'Karachi']},
- {'@type': 'WebPage', '@id': PG, 'url': PG, 'name': T, 'description': D, 'inLanguage': 'en', 'about': {'@id': U + '/#school'}, 'primaryImageOfPage': U + '/assets/v2/og/admissions-2027.jpg', 'potentialAction': {'@type': 'RegisterAction', 'name': 'Register for admission 2027–28', 'target': PG + '#register'}}]}
+ {'@type': ['School', 'Preschool'], '@id': U + '/#school', 'name': 'The Clarus School', 'slogan': 'Ignite. Illuminate. Inspire.', 'url': U + '/', 'logo': U + '/assets/v2/brand/icon-512.png', 'image': [U + '/assets/v2/og/admissions-2027-share.jpg', U + '/assets/v2/og/admissions-2027-square.jpg'], 'address': {'@type': 'PostalAddress', 'streetAddress': 'Sector 11-B, North Karachi', 'addressLocality': 'Karachi', 'addressRegion': 'Sindh', 'addressCountry': 'PK'}, 'areaServed': ['North Karachi', 'Karachi']},
+ {'@type': 'WebPage', '@id': PG, 'url': PG, 'name': T, 'description': D, 'inLanguage': 'en', 'about': {'@id': U + '/#school'}, 'primaryImageOfPage': {'@type': 'ImageObject', 'url': U + '/assets/v2/og/admissions-2027-share.jpg', 'width': 1200, 'height': 630}, 'potentialAction': {'@type': 'RegisterAction', 'name': 'Register for admission 2027–28', 'target': PG + '#register'}}]}
 # The V2 icon hand: a front face that draws itself on hover (.hd), its depth, and one small detail (.dt)
 I2 = {
  'child': '<path class="hd" pathLength="1" d="M4.500 10.500h16v15h-16z"/><path d="m4.500 10.500 4-3.200h16l-4 3.200M24.500 7.300v15l-4 3.200"/><circle cx="12.500" cy="16" r="2.500"/><path d="M8 23c.3-2.500 2-3.900 4.500-3.900s4.200 1.400 4.500 3.900"/><path class="dt" d="M11 7.300V5.200h7v2.100"/>',
@@ -49,7 +52,7 @@ STEPS = [('Your child', 'child'), ('Class', 'class'), ('Parents', 'family'), ('C
 SC = ['pg:adm-blocks', 'pg:adm-puzzle', 'pg:adm-parents', 'pg:adm-parents', 'pg:adm-puzzle']
 scenes = ''.join(re.sub(r'sizes="[^"]*"', 'sizes="100vw"', pic(n)).replace('<img', f'<img data-s="{",".join(str(i) for i, x in enumerate(SC) if x == n)}"{" class=on" if n == SC[0] else ""}', 1) for n in dict.fromkeys(SC))
 form = f'''<form class="rg" id="form" method="post" novalidate>
-<ol class="path" aria-label="Form steps">{"".join(f'<li><button type="button" aria-label="Step {i + 1}: {n}">{svg(k)}</button></li>' for i, (n, k) in enumerate(STEPS))}</ol>
+<ol class="path" aria-label="Form steps">{"".join(f'<li><button type="button" aria-label="Step {i + 1}: {n}">{svg(k)}</button><span aria-hidden="true">{n.split()[-1].capitalize() if i != 3 else "Contact"}</span></li>' for i, (n, k) in enumerate(STEPS))}</ol>
 <noscript><p class="hint">Please turn on JavaScript in your browser to complete this form.</p></noscript>
 <section class="step on" data-step aria-labelledby="h0"><h2 id="h0" tabindex="-1">Tell us about your child</h2><p class="hint">Step 1 of 5. It takes about three minutes.</p><div class="rg-f">
 {fld('child', 'Child’s full name', 'autocomplete="off" placeholder="As on the birth certificate" maxlength="80" required', w=True)}
@@ -94,10 +97,12 @@ page = f'''<!doctype html>
 <script>document.documentElement.dataset.theme='light'</script>
 <link rel="canonical" href="{PG}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Clarus School"><meta property="og:locale" content="en_PK"><meta property="og:url" content="{PG}">
-<meta property="og:title" content="Admissions open 2027–28 · The Clarus School"><meta property="og:description" content="{D}">
-<meta property="og:image" content="{U}/assets/v2/og/admissions-2027.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Admissions open 2027–28 at The Clarus School, North Karachi">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/v2/brand/apple-touch-icon.png">
+<meta property="og:title" content="{OT}"><meta property="og:description" content="{OD}">
+<!-- One wide picture with everything that matters inside the middle square, so big cards and small square thumbnails both read. -->
+<meta property="og:image" content="{OI}"><meta property="og:image:secure_url" content="{OI}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{OA}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{OT}"><meta name="twitter:description" content="{OD}"><meta name="twitter:image" content="{OI}"><meta name="twitter:image:alt" content="{OA}">
+<link rel="icon" href="/assets/v2/brand/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/assets/v2/brand/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/assets/v2/brand/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Clarus"><meta name="application-name" content="The Clarus School">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="preload" href="/fonts/v2/source-sans-3-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/jud5xim.css" media="print" onload="this.media='all'">

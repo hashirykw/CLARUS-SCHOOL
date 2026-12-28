@@ -163,3 +163,18 @@ html::-webkit-scrollbar{display:block!important;width:10px}html::-webkit-scrollb
   .rg-s,.rg-w{display:block;padding:0;background:none}.rg{display:block;min-height:0;padding:0;background:none;box-shadow:none;color:#111;backdrop-filter:none}
   .end-s p,.sum dt,.end-s .ref{color:#333}.print{display:block!important}.sum>div{border-color:#bbb}
 }
+
+/* readable buttons, named steps, clean outline letters */
+.ad-hero .btn-lg{font-size:.8rem;letter-spacing:.07em}
+.ad-hero .ph-scr{font-size:clamp(2.7rem,3.6vw,3.4rem);margin-bottom:.35rem}
+.path{margin-bottom:3.1rem}
+.path li>span{position:absolute;top:calc(100% + .45rem);left:1.45rem;translate:-50% 0;font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap;color:rgb(255 255 255 / .72);transition:color .4s var(--ease)}
+.path .now>span{color:#F0B360}.path .done>span{color:#fff}
+.gal .hollow{color:var(--bg);-webkit-text-stroke-width:3px;paint-order:stroke fill}
+.gal{padding-bottom:clamp(2.6rem,4vw,3.6rem)}
+@media (max-width:760px){
+  .ad-hero .ph-btns .btn-lg{font-size:.84rem;letter-spacing:.05em}
+  .fan{padding-bottom:3.6rem}
+  .gal{padding-bottom:1rem}
+}
+@media (max-width:560px){.path li>span{font-size:.75rem}.rg-n #nextb{flex:1 1 auto;justify-content:space-between}.gal .hollow{-webkit-text-stroke-width:2.2px}}
