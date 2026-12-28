@@ -57,7 +57,7 @@ function paint() {
   dots.forEach((l, i) => { l.className = i < cur ? 'done' : i === cur ? 'now' : ''; const b = $('button', l); b.disabled = i > far; i === cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
   back.hidden = cur === 0;
   $('span', next).textContent = cur === steps.length - 1 ? 'Send registration' : 'Continue';
-  form.querySelector('.path').style.setProperty('--p', (cur + .5) / steps.length);
+  form.querySelector('.path').style.setProperty('--p', (cur + .72) / steps.length);
 }
 async function swap(from, to, dir) {
   if (!calm) await from.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-28 * dir}px)` }], { duration: 190, easing: 'cubic-bezier(.55,0,1,.45)' }).finished.catch(() => {});
@@ -135,7 +135,6 @@ function finish(title, text, ref) {
 }
 function again() { ['child', 'dd', 'mm', 'yy', 'gender', 'school', 'class', 'note'].forEach(f => { const el = E(f); el instanceof RadioNodeList ? $$(`[name=${f}]`).forEach(x => x.checked = false) : el.value = ''; }); $('#agree').checked = false; touched.clear(); far = cur = 0; $('#nav').style.display = $('.path').style.display = ''; paint(); swap($('#end'), steps[0], -1); }
 const wanted = new URLSearchParams(location.search).get('class'); if (wanted) { const r = $$('[name=class]', form).find(x => x.value === wanted); if (r) { r.checked = true; save(); } }
-$$('.dob select', form).forEach(s => { const w = document.createElement('span'); w.className = 'sw'; s.before(w); w.append(s); window.pencilBox?.(w); });
-form.addEventListener('focusin', e => { const b = e.target.closest('.in'); if (b && !b.querySelector('.pb')) window.pencilBox?.(b); });
+$$('.dob select', form).forEach(s => { const w = document.createElement('span'); w.className = 'sw'; s.before(w); w.append(s); });
 paint();
 })();

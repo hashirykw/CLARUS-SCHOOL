@@ -1,8 +1,8 @@
 """Builds the V3 "crayon box" site: python3 src/v3/build.py -> v3/*.html + css/v3-shapes.css"""
 import re, os, sys, html, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
-from shapes import *; from art import *
-V='2'; SITE='https://www.theclarusschool.org.pk'
+from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
+V='3'; SITE='https://www.theclarusschool.org.pk'
 KID=dict(build=(584,720),draw=(620,720),fly=(596,720),look=(426,720),paint=(511,720),reach=(407,720),read=(760,626),water=(487,720),wave=(395,720))
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911)}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -60,11 +60,14 @@ def chrome(path,dark=True):
 <nav class="menu" id="menu" aria-label="Main" inert><div class="menu-p"><ul>{items}</ul><a class="menu-c" href="/v3/admissions">{ph("blocks","",2,-2,ar="16/10")}<b class="cut-t">Admissions open<br>1 January 2027</b><span>Playgroup to Grade 2</span></a></div></nav>
 <a class="join" href="/v3/admissions"{" hidden" if path=="/admissions" else ""}><svg viewBox="0 0 200 200" aria-hidden="true"><path class="a" d="{splat(2)}"/><path class="b" d="{splat(9)}"/></svg><b>Join<br>Clarus</b></a>
 '''
-NX=re.search(r'<a class="nx".*?</a>',open('admission-form.html').read(),re.S)[0]
+NXG=re.search(r'<a class="nx".*?<g [^>]*>(.*?)</g>',open('admission-form.html').read(),re.S)[1]
+NXL=f'<svg class="nxl" viewBox="0 0 631 1011" aria-hidden="true" shape-rendering="crispEdges"><g fill="currentColor">{NXG}</g></svg>'
 def foot(js=''):
-    links=''.join(f'<li><a href="{u}">{t}</a></li>' for t,u in MENU)
-    return f'''<footer class="ft bg-navy">{edge_(52,"c-navy")}{kid("read","ft-kid")}<div class="w ft-g"><img class="ft-logo" src="/assets/v2/brand/logo-dark.svg?v=9" width="1720" height="920" alt="The Clarus School. Ignite. Illuminate. Inspire." loading="lazy"><div><h2 class="cut-t">Come and find us</h2><p>The Clarus School<br>Sector 11-B, North Karachi<br>Karachi, Pakistan</p><p>Admissions for 2027–28 open on<br>1 January 2027.</p></div><div><h2 class="cut-t">Look around</h2><ul class="ft-l">{links}</ul></div></div>
-<div class="ft-b">{edge_(61,"c-deep")}<div class="w"><p>© The Clarus School</p><a href="/privacy">Privacy</a>{NX}</div></div></footer>
+    col=lambda a:''.join(f'<li><a href="{u}">{t}</a></li>' for t,u in a)
+    return f'''<footer class="ft bg-navy">{edge_(52,"c-navy")}{kid("read","ft-kid")}<div class="w ft-g"><div class="ft-1"><img class="ft-logo" src="/assets/v2/brand/logo-dark.svg?v=9" width="1720" height="920" alt="The Clarus School. Ignite. Illuminate. Inspire." loading="lazy"></div>
+<div class="ft-2"><h2 class="cut-t">Come and find us</h2><ul class="ft-a"><li>{icon("school")}<p><b>The Clarus School</b><br>Sector 11-B, North Karachi, Karachi</p></li><li>{icon("bell")}<p><b>Admissions 2027–28</b><br>Open on 1 January 2027</p></li></ul><p class="btns"><a class="btn b-line" href="/v3/find-us"><span>See the map</span></a></p></div>
+<div class="ft-3"><h2 class="cut-t">Look around</h2><div class="ft-l"><ul>{col(MENU[:4])}</ul><ul>{col(MENU[4:])}<li><a href="/privacy">Privacy</a></li></ul></div></div></div><p class="ft-c w">© The Clarus School. Ignite. Illuminate. Inspire.</p>
+<a class="nxb" href="https://nexlyr.solutions" target="_blank" rel="noopener" aria-label="Designed and built by Nexlyr Solutions, opens in a new tab">{edge_(61,"c-amber")}<span class="nxb-i w">{NXL}<span class="nxb-t">Designed and built by <b>Nexlyr Solutions</b></span><span class="btn b-navy b-in"><span>Connect</span>{d("next")}</span></span></a></footer>
 <div class="wipe" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="none"><path pathLength="1" d="M-60 90C300 10 760-40 1080 60 700 90 260 130-80 240 320 190 760 150 1080 210 700 260 240 320-80 400 340 350 780 310 1080 370 720 430 260 480-80 560 360 520 800 480 1080 540"/></svg></div>
 <script src="/js/school.js?v=9" defer></script><script src="/js/v3-school.js?v={V}" defer></script>{js}
 </body>
@@ -82,7 +85,7 @@ VAL=[('Curiosity','The spark to discover','We encourage children to question, ex
 ('Compassion','The heart to care','We nurture kindness, empathy, respect, inclusion and responsibility towards others.','water','sand'),
 ('Excellence','The commitment to grow','We encourage steady improvement, perseverance and the pursuit of one’s personal best.','build','sage')]
 WAY=[('Spark','Ignite curiosity','We spark a child’s interest and encourage every question.','star'),('Discover','Explore knowledge','Children explore, investigate and build real understanding.','rocket'),('Illuminate','Create clarity','Clear thinking, meaningful learning and informed choices.','sun'),('Shine','Unlock possibilities','The confidence to spot opportunities and discover their potential.','crown')]
-MOD=[('Robotics','robot','amber'),('Life skills','hands','sage'),('Music','drum','mist'),('Sports','ball','sand'),('Art &amp; craft','brush','mist'),('DEAR Time','book','amber')]
+MOD=[('Robotics','robot','amber-l'),('Life skills','hands','mist-l'),('Music','drum','sage-l'),('Sports','ball','amber'),('Art &amp; craft','palette','ivory'),('DEAR Time','book','mist')]
 HOUSE=[('Luma','Light','Creativity and inspiration','#7FAF86'),('Nova','New star','Courage and new beginnings','#D9685E'),('Sophia','Wisdom','Knowledge and clarity','#6F9FD8'),('Solar','Sun','Energy and leadership','#F2BE4A')]
 CLS=[('Playgroup','Early Years 1','amber','fly','First days, first friends. Songs, stories, sand, paint and plenty of play, with time to settle in gently.',['Play and songs','Settling in','Sharing and turns']),
 ('Nursery','Early Years 2','mist','build','Settling in, first friendships, listening and speaking, sorting and counting, and the first letter sounds.',['Jolly Phonics','Sorting and counting','Story time']),
@@ -92,7 +95,7 @@ CLS=[('Playgroup','Early Years 1','amber','fly','First days, first friends. Song
 GAL=[('drawing-together','Drawing together',0),('reading-circle','The reading circle',1),('family-drawing','Her whole world',0),('blocks','Learning by building',0),('library-wall','The curved library wall',1),('show-and-tell','Show and tell',0),('little-theatre','The little theatre',1),('puzzle','Solving it together',0),('play-room','Playgroup room',1),('magnifier','Curious from day one',0),('classroom','Primary classroom',1),('story','Story time at home',0),('story-corner','The story corner',1),('at-the-table','Busy with crayons',0)]
 NOTE='Room pictures are design concepts. The campus is being built now.'
 def badges(): 
-    ic=''.join(f'<li style="--c:var(--{c});--i:{i}">{d(ic)}<b>{n}</b></li>' for i,(n,ic,c) in enumerate(MOD)); return f'<ul class="badges">{ic}</ul>'
+    ic=''.join(f'<li style="--c:var(--{c});--i:{i}">{icon(ic)}<b>{n}</b></li>' for i,(n,ic,c) in enumerate(MOD)); return f'<ul class="badges">{ic}</ul>'
 def houses(): return '<ul class="houses">'+''.join(f'<li>{jug("",g)}<b class="cut-t">{n}</b><span>{m}</span></li>' for n,m,_,g in HOUSE)+'</ul>'
 def scrapbook(items,cls=''):
     li=''
@@ -100,11 +103,11 @@ def scrapbook(items,cls=''):
         w,h_=PH[n]; li+=f'<li style="--w:{w/h_:.3f};--r:{[-2.4,1.8,-1.2,2.6,-2,1.2][i%6]}deg;--y:{[0,22,-6,14,4,-10][i%6]}px"><button type="button" data-full="/assets/v3/photo/{n}.webp?v={V}" aria-label="Open picture: {c}">{ph(n,c,i%6+1,0)}<i class="tape t{i%3}" aria-hidden="true"></i></button><p>{c}{"<small>Design concept</small>" if con else ""}</p></li>'
     return f'<div class="scrap {cls}"><ul class="scrap-t" tabindex="0" aria-label="Pictures">{li}</ul><div class="scrap-n"><button type="button" class="ar ar-p" aria-label="Earlier pictures">{d("next")}</button><button type="button" class="ar ar-n" aria-label="More pictures">{d("next")}</button></div></div>'
 LBX=f'<dialog class="lb" aria-label="Picture"><div class="lb-i"></div><p></p><button type="button" class="ar lb-x" aria-label="Close">{d("close")}</button><button type="button" class="ar lb-p" aria-label="Previous picture">{d("next")}</button><button type="button" class="ar lb-n" aria-label="Next picture">{d("next")}</button></dialog>'
-def crayon(name,sub,color,i): return f'<button type="button" role="tab" id="c{i}" aria-controls="cp{i}" aria-selected="{"true" if i==0 else "false"}" tabindex="{0 if i==0 else -1}" class="cray" style="--c:var(--{color})"><svg viewBox="0 0 90 420" preserveAspectRatio="none" aria-hidden="true"><path class="tip" d="M22 74C28 44 34 20 40 9c3-4 8-4 11 0 6 13 12 36 18 65Z"/><path class="bod" d="M8 76c24-5 50-5 75 0l2 344H6Z"/><path class="bnd" d="M8 98c24-5 50-5 75 0l.3 12c-25-5-51-5-75.300 0ZM8 122c24-5 50-5 75 0v6c-25-5-51-5-75 0Z"/></svg><b>{name}</b></button>'
+def crayon(name,sub,color,i): return f'<button type="button" role="tab" id="c{i}" aria-controls="cp{i}" aria-selected="{"true" if i==0 else "false"}" tabindex="{0 if i==0 else -1}" class="cray c-{color}"><img src="/assets/v3/pad/crayon-{color}.webp?v={V}" width="184" height="1200" alt="" loading="lazy" decoding="async"><b>{sub}</b></button>'
 def crayons():
     tabs=''.join(crayon(n,s,c,i) for i,(n,s,c,*_) in enumerate(CLS))
-    pan=''.join(f'<article class="cpan" role="tabpanel" id="cp{i}" aria-labelledby="c{i}" style="--c:var(--{c})"{"" if i==0 else " hidden"}><div class="cpan-t"><p class="cpan-s">{s}</p>{h(n,"","h3",i+2)}<p>{t}</p><ul class="tags">{"".join(f"<li>{x}</li>" for x in tg)}</ul>{btn("Apply for "+n,"/v3/admissions?class="+urllib.parse.quote(s),"b-navy")}</div>{kid(k)}</article>' for i,(n,s,c,k,t,tg) in enumerate(CLS))
-    return f'<div class="box w"><div class="cpans">{pan}</div><div class="crays" role="tablist" aria-label="Our classes">{tabs}<svg class="box-f" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M4 30C120 18 260 26 330 30c30 60 310 62 340 0 90-6 220-8 326 0l-8 140H12Z"/><path class="b" d="M30 74c130-8 230-6 310-2M660 72c90-6 200-6 312 2"/></svg><span class="box-l cut-t" aria-hidden="true">Clarus crayons</span></div></div>'
+    pan=''.join(f'<article class="cpan" role="tabpanel" id="cp{i}" aria-labelledby="c{i}" style="--c:var(--{c})"{"" if i==0 else " hidden"}><div class="cpan-t">{h(s,"","h3",i+2)}<p class="cpan-s">{n}</p><p>{t}</p><ul class="tags">{"".join(f"<li>{x}</li>" for x in tg)}</ul>{btn("Apply for "+s,"/v3/admissions?class="+urllib.parse.quote(s),"b-navy")}</div>{kid(k)}</article>' for i,(n,s,c,k,t,tg) in enumerate(CLS))
+    return f'<div class="box w"><div class="cpans">{pan}</div><div class="crays" role="tablist" aria-label="Our classes"><span class="box-b" aria-hidden="true"></span>{tabs}<span class="box-f" aria-hidden="true"><b>Clarus crayons</b></span></div></div>'
 HILL=f'<svg class="hill" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"><path d="{hill(4)}"/></svg>'
 SCHOOL='<svg class="bld" viewBox="0 0 240 170" aria-hidden="true"><path class="f" d="M14 164V74l46-2V40l62-32 60 32v32l46 2v90Z"/><path d="M14 164V74l46-2M60 164V40l62-32 60 32v124M182 72l46 2v90M4 165c80-3 154-3 232 0M50 44 122 5l72 40M104 164v-38c2-14 34-14 36 0v38M122 114v50M76 66h22v24H76ZM146 66h22v24h-22ZM24 92h22v26H24ZM196 92h22v26h-22ZM76 108h16v20H76ZM152 108h16v20h-16Z"/><path class="st" d="M122 34c1 8 5 12 12 13-7 1-11 5-12 13-1-8-5-12-12-13 7-1 11-5 12-13Z"/></svg>'
 TREE='<svg class="tr" viewBox="0 0 80 110" aria-hidden="true"><path class="f" d="M40 8c22 0 34 16 30 34 4 18-14 30-30 28-16 2-34-10-30-28C6 24 18 8 40 8Z"/><path d="M40 8c22 0 34 16 30 34 4 18-14 30-30 28-16 2-34-10-30-28C6 24 18 8 40 8ZM40 108V40M40 62l14-12M40 74 24 58"/></svg>'
@@ -112,6 +115,15 @@ TREE='<svg class="tr" viewBox="0 0 80 110" aria-hidden="true"><path class="f" d=
 F=open('admission-form.html').read(); FORM=F[F.find('<form'):F.find('</form>')+7]
 FORM=re.sub(r'<div class="rg-n" id="nav">.*?</button></div>',f'<div class="rg-n" id="nav"><button class="btn b-line" type="button" id="back" hidden><span>Back</span></button><button class="btn b-navy" type="button" id="nextb"><span>Continue</span>{d("next")}</button></div>',FORM,flags=re.S)
 FORM=re.sub(r'<template id="icons">.*?</template>','',FORM,flags=re.S)
-FORM=FORM.replace('</ol>','<li class="lead" aria-hidden="true"><svg viewBox="0 0 90 26"><path class="a" d="M22 4h52v18H22Z"/><path class="b" d="M74 4c12-2 14 2 14 9s-2 10-14 9Z"/><path class="c" d="M22 4 2 13l20 9Z"/><path class="d" d="M9 10 2 13l7 3Z"/></svg></li></ol>',1).replace('<img class="em" src="/assets/v2/brand/mark.svg" alt="" width="104" height="104">',jug('em'))
+STEP=('girl','write','family','phone','mail'); it=iter(STEP)
+FORM=re.sub(r'(<li><button type="button" aria-label="Step \d[^>]*>)<svg.*?</svg>',lambda m:m[1]+icon(next(it)),FORM,flags=re.S)
+FORM=re.sub(r'<span class="in"><svg.*?</svg>','<span class="in">',FORM,flags=re.S)
+gi=iter(('girl','boy')); ci=iter(('blocks','abacus','book','write','rocket'))
+FORM=re.sub(r'(<input type="radio" name="gender"[^>]*>)<svg.*?</svg>',lambda m:m[1]+icon(next(gi)),FORM,flags=re.S)
+FORM=re.sub(r'(<input type="radio" name="class"[^>]*>)<svg.*?</svg>',lambda m:m[1]+icon(next(ci)),FORM,flags=re.S)
+FORM=re.sub(r'<p class="fee"><svg.*?</svg>','<p class="fee">'+icon('phone'),FORM,flags=re.S)
+FORM=FORM.replace('</ol>','<li class="lead" aria-hidden="true"><img src="/assets/v3/pad/pencil.webp" width="420" height="40" alt=""></li></ol>',1).replace('<img class="em" src="/assets/v2/brand/mark.svg" alt="" width="104" height="104">',jug('em'))
+assert FORM.count('<svg')<20, FORM.count('<svg')
+RINGS='<span class="rings" aria-hidden="true"></span>'
 if __name__=='__main__':
-    os.makedirs('v3',exist_ok=True); css_shapes(); import pages3
+    os.makedirs('v3',exist_ok=True); css_shapes(); open('assets/v3/hill.svg','w').write(HILL2.replace('<svg class="hill"','<svg xmlns="http://www.w3.org/2000/svg" width="3600" height="300"').replace(' aria-hidden="true"','')); import pages3
