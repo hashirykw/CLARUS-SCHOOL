@@ -23,7 +23,7 @@ CSS='''*{animation:none!important;transition:none!important}html,body{margin:0;o
 .bg-mist,.bg-sage,.bg-amber,.bg-ivory,.bg-mist-l{color:var(--navy)}.bg-navy,.bg-blue{color:var(--paper)}
 .k,.p,.dc,.lay,.cy,.tab,.bd,.hm,.pd,.og h1,.sb,.hl,.bx,.wk{position:absolute}.k{z-index:4}.k .kid{--kw:100%;width:100%}.dc .ico{width:100%;height:auto}
 .tab{left:455px;top:0;width:290px;height:176px;z-index:3}.tab svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 0 rgb(17 27 69/.18))}.tab path{fill:var(--paper)}.tab img{position:absolute;left:36px;top:19px;width:218px;height:auto}
-.og h1{left:285px;width:630px;top:202px;margin:0;z-index:3;text-align:center;font-size:140px;line-height:.92;letter-spacing:.005em;text-transform:uppercase;overflow-wrap:normal;white-space:nowrap}.og h1.one{top:196px;font-size:104px}.og h1.md{font-size:101px;top:206px;line-height:1}
+.og h1{left:285px;width:630px;top:202px;margin:0;z-index:3;text-align:center;font-size:140px;line-height:.92;letter-spacing:.005em;text-transform:uppercase;overflow-wrap:normal;white-space:nowrap}.og h1.one{top:200px;font-size:96px}.og h1.md{font-size:101px;top:206px;line-height:1}
 .bd{left:0;right:0;bottom:0;height:104px;z-index:5;display:grid;place-items:center}.bd .edge{height:34px}.bd b{font-size:40px;line-height:1;letter-spacing:.005em;translate:0 -4px;white-space:nowrap}
 .hm{left:285px;top:26px;width:630px;display:grid;justify-items:center;z-index:5}.hm img{width:156px;height:auto;margin-bottom:4px}.hm svg{width:624px;height:auto;overflow:visible}.hm text{font-family:var(--font);font-weight:700;text-anchor:middle;fill:var(--paper)}.hm .big text{font-size:322px}
 .cy{width:78px;height:300px;overflow:hidden;z-index:2}.cy img{width:100%;height:auto;display:block}.cy b{position:absolute;left:50%;top:128px;writing-mode:vertical-rl;translate:-50% 0;font-size:23px;letter-spacing:.03em;text-transform:uppercase;color:var(--navy);white-space:nowrap;line-height:1}
@@ -33,4 +33,4 @@ CSS='''*{animation:none!important;transition:none!important}html,body{margin:0;o
 .sb{left:285px;width:630px;top:304px;margin:0;text-align:center;font-size:42px;font-weight:700;z-index:3}
 '''
 JS="const q=new URLSearchParams(location.search);document.getElementById(q.get('p')||'home').classList.add('on');document.documentElement.style.setProperty('--z',q.get('z')||1)"
-open('v3/og-art.html','w').write(head('Share pictures','Working page','/og-art').replace(" media=\"print\" onload=\"this.media='all'\"",'')+f'<style>{CSS}</style><body>{FILTERS}{home}{school}{classes_}{life_}{gal}{adm}{find}<script>{JS}</script></body></html>')
+open('v3/og-art.html','w').write(head('Share pictures','Working page','/').replace(" media=\"print\" onload=\"this.media='all'\"",'')+f'<style>{CSS}</style><body>{FILTERS}{home}{school}{classes_}{life_}{gal}{adm}{find}<script>{JS}</script></body></html>')
