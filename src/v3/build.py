@@ -2,7 +2,7 @@
 import re, os, sys, html, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *
-V='1'; SITE='https://www.theclarusschool.org.pk'
+V='2'; SITE='https://www.theclarusschool.org.pk'
 KID=dict(build=(584,720),draw=(620,720),fly=(596,720),look=(426,720),paint=(511,720),reach=(407,720),read=(760,626),water=(487,720),wave=(395,720))
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911)}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -53,11 +53,11 @@ def head(title,desc,path,img=''):
 </head>
 '''
 def chrome(path,dark=True):
-    items=''.join(f'<li style="--i:{i}"><a href="{u}"{" aria-current=page" if u=="/v3"+path else ""}><span>{t}</span>{d("scrib","",' preserveAspectRatio="none"')}</a></li>' for i,(t,u) in enumerate(MENU))
+    items=''.join(f'<li style="--i:{i}"><a href="{u}"{" aria-current=page" if u=="/v3"+path else ""}><span>{t}</span><svg class="mu" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><use href="#wb{i%5}"/></svg></a></li>' for i,(t,u) in enumerate(MENU))
     return f'''<a class="skip" href="#main">Skip to the page</a>{FILTERS}
 <a class="logo{"" if path=="/" else " logo-p"}" href="/v3/" aria-label="The Clarus School, home"><img src="/assets/v2/brand/logo{"-dark" if path=="/" else ""}.svg?v=9" width="1720" height="920" alt=""></a>
 <button class="mb" type="button" aria-expanded="false" aria-controls="menu"><svg class="mb-p" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="{patch(6)}"/></svg><i aria-hidden="true">{wobl(3)}</i><b><span>Menu</span><span>Close</span></b><i aria-hidden="true">{wobl(4)}</i></button>
-<nav class="menu" id="menu" aria-label="Main" inert><div class="menu-p"><ul>{items}</ul><a class="menu-c" href="/v3/admissions">{ph("blocks","",2,-2,ar="16/10")}<b class="cut-t">Admissions open 1 January 2027</b><span>Playgroup to Grade 2, for 2027–28</span></a></div></nav>
+<nav class="menu" id="menu" aria-label="Main" inert><div class="menu-p"><ul>{items}</ul><a class="menu-c" href="/v3/admissions">{ph("blocks","",2,-2,ar="16/10")}<b class="cut-t">Admissions open<br>1 January 2027</b><span>Playgroup to Grade 2</span></a></div></nav>
 <a class="join" href="/v3/admissions"{" hidden" if path=="/admissions" else ""}><svg viewBox="0 0 200 200" aria-hidden="true"><path class="a" d="{splat(2)}"/><path class="b" d="{splat(9)}"/></svg><b>Join<br>Clarus</b></a>
 '''
 NX=re.search(r'<a class="nx".*?</a>',open('admission-form.html').read(),re.S)[0]
