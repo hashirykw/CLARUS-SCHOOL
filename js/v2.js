@@ -408,7 +408,7 @@ const stack = $('.vo-stack');
 stack.innerHTML = VOICES.map(v => `<article class="vc" aria-label="${v.who}">
   <img src="${pic(v.img)}" alt="" loading="lazy" decoding="async">
   <div class="vc-t"><p class="vc-q">${v.q}</p>
-  <div class="vc-foot"><img src="/assets/clarus-mark.svg?v=2" alt=""><span><b>${v.who}</b><small>${v.src}</small></span></div></div></article>`).join('');
+  <div class="vc-foot"><img src="/assets/clarus-mark.svg?v=3" alt=""><span><b>${v.who}</b><small>${v.src}</small></span></div></div></article>`).join('');
 const vos = $$('.vc', stack), NV = vos.length;
 let oAt = 0, oBusy = false;
 function oPose(instant) {

@@ -218,7 +218,7 @@ html[data-theme="dark"] .steps-pin{background:radial-gradient(60% 50% at 50% 55%
 /* ═════ closing ═════ */
 .close{padding-bottom:clamp(3rem,7vw,5rem)}
 .close-in{display:grid;justify-items:start;gap:1.3rem;padding:clamp(2.4rem,6vw,4.6rem);border-radius:clamp(20px,3vw,30px);background:linear-gradient(135deg,#13254A,#1D5CD0 70%,#2C9BFF);color:#fff;position:relative;overflow:hidden}
-.close-in::after{content:"";position:absolute;right:-6%;top:-30%;width:42%;aspect-ratio:1;background:url(/assets/clarus-mark.svg) center/contain no-repeat;opacity:.1;filter:brightness(0) invert(1);rotate:-12deg}
+.close-in::after{content:"";position:absolute;right:-6%;top:-30%;width:42%;aspect-ratio:1;background:url(/assets/clarus-mark.svg?v=3) center/contain no-repeat;opacity:.1;filter:brightness(0) invert(1);rotate:-12deg}
 .close-in h2{font:700 clamp(2rem,4.6vw,3.8rem)/1 var(--wide);letter-spacing:-.03em;max-width:18ch}
 
 /* footer */
