@@ -2,7 +2,7 @@
 import re, os, sys, html, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='7'; SITE='https://www.theclarusschool.org.pk'
+V='8'; SITE='https://www.theclarusschool.org.pk'
 KID=dict(build=(584,720),draw=(620,720),fly=(596,720),look=(426,720),paint=(511,720),reach=(407,720),read=(760,626),water=(487,720),wave=(395,720))
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911),**{k:(960,768) for k in ('hands-on','parents-talk','staff-room','painting','dear-time','planting','music','robotics')}}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -82,7 +82,7 @@ def chrome(path,dark=True):
         on=here in [x[1] for x in sub]; links=''.join(f'<li><a href="/v3/{v}"{" aria-current=page" if v==here else ""}>{n}</a></li>' for n,v in sub)
         items+=f'<li style="--i:{i}"{" class=on" if on else ""}><div class="mr"><a class="mn" href="/v3/{u}"><span>{t}</span>{mu(i)}</a><button class="mt" type="button" aria-expanded="{"true" if on else "false"}" aria-controls="ms{i}" aria-label="Pages in {t}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20.500c9-1 19-1 28-.500"/><path class="v" d="M20 6c1 9 1 19 .500 28"/></svg></button></div><div class="ms" id="ms{i}"><ul>{links}</ul></div></li>'
     return f'''<a class="skip" href="#main">Skip to the page</a>{FILTERS}
-<a class="logo{"" if path=="/" else " logo-p"}{" logo-i" if path=="/admissions" else ""}" href="/v3/" aria-label="The Clarus School, home">{'<img src="/assets/v2/brand/mark.svg?v=9" width="754" height="582" alt="">' if path=="/admissions" else f'<img src="/assets/v2/brand/logo{"-dark" if path=="/" else ""}.svg?v=9" width="1720" height="920" alt="">'}</a>
+<a class="logo{"" if path=="/" else " logo-p"}{" logo-i" if path=="/admissions" else ""}" href="/v3/" aria-label="The Clarus School, home">{'<img src="/assets/v3/mark-colour.svg?v=8" width="716" height="716" alt="">' if path=="/admissions" else f'<img src="{"/assets/v2/brand/logo-dark.svg?v=9" if path=="/" else "/assets/v3/logo-colour.svg?v=8"}" width="1720" height="920" alt="">'}</a>
 <button class="mb" type="button" aria-expanded="false" aria-controls="menu"><svg class="mb-p" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="{patch(6)}"/></svg><i aria-hidden="true">{wobl(3)}</i><b><span>Menu</span><span>Close</span></b><i aria-hidden="true">{wobl(4)}</i></button>
 <nav class="menu" id="menu" aria-label="Main" inert><div class="menu-p"><ul class="mg">{items}</ul><a class="menu-c" href="/v3/admissions">{ph("blocks","",2,-2,ar="16/10")}<b class="cut-t">Admissions open<br>1 January 2027</b><span>Playgroup to Grade 2</span></a></div></nav>
 <a class="join" href="/v3/admissions"{" hidden" if path=="/admissions" else ""}><svg viewBox="0 0 200 200" aria-hidden="true"><path class="a" d="{splat(2)}"/><path class="b" d="{splat(9)}"/></svg><b>Join<br>Clarus</b></a>
