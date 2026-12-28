@@ -2,7 +2,7 @@
 import re, os, sys, html, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='10'; SITE='https://www.theclarusschool.org.pk'
+V='11'; SITE='https://www.theclarusschool.org.pk'
 KID=dict(build=(584,720),draw=(620,720),fly=(596,720),look=(426,720),paint=(511,720),reach=(407,720),read=(760,626),water=(487,720),wave=(395,720))
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911),**{k:(960,768) for k in ('hands-on','parents-talk','staff-room','painting','dear-time','planting','music','robotics')}}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -28,6 +28,8 @@ def edge_(s,color,flip=False): return f'<svg class="edge{" edge-b" if flip else 
 def wobl(s=1): return f'<span class="wob" aria-hidden="true"><svg viewBox="0 0 800 14" preserveAspectRatio="none"><use href="#wb{s%5}"/></svg></span>'
 def h(t,cls='',tag='h2',s=1,line=True): return f'<{tag} class="cut {cls}">{t}</{tag}>'+(wobl(s) if line else '')
 def btn(t,href,cls='',ic=''): return f'<a class="btn {cls}" href="{href}">{d(ic) if ic else ""}<span>{t}</span></a>'
+MAIL='theclarusschool@gmail.com'
+def mail(cls='b-navy',t='Email us'): return btn(t,'mailto:'+MAIL,cls,'')
 def scr(cls=''): return d('zig','draw '+cls)
 def sec(cls,body,bg,seed=None,id=''): return f'<section class="s {cls} bg-{bg}"'+(f' id="{id}"' if id else '')+f'>{edge_(seed,"c-"+bg) if seed else ""}{body}</section>'
 TT=' | The Clarus School, North Karachi'
@@ -92,8 +94,8 @@ NXL=f'<svg class="nxl" viewBox="0 0 631 1011" aria-hidden="true" shape-rendering
 def foot(js=''):
     maps=''.join(f'<li><h3><a href="/v3/{u}">{t}</a></h3><ul>'+''.join(f'<li><a href="/v3/{v}">{n}</a></li>' for n,v in sub)+'</ul></li>' for t,u,_,sub in GROUPS)
     return f'''<footer class="ft bg-navy">{edge_(52,"c-navy")}{kid("read","ft-kid")}<div class="w ft-g"><div class="ft-1"><img class="ft-logo" src="/assets/v2/brand/logo-dark.svg?v=9" width="1720" height="920" alt="The Clarus School. Ignite. Illuminate. Inspire." loading="lazy"></div>
-<div class="ft-2"><h2 class="cut-t">Come and find us</h2><ul class="ft-a"><li>{icon("pin")}<p><b>Sector 11-B, North Karachi</b><br><a href="/v3/find-us">See the map</a></p></li><li>{icon("cal")}<p><b>Admissions 2027–28</b><br>Open on 1 January 2027</p></li></ul></div>
-<div class="ft-3"><p class="cut-t">Your child’s place starts here</p><p class="btns"><a class="btn b-navy" href="/v3/admissions"><span>Fill in the form</span></a><a class="btn b-line" href="/v3/questions"><span>Ask a question</span></a></p></div></div>
+<div class="ft-2"><h2 class="cut-t">Come and find us</h2><ul class="ft-a"><li>{icon("pin")}<p><b>Sector 11-B, North Karachi</b><br><a href="/v3/find-us">See the map</a></p></li><li>{icon("cal")}<p><b>Admissions 2027–28</b><br>Open on 1 January 2027</p></li><li>{icon("mail")}<p><b>Write to us</b><br><a class="em-a" href="mailto:{MAIL}">{MAIL}</a></p></li></ul></div>
+<div class="ft-3"><p class="cut-t">Your child’s place starts here</p><p class="btns"><a class="btn b-navy" href="/v3/admissions"><span>Fill in the form</span></a>{mail("b-line")}</p></div></div>
 <nav class="w ft-m" aria-label="All pages"><h2 class="cut-t">Look around</h2><ul>{maps}</ul></nav><p class="ft-c w">© The Clarus School. Ignite. Illuminate. Inspire.</p>
 <a class="nxb" href="https://nexlyr.solutions" target="_blank" rel="noopener" aria-label="Designed and built by Nexlyr Solutions, opens in a new tab">{edge_(61,"c-amber")}<span class="nxb-i w">{NXL}<span class="nxb-t">Designed and built by <b>Nexlyr Solutions</b></span><span class="btn b-navy b-in"><span>Connect</span>{d("next")}</span></span></a></footer>
 <div class="wipe" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="none"><path pathLength="1" d="M-60 90C300 10 760-40 1080 60 700 90 260 130-80 240 320 190 760 150 1080 210 700 260 240 320-80 400 340 350 780 310 1080 370 720 430 260 480-80 560 360 520 800 480 1080 540"/></svg></div>
