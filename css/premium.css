@@ -349,13 +349,13 @@ html[data-theme="dark"] :is(.logo-tile,.lg-img) img{filter:drop-shadow(0 0 .6px 
 .mp-ch,.pop-x,.faq summary::after,.poppable:not(a):not(button)::after,.lex::after,html body .promise-way .pw::after{border-radius:4px}
 
 /* ───────── 17 · the logo in its exact colours ─────────
- * The mark is the logo's own artwork (symbol #cmark-c): Deep Navy C #24477C, Amber star #E7A94B,
+ * The mark is the logo's own artwork (symbol #cmark-c): Navy C #192559, Amber star #EBA546,
  * book pages in Mist Blue #91B5D6 / Sage Green #A8B7A1, and the wordmark in Deep Navy with a blue dot in the A.
  * On dark surfaces the C and the wordmark turn Ivory #F3F0E8 (the reversed logo); white badges keep the navy C. */
 .brand-type{fill:#24477C}
 html[data-theme="dark"] .brand-type{fill:#F3F0E8}
-html[data-theme="dark"]{--logo-c:#F3F0E8}
-.brand-badge,.chat-mark,.p-sign-badge{--logo-c:#24477C}
+html[data-theme="dark"]{--logo-c:#F4EBE2}
+.brand-badge,.chat-mark,.p-sign-badge{--logo-c:#192559}
 .chat-head .chat-mark{background:oklch(98.5% .008 89.7)}
 
 /* ───────── 18 · the logo's palette, everywhere ─────────

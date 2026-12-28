@@ -114,7 +114,7 @@ let LOGO = null;
 const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
 function logoImage() {
   // the mark (C, star, book pages) and the wordmark, as separate files cut from the logo
-  if (!LOGO) LOGO = Promise.all([loadImg('/assets/clarus-mark.svg?v=2'), loadImg('/assets/clarus-word.svg?v=2')]).then(([mark, word]) => (mark ? { mark, word } : null));
+  if (!LOGO) LOGO = Promise.all([loadImg('/assets/clarus-mark.svg?v=3'), loadImg('/assets/clarus-word.svg?v=3')]).then(([mark, word]) => (mark ? { mark, word } : null));
   return LOGO;
 }
 function signTexture(text, w = 2048, h = 192, { word = false } = {}) {

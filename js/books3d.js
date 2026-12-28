@@ -145,7 +145,7 @@ function pageTexture(draw) {
   const g = c.getContext('2d'); draw(g, c.width, c.height);
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx;
 }
-const logo = new Image(); logo.src = '/assets/clarus-mark.svg?v=2';
+const logo = new Image(); logo.src = '/assets/clarus-mark.svg?v=3';
 function drawCover(g, w, h) {
   const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#E7A94B'); gr.addColorStop(1, '#D09640');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
