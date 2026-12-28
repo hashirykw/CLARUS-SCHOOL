@@ -83,6 +83,21 @@
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .print{display:none}
 
+/* living icons: every outline draws itself on hover, on focus, and once as it scrolls into view (phones have no hover) */
+.hd{stroke-dasharray:1;stroke-dashoffset:0}
+:is(.f,.pick label,.path button:not([disabled]),.fcard,.pinp,.fee,.ad-top):hover .hd,.in:focus-within .hd,.pick label:has(input:checked) .hd,.draw .hd{animation:hd-draw 1.1s var(--ease) both}
+.draw .hd~.hd,.in:focus-within .hd~.hd{animation-delay:.16s}
+.path .now .hd{animation:adm-live 5s var(--ease) infinite}@keyframes adm-live{0%{stroke-dashoffset:1}22%,100%{stroke-dashoffset:0}}
+.in{position:relative;display:block}.in>svg{position:absolute;z-index:1;left:.8rem;top:.72rem;width:1.75rem;height:1.75rem;fill:none;stroke:rgb(255 255 255 / .72);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;pointer-events:none;transition:stroke .3s}
+.rg .in :is(input,textarea){padding-left:3.15rem}.in:focus-within>svg,.in:has(:not(:placeholder-shown):valid)>svg{stroke:#F0B360}
+.pick label>svg{flex:none;width:1.9rem;height:1.9rem;fill:none;stroke:#F0B360;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.pick label:has(input:checked)>svg{stroke:#111A40}
+.fcard-o{position:absolute;right:9%;top:8%;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:9px;background:linear-gradient(180deg,#fff,#DDE4F3);color:#192559;opacity:0;transition:opacity .35s}.fcard-o svg{width:1.3rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fcard:is(:hover,:focus-visible) .fcard-o{opacity:1}@media (max-width:760px){.fcard.live .fcard-o{opacity:1}.fcard.live .hd{animation:hd-draw 1.1s var(--ease) both}}
+.pinp{display:flex;align-items:center;gap:.6rem}.pinp svg{width:2rem;height:2rem;fill:none;stroke:#F0B360;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tw{position:absolute;z-index:1;width:1.5rem;fill:#EBA546;pointer-events:none;animation:adm-tw 5.5s ease-in-out infinite}@keyframes adm-tw{0%,100%{opacity:.15;scale:.6;rotate:0deg}50%{opacity:.95;scale:1;rotate:45deg}}
+.tw1{left:44%;top:24%}.tw2{left:52%;top:64%;width:1rem;animation-delay:-2s}.tw3{left:36%;top:34%;width:.8rem;animation-delay:-3.6s}.tw4{left:47%;top:15%;width:1.7rem;animation-delay:-1s}.tw5{left:51%;top:24%;width:.9rem;animation-delay:-3s}
+@media (max-width:760px){.tw1{left:42%;top:7%}.tw2{left:88%;top:38%}.tw3{left:8%;top:22%}.tw4{left:82%;top:9%}.tw5{left:91%;top:14%}}
+@media (prefers-reduced-motion:reduce){.hd,.dt,.tw{animation:none!important}.tw{opacity:.7}}
 /* standalone page: top logo, gallery, footer */
 html{scrollbar-width:thin!important;scrollbar-color:#192559 #F4EBE2;scroll-behavior:smooth}
 html::-webkit-scrollbar{display:block!important;width:10px}html::-webkit-scrollbar-thumb{background:#192559;border-radius:6px}

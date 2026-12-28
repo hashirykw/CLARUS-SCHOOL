@@ -153,6 +153,9 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.dob select').fo
   btn.onkeydown = e => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); open() ? mark(at + (e.key === 'ArrowDown' ? 1 : -1)) : set(true); } else if (['Enter', ' '].includes(e.key)) { e.preventDefault(); e.stopPropagation(); open() ? pick(at) : set(true); } else if (e.key === 'Escape') set(false); else if (e.key.length === 1) { buf += e.key.toLowerCase(); clearTimeout(tm); tm = setTimeout(() => buf = '', 700); const k = li.findIndex(l => l.textContent.toLowerCase().startsWith(buf)); if (k > -1) { if (!open()) set(true); mark(k); } } };
   draw();
 });
+/* ---- icons draw themselves once as they come into view, and again at each step ---- */
+const inkable = '.in,.pick label,.cls label,.btn,.pinp,.fee,.path button'; const ink = el => { el.classList.remove('draw'); void el.offsetWidth; el.classList.add('draw'); setTimeout(() => el.classList.remove('draw'), 1700); };
+const inkIO = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { inkIO.unobserve(e.target); setTimeout(() => ink(e.target), i * 90); }), { threshold: .6 }); $$(inkable).forEach(e => inkIO.observe(e));
 /* ---- gallery: a fanned deck that deals itself, opens in a viewer, swipes on phones ---- */
 const fan = $('.fan'), fc = $$('.fcard'), lbx = $('.lbx'); let gi = 0, last;
 new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); if (calm) return; const w = fan.clientWidth, deck = getComputedStyle(fan).display !== 'flex'; if (deck) fc.forEach((c, i) => c.firstElementChild.animate([{ opacity: 0, transform: `translate(${(50 - parseFloat(c.style.getPropertyValue('--x'))) / 100 * w}px,150px) rotate(${-2 * parseFloat(c.style.getPropertyValue('--r'))}deg)` }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: i * 65, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })); }, { threshold: .2 }).observe(fan);
