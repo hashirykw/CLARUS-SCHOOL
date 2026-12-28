@@ -128,7 +128,8 @@ function finish(title, text, ref) {
   const r = $('#end-ref'); r.hidden = !ref; r.textContent = ref || '';
   summary($('#sum2'), false);
   const mk = (t, c, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = '<span></span>'; b.firstChild.textContent = t; b.onclick = f; return b; };
-  $('#end-go').replaceChildren(mk('Print or save a copy', 'btn b-navy', () => print()), mk(ref ? 'Register another child' : 'Go back to the form', 'rg-link', ref ? again : () => { $('#nav').hidden = false; $('#nav').style.display = ''; $('.path').style.display = ''; swap($('#end'), steps[cur], -1); }));
+  const em = document.createElement('a'); em.className = 'btn b-line'; em.href = 'mailto:theclarusschool@gmail.com'; em.innerHTML = '<span>Email us</span>';
+  $('#end-go').replaceChildren(mk('Print or save a copy', 'btn b-navy', () => print()), em, mk(ref ? 'Register another child' : 'Go back to the form', 'rg-link', ref ? again : () => { $('#nav').hidden = false; $('#nav').style.display = ''; $('.path').style.display = ''; swap($('#end'), steps[cur], -1); }));
   $('#nav').style.display = $('.path').style.display = 'none';
   if (ref) try { sessionStorage.removeItem(KEY); } catch {}
   swap(steps[cur], $('#end'), 1);

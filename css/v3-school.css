@@ -383,3 +383,4 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 .tp-a{color:var(--paper)}.tp-a::before,.ad-k::before{content:'';position:absolute;left:50%;bottom:-24%;height:112%;aspect-ratio:1.25;translate:-50% 0;background:var(--tc,var(--amber)) url(/assets/v3/tex/grain-dark.webp);background-size:512px;clip-path:var(--splat1)}
 .ad .cut{color:var(--amber)}.ad{--ln:var(--paper)}.ad-k::before{bottom:-30%;height:118%;aspect-ratio:1.45}.ad-k{overflow:visible}.ad-k .kid{z-index:1}
 @media (max-width:900px){.tp-a::before{height:84%;bottom:-20%}.tp .kid{height:74%}.tp :is(.q3,.q5){display:none}.tp .q1{left:6%;top:56%}.tp .q2{left:16%;top:74%;width:2.6rem}.tp .q4{top:58%}}
+.em-a{overflow-wrap:anywhere}.em-l{display:flex;align-items:center;gap:.8rem;margin-top:1.4rem;font-weight:700}.em-l .ico{width:2.4rem;height:2.4rem;flex:none}.em-l a{text-underline-offset:5px;overflow-wrap:anywhere}
