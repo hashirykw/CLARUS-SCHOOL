@@ -172,15 +172,15 @@ paint();
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) (() => {
   const H = document.documentElement, bar = document.createElement('div'), t = document.createElement('div');
   bar.className = 'cbar'; t.className = 'cbar-t'; bar.setAttribute('aria-hidden', 'true');
-  t.innerHTML = '<svg viewBox="0 0 40 40"><path d="M20 2c1.600 9.400 8.600 16.400 18 18-9.400 1.600-16.400 8.600-18 18C18.400 28.600 11.400 21.600 2 20c9.400-1.600 16.400-8.600 18-18Z"/></svg>';
+  t.innerHTML = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="17.500" fill="url(#k-amb)"/><circle cx="20" cy="20" r="14.800" fill="url(#k-navy)"/><path class="st" d="M20 9.500c.9 6.200 4.300 9.600 10.500 10.500-6.200.9-9.600 4.300-10.500 10.500-.9-6.200-4.300-9.600-10.500-10.500 6.200-.9 9.600-4.300 10.500-10.500Z" fill="url(#k-amb)"/><path d="M8.800 15.500c1.300-3.400 3.700-5.700 7-6.800" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.700" stroke-linecap="round"/></svg>';
   bar.append(t); document.body.append(bar); H.classList.add('own-bar');
-  let room = 1, max = 1, h = 80, from = null;
-  const put = () => { t.style.transform = `translateY(${Math.min(1, Math.max(0, scrollY / max)) * room}px)`; };
-  const size = () => { max = Math.max(1, H.scrollHeight - innerHeight); bar.hidden = max < 4; const b = innerHeight - 12; h = Math.min(116, Math.max(64, b * innerHeight / H.scrollHeight)); room = b - h; t.style.setProperty('--h', h + 'px'); put(); };
+  const h = 30; let room = 1, max = 1, from = null;
+  const put = () => { const p = Math.min(1, Math.max(0, scrollY / max)); t.style.transform = `translateY(${p * room}px)`; bar.style.setProperty('--p', p); };
+  const size = () => { max = Math.max(1, H.scrollHeight - innerHeight); bar.hidden = max < 4; room = innerHeight - 24 - h; put(); };
   const go = y => scrollTo({ top: y / room * max, behavior: 'instant' });
   bar.addEventListener('pointerdown', e => {
     if (e.button) return; e.preventDefault();
-    if (!t.contains(e.target)) go(e.clientY - 6 - h / 2);
+    if (!t.contains(e.target)) go(e.clientY - 12 - h / 2);
     from = e.clientY - scrollY / max * room; bar.setPointerCapture(e.pointerId); bar.classList.add('on');
   });
   bar.addEventListener('pointermove', e => { if (from !== null) go(e.clientY - from); });
