@@ -167,3 +167,24 @@ $('.lb-p').onclick = () => look(gi - 1); $('.lb-n').onclick = () => look(gi + 1)
 addEventListener('keydown', e => { if (lbx.hidden) return; if (e.key === 'Escape') shut(); if (e.key === 'ArrowRight') look(gi + 1); if (e.key === 'ArrowLeft') look(gi - 1); if (e.key === 'Tab') { const b = $$('button', lbx), k = b.indexOf(document.activeElement); e.preventDefault(); b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } });
 let tx; lbx.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true }); lbx.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) look(gi + (d < 0 ? 1 : -1)); });
 paint();
+
+/* Clarus scroll bar (mouse devices): wheel, keys and touch still use the browser's own scrolling */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) (() => {
+  const H = document.documentElement, bar = document.createElement('div'), t = document.createElement('div');
+  bar.className = 'cbar'; t.className = 'cbar-t'; bar.setAttribute('aria-hidden', 'true');
+  t.innerHTML = '<svg viewBox="0 0 40 40"><path d="M20 2c1.600 9.400 8.600 16.400 18 18-9.400 1.600-16.400 8.600-18 18C18.400 28.600 11.400 21.600 2 20c9.400-1.600 16.400-8.600 18-18Z"/></svg>';
+  bar.append(t); document.body.append(bar); H.classList.add('own-bar');
+  let room = 1, max = 1, h = 80, from = null;
+  const put = () => { t.style.transform = `translateY(${Math.min(1, Math.max(0, scrollY / max)) * room}px)`; };
+  const size = () => { max = Math.max(1, H.scrollHeight - innerHeight); bar.hidden = max < 4; const b = innerHeight - 12; h = Math.min(116, Math.max(64, b * innerHeight / H.scrollHeight)); room = b - h; t.style.setProperty('--h', h + 'px'); put(); };
+  const go = y => scrollTo({ top: y / room * max, behavior: 'instant' });
+  bar.addEventListener('pointerdown', e => {
+    if (e.button) return; e.preventDefault();
+    if (!t.contains(e.target)) go(e.clientY - 6 - h / 2);
+    from = e.clientY - scrollY / max * room; bar.setPointerCapture(e.pointerId); bar.classList.add('on');
+  });
+  bar.addEventListener('pointermove', e => { if (from !== null) go(e.clientY - from); });
+  const end = () => { from = null; bar.classList.remove('on'); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  addEventListener('scroll', put, { passive: true }); addEventListener('resize', size); new ResizeObserver(size).observe(document.body); size();
+})();
