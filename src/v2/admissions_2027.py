@@ -1,8 +1,8 @@
-"""Builds /admissions-2027-28 (admissions-2027-28.html at the root) in the Clarus V2 design. Run: python3 src/v2/admissions_2027.py"""
+"""Builds /admission-form (admission-form.html at the root) in the Clarus V2 design. Run: python3 src/v2/admissions_2027.py"""
 import json, re, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from parts import *
-V = '11'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admissions-2027-28'
+V = '12'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admission-form'
 defs = re.search(r'<svg width="0" height="0".*?</defs></svg>', (ROOT / 'v2/index.html').read_text(), re.S)[0]
 T = 'Admissions Open 2027–28 | The Clarus School, North Karachi'
 D = 'Register at The Clarus School, North Karachi. Admissions open 1 January 2027 for Playgroup, Nursery, Kindergarten, Grade 1 and Grade 2, session 2027–28.'
@@ -82,7 +82,10 @@ body = f'''<section class="phero ad-hero" id="top"><div class="ph-bg" aria-hidde
 <div class="lbx" hidden role="dialog" aria-modal="true" aria-label="Picture"><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><figcaption><b></b><span></span></figcaption></figure><button type="button" class="lb-b lb-p" aria-label="Previous picture">{CH("m14.500 6-6 6 6 6")}</button><button type="button" class="lb-b lb-n" aria-label="Next picture">{CH("m9.500 6 6 6-6 6")}</button><button type="button" class="lb-b lb-x" aria-label="Close">{CH("M6.500 6.500l11 11M17.500 6.500l-11 11")}</button></div>'''
 NX = (ROOT / 'src/nexlyr.html').read_text().strip()
 FT = f'''<footer class="ad-ft"><div class="wrap"><div><img src="/assets/v2/brand/logo-dark.svg" width="1720" height="920" alt="The Clarus School" loading="lazy"><p class="pinp">{svg("pin")}<span>Sector 11-B, North Karachi, Karachi</span></p></div><a class="nx" href="https://nexlyr.solutions" target="_blank" rel="noopener">{NX}<span><small>Designed and built by</small><b>NEXLYR</b></span><span class="nx-c">Connect</span></a></div></footer>'''
-SUPPORT_CSS = ''.join(f'<link rel="stylesheet" href="/css/{c}.css?v={V}">' for c in ['v2', 'v2b', 'v2c', 'v2d', 'v2e', 'v2f', 'v2-pages', 'v2-admissions'])
+# One stylesheet for this page, joined from the V2 files, so it loads in one request and never changes other live pages
+CSS = '\n'.join((ROOT / f'css/{c}.css').read_text() for c in ['v2', 'v2b', 'v2c', 'v2d', 'v2e', 'v2f', 'v2-pages', 'v2-admissions'])
+(ROOT / 'css/admission-form.css').write_text(CSS)
+SUPPORT_CSS = f'<link rel="stylesheet" href="/css/admission-form.css?v={V}">'
 page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -120,4 +123,4 @@ page = f'''<!doctype html>
 </body>
 </html>
 '''
-(ROOT / 'admissions-2027-28.html').write_text(page); print('admissions-2027-28.html', len(page))
+(ROOT / 'admission-form.html').write_text(page); print('admission-form.html', len(page))
