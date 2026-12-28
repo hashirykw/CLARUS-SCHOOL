@@ -2,7 +2,7 @@
 import re, os, sys, html, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='4'; SITE='https://www.theclarusschool.org.pk'
+V='5'; SITE='https://www.theclarusschool.org.pk'
 KID=dict(build=(584,720),draw=(620,720),fly=(596,720),look=(426,720),paint=(511,720),reach=(407,720),read=(760,626),water=(487,720),wave=(395,720))
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911)}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -126,4 +126,4 @@ FORM=FORM.replace('</ol>','<li class="lead" aria-hidden="true"><img src="/assets
 assert FORM.count('<svg')<20, FORM.count('<svg')
 RINGS='<span class="rings" aria-hidden="true"></span>'
 if __name__=='__main__':
-    os.makedirs('v3',exist_ok=True); css_shapes(); open('assets/v3/hill.svg','w').write(HILL2.replace('<svg class="hill"','<svg xmlns="http://www.w3.org/2000/svg" width="3600" height="300"').replace(' aria-hidden="true"','')); import pages3
+    os.makedirs('v3',exist_ok=True); css_shapes(); open('assets/v3/hill.svg','w').write(HILL2.replace('<svg class="hill"','<svg xmlns="http://www.w3.org/2000/svg" width="3600" height="360"').replace('viewBox="0 0 3600 300"','viewBox="0 -60 3600 360"').replace(' aria-hidden="true"','')); import pages3
