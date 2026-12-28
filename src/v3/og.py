@@ -2,7 +2,7 @@
 Everything that must be read sits inside the middle 630px square, so square crops keep the message."""
 import os, sys; sys.path.insert(0, os.path.dirname(__file__))
 from build import *; from pages3 import LET
-def K(n,w,x,b,flip=0): return f'<div class="k" style="left:{x}px;bottom:{b}px;width:{w}px{";scale:-1 1" if flip else ""}">{kid(n).replace(" loading=","  data-l=")}</div>'
+def K(n,w,x,b,flip=0): return f'<div class="k" style="left:{x}px;bottom:{b}px;width:{w}px{";scale:-1 1" if flip else ""}">{re.sub("<source[^>]*>","",kid(n)).replace(" loading=","  data-l=")}</div>'
 def P(n,w,x,y,r,t,ar=''): return f'<div class="p" style="left:{x}px;top:{y}px;width:{w}px">{ph(n,"",t,r,ar=ar,eager=True)}<i class="tape t{t%3}"></i></div>'
 def D(n,x,y,w=64,r=0): return f'<div class="dc" style="left:{x}px;top:{y}px;width:{w}px;rotate:{r}deg">{icon(n)}</div>'
 def lay(c,x,y,w,r=0): return f'<img class="lay" src="/assets/v3/pad/lay-{c}.webp" style="left:{x}px;top:{y}px;width:{w}px;rotate:{r}deg">'
@@ -29,8 +29,9 @@ CSS='''*{animation:none!important;transition:none!important}html,body{margin:0;o
 .cy{width:78px;height:300px;overflow:hidden;z-index:2}.cy img{width:100%;height:auto;display:block}.cy b{position:absolute;left:50%;top:128px;writing-mode:vertical-rl;translate:-50% 0;font-size:23px;letter-spacing:.03em;text-transform:uppercase;color:var(--navy);white-space:nowrap;line-height:1}
 .p .tape{left:50%}.og .ph{margin:0}.ph-l{display:none}.ph-c,.ph-e{filter:none}.p{filter:drop-shadow(0 6px 10px rgb(25 37 89/.22))}
 .pd{left:300px;top:44px;width:600px;height:640px;background:#FCF9F2 url(/assets/v3/pad/paper.webp);background-size:384px;box-shadow:0 26px 50px -12px rgb(25 37 89/.5);z-index:3;text-align:center}.pd .rings{top:-26px;height:92px}.pd img{position:relative;z-index:3;width:196px;height:auto;margin:58px auto 0;display:block}.pd h1{position:static;width:auto;font-size:112px;line-height:.95;margin-top:12px}.pd p{margin:0;font-size:38px;line-height:1.12;font-weight:600}.pd p b{font-size:58px;font-weight:700;color:var(--blue)}.pd i{display:block;width:260px;height:8px;margin:16px auto 14px;background:var(--amber);border-radius:9px;filter:url(#crayon)}
-.hl{left:0;right:0;bottom:0;height:300px;z-index:2}.hl img{position:absolute;right:-190px;bottom:0;width:3600px;height:360px;max-width:none}vercel-live-feedback{display:none!important}.wk{left:150px;bottom:150px;width:125px;height:225px;background:url(/assets/v3/kids/walker.webp) 0 0/2010px 225px no-repeat;z-index:4}
+.hl{left:0;right:0;bottom:0;height:300px;z-index:2}.hl img{position:absolute;right:-190px;bottom:0;width:3600px;height:360px;max-width:none}vercel-live-feedback{display:none!important}.wk{left:150px;bottom:150px;width:WKWpx;height:250px;background:url(/assets/v3/kids/walker.webp) 0 0/WKSpx 250px no-repeat;z-index:4}
 .sb{left:285px;width:630px;top:304px;margin:0;text-align:center;font-size:42px;font-weight:700;z-index:3}
 '''
+w_=KID['walker']['w']/KID['walker']['h']*250; CSS=CSS.replace('WKW',f'{w_:.2f}').replace('WKS',f'{w_*16:.2f}')+'.kid::after{display:none}'
 JS="const q=new URLSearchParams(location.search);document.getElementById(q.get('p')||'home').classList.add('on');document.documentElement.style.setProperty('--z',q.get('z')||1)"
 open('v3/og-art.html','w').write(head('Share pictures','Working page','/').replace(" media=\"print\" onload=\"this.media='all'\"",'')+f'<style>{CSS}</style><body>{FILTERS}{home}{school}{classes_}{life_}{gal}{adm}{find}<script>{JS}</script></body></html>')
