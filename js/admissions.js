@@ -40,7 +40,8 @@ function show(k) {
   out.textContent = msg;
   const els = box.matches('fieldset') ? $$('select,input', box) : [box];
   els.forEach(e => msg ? e.setAttribute('aria-invalid', 'true') : e.removeAttribute('aria-invalid'));
-  return msg ? els[0] : null;
+  $$('.dd-btn', box).forEach((b, i) => { b.toggleAttribute('data-bad', !!msg); });
+  return msg ? ($('.dd-btn', box) || els[0]) : null;
 }
 const keyOf = t => ['dd', 'mm', 'yy'].includes(t.name) ? 'dob' : t.id === 'agree' ? 'agree' : t.name;
 form.addEventListener('focusout', e => { const k = keyOf(e.target); if (!checks[k] || e.target.type === 'radio' || e.target.type === 'checkbox') return; if (k === 'dob' && !(val('dd') && val('mm') && val('yy'))) return; if (!e.target.value && !touched.has(k)) return; touched.add(k); show(k); });
@@ -57,6 +58,7 @@ function paint() {
   dots.forEach((l, i) => { l.className = i < cur ? 'done' : i === cur ? 'now' : ''; const b = $('button', l); b.disabled = i > far; i === cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
   back.hidden = cur === 0;
   $('span', next).textContent = cur === steps.length - 1 ? 'Send registration' : 'Continue';
+  const want = ['class', 'family', 'phone', 'send', 'send'][cur]; $('.b-ic', next).innerHTML = $('#icons').content.querySelector(`[data-n=${want}]`).innerHTML;
   const pics = $$('.rg-bg img'), on = pics.find(p => p.dataset.s.split(',').includes(String(cur)));
   if (on) pics.forEach(p => p.classList.toggle('on', p === on));
 }
@@ -65,7 +67,7 @@ async function swap(from, to, dir) {
   from.classList.remove('on'); to.classList.add('on');
   if (!calm) [...to.children].flatMap(c => c.matches('.rg-f,.sum') ? [...c.children] : [c]).forEach((c, i) => c.animate([{ opacity: 0, transform: `translateX(${32 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
   const top = form.getBoundingClientRect().top;
-  if (top < 70 || top > innerHeight * .5) window.__lenis ? window.__lenis.scrollTo(form, { offset: -110, duration: .9 }) : scrollTo({ top: scrollY + top - 110, behavior: calm ? 'auto' : 'smooth' });
+  if (top < 0 || top > innerHeight * .5) window.__lenis ? window.__lenis.scrollTo(form, { offset: -20, duration: .9 }) : scrollTo({ top: scrollY + top - 20, behavior: calm ? 'auto' : 'smooth' });
   $('h2', to).focus({ preventScroll: true });
 }
 async function go(n) {
@@ -128,11 +130,37 @@ function finish(title, text, ref) {
   $('#h5').textContent = title; $('#end-p').textContent = text;
   const r = $('#end-ref'); r.hidden = !ref; r.textContent = ref || '';
   summary($('#sum2'), false);
-  const mk = (t, c, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = c.startsWith('btn') ? `<span></span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i>` : '<span></span>'; b.firstChild.textContent = t; b.onclick = f; return b; };
-  $('#end-go').replaceChildren(mk('Print or save a copy', 'btn btn-light btn-lg', () => print()), mk(ref ? 'Register another child' : 'Go back to the form', 'rg-link', ref ? again : () => { $('#nav').hidden = false; $('#nav').style.display = ''; $('.path').style.display = ''; swap($('#end'), steps[cur], -1); }));
+  const mk = (t, c, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = c.startsWith('btn') ? `<i class="b-ic">${$('#icons').content.querySelector('[data-n=print]').innerHTML}</i><span></span><i class="b-ar"><svg><use href="#i-arrow"/></svg></i>` : '<span></span>'; b.firstChild.textContent = t; b.onclick = f; return b; };
+  $('#end-go').replaceChildren(mk('Print or save a copy', 'btn btn-key btn-key-light btn-lg', () => print()), mk(ref ? 'Register another child' : 'Go back to the form', 'rg-link', ref ? again : () => { $('#nav').hidden = false; $('#nav').style.display = ''; $('.path').style.display = ''; swap($('#end'), steps[cur], -1); }));
   $('#nav').style.display = $('.path').style.display = 'none';
   if (ref) try { sessionStorage.removeItem(KEY); } catch {}
   swap(steps[cur], $('#end'), 1);
 }
-function again() { ['child', 'dd', 'mm', 'yy', 'gender', 'school', 'class', 'note'].forEach(f => { const el = E(f); el instanceof RadioNodeList ? $$(`[name=${f}]`).forEach(x => x.checked = false) : el.value = ''; }); $('#agree').checked = false; touched.clear(); far = cur = 0; $('#nav').style.display = $('.path').style.display = ''; paint(); swap($('#end'), steps[0], -1); }
+function again() { ['child', 'dd', 'mm', 'yy', 'gender', 'school', 'class', 'note'].forEach(f => { const el = E(f); el instanceof RadioNodeList ? $$(`[name=${f}]`).forEach(x => x.checked = false) : el.value = ''; }); $('#agree').checked = false; $$('.dob select').forEach(x => x.redraw?.()); touched.clear(); far = cur = 0; $('#nav').style.display = $('.path').style.display = ''; paint(); swap($('#end'), steps[0], -1); }
+/* ---- themed date lists on computers (phones keep their own picker) ---- */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.dob select').forEach(sel => {
+  const wrap = document.createElement('div'), btn = document.createElement('button'), list = document.createElement('ul'); wrap.className = 'dd'; btn.type = 'button'; btn.className = 'dd-btn'; list.className = 'dd-list'; list.setAttribute('role', 'listbox'); list.id = 'l-' + sel.name;
+  btn.setAttribute('role', 'combobox'); btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-controls', list.id); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-describedby', 'dob-e');
+  const opts = [...sel.options].slice(1); list.innerHTML = opts.map((o, i) => `<li role="option" id="${sel.name}${i}">${o.text}</li>`).join('');
+  sel.after(wrap); wrap.append(sel, btn, list); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true'); let at = 0, buf = '', tm;
+  const li = [...list.children], open = () => wrap.classList.contains('open');
+  const draw = () => { btn.innerHTML = `<span>${sel.value ? sel.selectedOptions[0].text : sel.options[0].text}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`; btn.setAttribute('aria-label', sel.getAttribute('aria-label') + (sel.value ? ', ' + sel.selectedOptions[0].text : '')); btn.classList.toggle('ph', !sel.value); li.forEach((l, i) => l.setAttribute('aria-selected', i === sel.selectedIndex - 1)); };
+  const mark = i => { at = Math.max(0, Math.min(li.length - 1, i)); li.forEach((l, k) => l.classList.toggle('act', k === at)); btn.setAttribute('aria-activedescendant', li[at].id); const l = li[at]; if (l.offsetTop < list.scrollTop || l.offsetTop + l.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = l.offsetTop - 90; };
+  const set = o => { wrap.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o) mark(Math.max(0, sel.selectedIndex - 1)); };
+  const pick = i => { sel.selectedIndex = i + 1; draw(); set(false); sel.dispatchEvent(new Event('input', { bubbles: true })); };
+  btn.onclick = () => set(!open()); list.onmousedown = e => { e.preventDefault(); const k = li.indexOf(e.target.closest('li')); if (k > -1) pick(k); };
+  btn.onblur = () => set(false); sel.addEventListener('change', draw); sel.redraw = draw;
+  btn.onkeydown = e => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); open() ? mark(at + (e.key === 'ArrowDown' ? 1 : -1)) : set(true); } else if (['Enter', ' '].includes(e.key)) { e.preventDefault(); e.stopPropagation(); open() ? pick(at) : set(true); } else if (e.key === 'Escape') set(false); else if (e.key.length === 1) { buf += e.key.toLowerCase(); clearTimeout(tm); tm = setTimeout(() => buf = '', 700); const k = li.findIndex(l => l.textContent.toLowerCase().startsWith(buf)); if (k > -1) { if (!open()) set(true); mark(k); } } };
+  draw();
+});
+/* ---- gallery: a fanned deck that deals itself, opens in a viewer, swipes on phones ---- */
+const fan = $('.fan'), fc = $$('.fcard'), lbx = $('.lbx'); let gi = 0, last;
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); if (calm) return; const w = fan.clientWidth, deck = getComputedStyle(fan).display !== 'flex'; if (deck) fc.forEach((c, i) => c.firstElementChild.animate([{ opacity: 0, transform: `translate(${(50 - parseFloat(c.style.getPropertyValue('--x'))) / 100 * w}px,150px) rotate(${-2 * parseFloat(c.style.getPropertyValue('--r'))}deg)` }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: i * 65, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })); }, { threshold: .2 }).observe(fan);
+const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.intersectionRatio > .65)), { root: fan, threshold: [.65] }); fc.forEach(c => live.observe(c));
+const look = i => { gi = (i + fc.length) % fc.length; const im = $('img', lbx); im.src = fc[gi].dataset.full; im.alt = $('img', fc[gi]).alt; $('b', lbx).textContent = im.alt; $('figcaption span', lbx).textContent = `${gi + 1} of ${fc.length}`; };
+const shut = () => { lbx.classList.remove('open'); document.documentElement.style.overflow = ''; setTimeout(() => lbx.hidden = true, calm ? 0 : 280); last?.focus({ preventScroll: true }); };
+fc.forEach((c, i) => c.onclick = () => { last = c; look(i); lbx.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => lbx.classList.add('open')); $('.lb-x').focus(); });
+$('.lb-p').onclick = () => look(gi - 1); $('.lb-n').onclick = () => look(gi + 1); $('.lb-x').onclick = shut; lbx.onclick = e => { if (e.target === lbx) shut(); };
+addEventListener('keydown', e => { if (lbx.hidden) return; if (e.key === 'Escape') shut(); if (e.key === 'ArrowRight') look(gi + 1); if (e.key === 'ArrowLeft') look(gi - 1); if (e.key === 'Tab') { const b = $$('button', lbx), k = b.indexOf(document.activeElement); e.preventDefault(); b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } });
+let tx; lbx.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true }); lbx.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) look(gi + (d < 0 ? 1 : -1)); });
 paint();

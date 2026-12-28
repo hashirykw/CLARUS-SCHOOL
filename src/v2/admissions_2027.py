@@ -2,23 +2,31 @@
 import json, re, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from parts import *
-V = '8'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admissions-2027-28'
+V = '9'; U = 'https://www.theclarusschool.org.pk'; PG = U + '/admissions-2027-28'
 defs = re.search(r'<svg width="0" height="0".*?</defs></svg>', (ROOT / 'v2/index.html').read_text(), re.S)[0]
 T = 'Admissions Open 2027–28 | The Clarus School, North Karachi'
 D = 'Register at The Clarus School, North Karachi. Admissions open 1 January 2027 for Playgroup, Nursery, Kindergarten, Grade 1 and Grade 2, session 2027–28.'
-FAQ = [
- ('Which classes are open for 2027–28?', 'Early Years 1 (Playgroup), Early Years 2 (Nursery), Early Years 3 (Kindergarten), Primary 1 (Grade 1) and Primary 2 (Grade 2).'),
- ('When do admissions open and when does school start?', 'Admissions are open from 1 January 2027 for the academic year 2027–28. The Clarus School opens in April 2027.'),
- ('Which curriculum does The Clarus School follow?', 'Our teaching is informed by the Cambridge learning pathway, with learning that is student-centred, inclusive and personal to each child. Our long-term vision is to grow towards O Levels. Those later stages are not offered yet.'),
- ('Where is The Clarus School?', 'The Clarus School is in Sector 11-B, North Karachi, Karachi.'),
- ('What are the fees?', 'Our admissions team will contact you and take you through the fee structure for the class you have chosen.'),
- ('I have more than one child. How do I register them?', 'Please complete one form for each child.'),
- ('How will you use our details?', 'Only to contact you about your child’s admission to The Clarus School.')]
 LD = {'@context': 'https://schema.org', '@graph': [
  {'@type': ['School', 'Preschool'], '@id': U + '/#school', 'name': 'The Clarus School', 'slogan': 'Ignite. Illuminate. Inspire.', 'url': U + '/', 'logo': U + '/assets/icon-512.png', 'image': U + '/assets/v2/og/admissions-2027.jpg', 'address': {'@type': 'PostalAddress', 'streetAddress': 'Sector 11-B, North Karachi', 'addressLocality': 'Karachi', 'addressRegion': 'Sindh', 'addressCountry': 'PK'}, 'areaServed': ['North Karachi', 'Karachi']},
- {'@type': 'WebPage', '@id': PG, 'url': PG, 'name': T, 'description': D, 'inLanguage': 'en', 'about': {'@id': U + '/#school'}, 'primaryImageOfPage': U + '/assets/v2/og/admissions-2027.jpg', 'potentialAction': {'@type': 'RegisterAction', 'name': 'Register for admission 2027–28', 'target': PG + '#register'}},
- {'@type': 'FAQPage', '@id': PG + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}]}
-svg = lambda n: f'<svg viewBox="0 0 48 48" aria-hidden="true">{ICON[n]}</svg>'
+ {'@type': 'WebPage', '@id': PG, 'url': PG, 'name': T, 'description': D, 'inLanguage': 'en', 'about': {'@id': U + '/#school'}, 'primaryImageOfPage': U + '/assets/v2/og/admissions-2027.jpg', 'potentialAction': {'@type': 'RegisterAction', 'name': 'Register for admission 2027–28', 'target': PG + '#register'}}]}
+# The V2 icon hand: a front face that draws itself on hover (.hd), its depth, and one small detail (.dt)
+I2 = {
+ 'child': '<path class="hd" pathLength="1" d="M4.500 10.500h16v15h-16z"/><path d="m4.500 10.500 4-3.200h16l-4 3.200M24.500 7.300v15l-4 3.200"/><circle cx="12.500" cy="16" r="2.500"/><path d="M8 23c.3-2.500 2-3.900 4.500-3.900s4.200 1.400 4.500 3.900"/><path class="dt" d="M11 7.300V5.200h7v2.100"/>',
+ 'class': '<path class="hd" pathLength="1" d="M4 8.500c4.300-1.700 8.300-1.200 12 1.300 3.700-2.500 7.700-3 12-1.300v14.200c-4.300-1.700-8.300-1.200-12 1.300-3.700-2.500-7.700-3-12-1.300z"/><path d="M16 9.800V24M4 22.700v2.600c4.300-1.700 8.300-1.200 12 1.300 3.700-2.500 7.700-3 12-1.300v-2.600"/><path class="dt" d="M7.200 12.600c2-.4 3.900-.2 5.800.7M7.200 16.200c2-.4 3.900-.2 5.800.7M24.800 12.600c-2-.4-3.900-.2-5.800.7"/>',
+ 'family': '<circle class="hd" pathLength="1" cx="10.500" cy="9" r="3.600"/><circle cx="21.500" cy="9.800" r="3.100"/><path class="hd" pathLength="1" d="M4 25.500v-3.200c0-3.900 2.700-6.500 6.500-6.500s6.500 2.600 6.500 6.500v3.200z"/><path d="M19.300 16.500c.7-.3 1.400-.4 2.200-.4 3.500 0 6 2.400 6 6v3.400H17"/><path class="dt" d="M10.500 21.900c-1.500-1.100-2.100-1.800-2.100-2.600 0-1.300 1.600-1.500 2.100-.4.5-1.100 2.100-.9 2.100.4 0 .8-.6 1.500-2.100 2.600z"/>',
+ 'phone': '<path class="hd" pathLength="1" d="M7 6.500h11v20H7z"/><path d="m7 6.500 3-2.500h11l-3 2.500M21 4v20l-3 2.500M10.800 23.700h3.400"/><path d="M9.300 9.300h6.400v11.400H9.300z"/><path class="dt" d="M24 9.500c1.600 1.900 1.600 5.100 0 7M26.700 7.300c2.700 3.300 2.700 8.100 0 11.400"/>',
+ 'send': '<path class="hd" pathLength="1" d="M4 11.500h18v13.500H4z"/><path d="m4 11.500 3.800-3h18l-3.800 3M25.800 8.500V22L22 25M4 11.500l9 7.300 9-7.300"/><path class="dt" d="M19.500 3.200c.3 1.500 1 2.200 2.500 2.500-1.500.3-2.200 1-2.500 2.500-.3-1.500-1-2.200-2.500-2.500 1.500-.3 2.200-1 2.500-2.500z"/>',
+ 'form': '<path class="hd" pathLength="1" d="M5.500 8h14v18.500h-14z"/><path d="m5.500 8 3.500-2.800h14L19.500 8M23 5.200v18.500l-3.500 2.800"/><path d="M10 6.600h5.500v3H10z"/><path class="dt" d="M8.500 14h8M8.500 17.500h8M8.500 21h4.500"/>',
+ 'print': '<path class="hd" pathLength="1" d="M4 13.500h18V22H4z"/><path d="m4 13.500 3.500-3h18l-3.500 3M25.500 10.500v8.500L22 22M9 10.500V4.800h11v5.700M8 19h10v7.500H8z"/><path class="dt" d="M18.500 16.200h1M10.500 22h5M10.500 24.300h3"/>',
+ 'back': '<path class="hd" pathLength="1" d="M27 16H6M13 8.500 5.500 16l7.500 7.500"/><path class="dt" d="M17 11.500h7M17 20.500h7"/>',
+ 'eye': '<path class="hd" pathLength="1" d="M4.500 10.500h16v13h-16z"/><path d="m4.500 10.500 4-3.200h16l-4 3.200M24.500 7.300v13l-4 3.200"/><circle cx="12.500" cy="17" r="4"/><circle class="dt" cx="12.500" cy="17" r="1.800"/><path d="M9 10.500 10.300 8h4.400l1.300 2.500"/>',
+ 'rings': '<ellipse class="hd" pathLength="1" cx="16" cy="23.500" rx="10" ry="3.400"/><path d="M6 23.500v1.800c0 1.900 4.500 3.400 10 3.400s10-1.500 10-3.400v-1.800"/><ellipse cx="16" cy="18" rx="7.600" ry="2.700"/><path d="M8.400 18v2.300M23.600 18v2.300"/><ellipse cx="16" cy="12.800" rx="5.200" ry="2"/><path d="M10.800 12.800v3M21.200 12.800v3"/><circle class="dt" cx="16" cy="6.900" r="2.900"/>',
+ 'cubes': '<path class="hd" pathLength="1" d="M3.500 17.500h10v9.500h-10z"/><path d="m3.500 17.500 3-2.500h10l-3 2.500M16.500 15v9.500l-3 2.500"/><path d="M17.500 19.500h7.500V27h-7.500zM25 19.500l2.500-2.100V25L25 27M17.500 19.500l1.500-1.300"/><path class="hd" pathLength="1" d="M9.500 6.500h8.500V15"/><path d="M9.500 6.500V15m0-8.500L12.500 4H21l-3 2.500M21 4v8.500L18 15"/><path class="dt" d="m6.300 24.300 2.200-4.600 2.200 4.600M7.100 22.800h2.800"/>',
+ 'pencils': '<path class="hd" pathLength="1" d="M8 14.500h14V25c0 1.500-3.100 2.700-7 2.700S8 26.500 8 25z"/><path d="M8 14.500c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500M11 12.800V6.500l1.700-3 1.700 3v6M17.600 12.500l2-7.600 2.500-2 .7 3.200-2.100 7.300"/><path class="dt" d="M11 21.500c2.600.9 5.400.9 8 0M11 7h3.400M19.900 5.600l2.700.7"/>',
+ 'bridge': '<path class="hd" pathLength="1" d="M4 7.500h15v19H4z"/><path d="M4 7.500 7 5h15l-3 2.500M22 5v9M22 24l-3 2.500"/><path d="M7.300 11.500h8.400M7.300 15h8.400M7.300 18.500h4.500"/><path class="hd" pathLength="1" d="m15 24 .8-3.600 9.200-9.200 2.800 2.800-9.200 9.200z"/><path class="dt" d="m23.200 13 2.800 2.800"/>',
+ 'globe': '<circle class="hd" pathLength="1" cx="15" cy="13.500" r="8.500"/><path d="M15 5c-4.200 4.800-4.200 12.200 0 17M15 5c4.200 4.800 4.200 12.200 0 17M6.800 11h16.400M6.800 16h16.400"/><path d="M21.500 3.800c5.800 4 7 12.500 2 17.900-2.300 2.500-5.400 3.700-8.500 3.700v2.800M10 28.200h10"/><path class="dt" d="m20.300 5.200 1.900-2.400"/>'}
+svg = lambda n: f'<svg viewBox="0 0 32 32" aria-hidden="true">{I2[n]}</svg>'
+def b2(text, kind, icon, tag='button', extra=''): return f'<{tag} class="btn btn-{kind} btn-lg"{extra}><i class="b-ic">{svg(icon)}</i><span>{text}</span>{AR}</{tag}>'
 def fld(i, label, attrs='', w=False, opt=False, area=False):
     o = ' <span class="opt">(optional)</span>' if opt else ''
     el = f'<textarea id="{i}" name="{i}" {attrs} aria-describedby="{i}-e"></textarea>' if area else f'<input id="{i}" name="{i}" {attrs} aria-describedby="{i}-e">'
@@ -27,7 +35,7 @@ def pick(name, label, items): return f'<fieldset class="f w" id="{name}" aria-de
 def cls(items): return ''.join(f'<label><input type="radio" name="class" value="{t}">{svg(i)}<span>{t}<small>{k}</small></span></label>' for t, k, i in items)
 opts = lambda ph, L: f'<option value="">{ph}</option>' + ''.join(f'<option value="{v}">{t}</option>' for v, t in L)
 MON = 'January February March April May June July August September October November December'.split()
-STEPS = [('Your child', 'heart'), ('Class', 'book'), ('Parents', 'people'), ('Contact details', 'chat'), ('Check and send', 'check')]
+STEPS = [('Your child', 'child'), ('Class', 'class'), ('Parents', 'family'), ('Contact details', 'phone'), ('Check and send', 'send')]
 SC = ['pg:adm-blocks', 'pg:adm-puzzle', 'pg:adm-parents', 'pg:adm-parents', 'pg:adm-puzzle']
 scenes = ''.join(re.sub(r'sizes="[^"]*"', 'sizes="100vw"', pic(n)).replace('<img', f'<img data-s="{",".join(str(i) for i, x in enumerate(SC) if x == n)}"{" class=on" if n == SC[0] else ""}', 1) for n in dict.fromkeys(SC))
 form = f'''<form class="rg" id="form" method="post" novalidate>
@@ -38,34 +46,29 @@ form = f'''<form class="rg" id="form" method="post" novalidate>
 <fieldset class="f w" id="dob" aria-describedby="dob-e"><legend>Date of birth</legend><div class="dob"><select name="dd" aria-label="Day">{opts('Day', [(i, i) for i in range(1, 32)])}</select><select name="mm" aria-label="Month">{opts('Month', [(i + 1, m) for i, m in enumerate(MON)])}</select><select name="yy" aria-label="Year">{opts('Year', [(y, y) for y in range(2026, 2013, -1)])}</select></div><p class="err" id="dob-e"></p></fieldset>
 {pick('gender', 'Gender', ['Girl', 'Boy'])}{fld('school', 'Current school', 'autocomplete="off" maxlength="100"', w=True, opt=True)}</div></section>
 <section class="step" data-step aria-labelledby="h1"><h2 id="h1" tabindex="-1">Choose a class</h2><p class="hint">Step 2 of 5. Pick the class you would like to register for.</p><p class="year"><span>Academic year</span><b>2027–28</b></p>
-<fieldset id="class" aria-describedby="class-e"><legend class="vh">Class</legend><div class="cls"><div><p class="lab">Early Years</p>{cls([('Early Years 1', 'Playgroup', 'hand'), ('Early Years 2', 'Nursery', 'blocks'), ('Early Years 3', 'Kindergarten', 'star')])}</div><div><p class="lab">Primary</p>{cls([('Primary 1', 'Grade 1', 'pen'), ('Primary 2', 'Grade 2', 'compass')])}</div></div><p class="err" id="class-e"></p></fieldset></section>
+<fieldset id="class" aria-describedby="class-e"><legend class="vh">Class</legend><div class="cls"><div><p class="lab">Early Years</p>{cls([('Early Years 1', 'Playgroup', 'rings'), ('Early Years 2', 'Nursery', 'cubes'), ('Early Years 3', 'Kindergarten', 'pencils')])}</div><div><p class="lab">Primary</p>{cls([('Primary 1', 'Grade 1', 'bridge'), ('Primary 2', 'Grade 2', 'globe')])}</div></div><p class="err" id="class-e"></p></fieldset></section>
 <section class="step" data-step aria-labelledby="h2"><h2 id="h2" tabindex="-1">Parents or guardian</h2><p class="hint">Step 3 of 5. Fill in at least one name.</p><div class="rg-f">{fld('father', 'Father’s name', 'maxlength="80" autocomplete="off"', w=True)}{fld('mother', 'Mother’s name', 'maxlength="80" autocomplete="off"', w=True)}{fld('guardian', 'Guardian’s name', 'maxlength="80" autocomplete="off"', w=True, opt=True)}{pick('contact', 'Who should we contact?', ['Father', 'Mother', 'Guardian'])}</div></section>
 <section class="step" data-step aria-labelledby="h3"><h2 id="h3" tabindex="-1">How can we reach you?</h2><p class="hint">Step 4 of 5. Our admissions team will use these to contact you.</p><div class="rg-f">{fld('phone', 'Phone or WhatsApp', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="20" required')}{fld('phone2', 'Second number', 'type="tel" inputmode="tel" autocomplete="off" placeholder="03XX XXXXXXX" maxlength="20"', opt=True)}{fld('email', 'Email address', 'type="email" inputmode="email" autocomplete="email" placeholder="name@email.com" maxlength="120" required', w=True)}{fld('area', 'Area you live in', 'autocomplete="off" placeholder="For example, North Karachi" maxlength="100"', w=True, opt=True)}{fld('note', 'Anything you would like to ask', 'maxlength="600" rows="2"', w=True, opt=True, area=True)}</div></section>
-<section class="step" data-step aria-labelledby="h4"><h2 id="h4" tabindex="-1">Check and send</h2><p class="hint">Step 5 of 5. Please make sure everything is right.</p><dl class="sum" id="sum"></dl><p class="fee">{svg('chat')}<span><b>Fees:</b> our admissions team will contact you and take you through the fee structure.</span></p><label class="ok"><input type="checkbox" id="agree" aria-describedby="agree-e"><span>These details are correct, and The Clarus School may contact me about this admission.</span></label><p class="err" id="agree-e"></p></section>
+<section class="step" data-step aria-labelledby="h4"><h2 id="h4" tabindex="-1">Check and send</h2><p class="hint">Step 5 of 5. Please make sure everything is right.</p><dl class="sum" id="sum"></dl><p class="fee">{svg('phone')}<span><b>Fees:</b> our admissions team will contact you and take you through the fee structure.</span></p><label class="ok"><input type="checkbox" id="agree" aria-describedby="agree-e"><span>These details are correct, and The Clarus School may contact me about this admission.</span></label><p class="err" id="agree-e"></p></section>
 <section class="step end-s" id="end" aria-labelledby="h5"><img class="em" src="/assets/v2/brand/mark.svg" alt="" width="104" height="104"><h2 id="h5" tabindex="-1"></h2><p id="end-p"></p><p class="ref" id="end-ref" hidden></p><dl class="sum print" id="sum2"></dl><div class="go" id="end-go"></div></section>
-<div class="rg-n" id="nav"><button class="btn btn-glass btn-lg" type="button" id="back" hidden><span>Back</span></button><button class="btn btn-light btn-lg" type="button" id="nextb"><span>Continue</span>{AR}</button></div>
-<p class="err" id="send-e" role="alert"></p><p class="vh" id="live" aria-live="polite"></p></form>'''
-def tl(items, c): return f'<ul class="tis {c}">' + ''.join(f'<li class="ti rv"><div>{ic(i)}<b>{t}<small>{k}</small></b><p>{p}</p></div></li>' for i, t, k, p in items) + '</ul>'
-hero_img = pic('pg:adm-hero', eager=True).replace('sizes="(max-width:900px) 94vw, 50vw"', 'sizes="100vw"')
+<div class="rg-n" id="nav">{b2('Back', 'glass', 'back', extra=' type="button" id="back" hidden')}{b2('Continue', 'key btn-key-light', 'class', extra=' type="button" id="nextb"')}</div>
+<p class="err" id="send-e" role="alert"></p><p class="vh" id="live" aria-live="polite"></p><template id="icons">{"".join(f"<i data-n={k}>{svg(k)}</i>" for k in ("class", "family", "phone", "send", "print"))}</template></form>'''
+G = [('adm-g-circle', 'The reading circle'), ('adm-play', 'Playgroup room'), ('adm-hero', 'Curious from day one'), ('adm-g-books', 'The curved library wall'), ('adm-blocks', 'Learning by building'), ('adm-class', 'Primary classroom'), ('adm-puzzle', 'Solving it together'), ('adm-g-stage', 'The little theatre')]
+POS = {'adm-hero': '84% 40%', 'adm-blocks': '20% 40%', 'adm-puzzle': '24% 50%'}
+ROT = [-6, 4, -2.5, 5, -4, 3, -5, 4]; LIFT = [14, -8, 10, -12, 6, -6, 12, -4]
+cards = ''.join(f'<button type="button" class="fcard" data-full="{src("pg:" + n)}" aria-label="Open picture: {c}" style="--x:{9 + k * 82 / (len(G) - 1):.2f}%;--r:{ROT[k]}deg;--y:{LIFT[k]}px;--z:{10 + k}"><span class="fcard-in"><img src="{src("pg:" + n, True)}" alt="{c}" width="600" height="800" loading="lazy" decoding="async" style="object-position:{POS.get(n, "50% 50%")}"><span class="fcard-t">{c}</span></span></button>' for k, (n, c) in enumerate(G))
+hero_img = pic('pg:adm-hero', eager=True).replace('sizes="(max-width:900px) 94vw, 50vw"', 'sizes="(max-width:760px) 60vw, 100vw"')
+CH = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 body = f'''<section class="phero ad-hero" id="top"><div class="ph-bg" aria-hidden="true">{hero_img}</div>
+<header class="ad-top wrap"><img src="/assets/v2/brand/logo-dark.svg" width="1720" height="920" alt="The Clarus School. Ignite. Illuminate. Inspire."></header>
 <div class="wrap ph-in"><div class="ph-copy"><p class="scr ph-scr">north karachi</p><h1 class="ph-h"><span>Admissions</span> <span>open</span> <span class="hollow">2027–28</span></h1>
-<p class="ph-p">Register your child at The Clarus School, North Karachi. Admissions are open from 1 January 2027 for Playgroup, Nursery, Kindergarten, Grade 1 and Grade 2.</p>
-<div class="ph-btns">{btn('Register your child', '#register', 'key', 'book')}</div>
-<dl class="ph-facts"><div><dt>Campus</dt><dd>Sector 11-B, North Karachi</dd></div><div><dt>School opens</dt><dd>April 2027</dd></div></dl></div></div>
-<nav class="ph-sub" aria-label="On this page"><ul class="wrap"><li><a href="#register">Registration form</a></li><li><a href="#classes">Classes</a></li><li><a href="#campus">The campus</a></li><li><a href="#next">What happens next</a></li><li><a href="#questions">Questions</a></li></ul></nav></section>
+<p class="ph-p">Register for Playgroup, Nursery, Kindergarten, Grade 1 or Grade 2 at The Clarus School, Sector 11-B. Admissions are open from 1 January 2027, and school opens in April.</p>
+<div class="ph-btns">{b2('Register your child', 'key btn-key-light', 'form', 'a', ' href="#register"')}{b2('See the school', 'glass', 'eye', 'a', ' href="#gallery"')}</div></div></div></section>
 <section class="rg-s" id="register" aria-label="Registration form"><div class="rg-bg" aria-hidden="true">{scenes}</div><div class="rg-w">{form}</div></section>
-''' + sec(head('early years and primary', 'Five classes,', 'open now.') + tl([
- ('hand', 'Early Years 1', 'Playgroup', 'Sensory exploration, first language skills and guided play, with nurturing care.'),
- ('blocks', 'Early Years 2', 'Nursery', 'Independence, social skills and early literacy and numeracy through purposeful play.'),
- ('star', 'Early Years 3', 'Kindergarten', 'School readiness, critical thinking, working together and confident self-expression.'),
- ('pen', 'Primary 1', 'Grade 1', 'English, mathematics, science, Urdu and Islamiyat, taught through questions, projects and practice.'),
- ('compass', 'Primary 2', 'Grade 2', 'The same strong subjects, with global awareness, digital literacy and creative and physical development.')], 'c5'), id_='classes') \
-+ sec(head('the campus', 'A floor for', 'every stage.') + f'<figure class="room rv">{re.sub(chr(115) + "izes=" + chr(34) + "[^" + chr(34) + "]*" + chr(34), "sizes=" + chr(34) + "(max-width:1360px) 94vw, 1280px" + chr(34), pic("pg:adm-room", "Design concept of the early years reading room at The Clarus School, with curved bookshelves, navy and ivory floor seating and a small wooden stage"))}<figcaption>Design concept for the ground floor. The campus is being built now.</figcaption></figure>' + tl([
- ('blocks', 'Ground floor', 'Early Years 1, 2 and 3', 'Classrooms for Playgroup, Nursery and Kindergarten.'),
- ('book', 'First floor', 'Primary 1 and 2', 'Classrooms for Grade 1 and Grade 2.'),
- ('play', 'Top floor', 'Everyone together', 'Assembly, gatherings and playtime.')], 'c3'), 'alt', 'campus') \
-+ steps('after you register', 'What happens', 'next.', 'Our admissions team guides you from here.', [('We contact you', 'First', 'Our admissions team will call or message the number you gave us.'), ('Fees and documents', 'Then', 'You will hear about the fee structure, the documents to bring and anything you asked in the form.'), ('Your child begins', 'April 2027', 'The Clarus School opens its doors for the 2027–28 academic year.')], 'pg:adm-parents', 'A mother and her young son reading a picture book together', id_='next') \
-+ sec(head('answers for families', 'Common', 'questions.') + faq(FAQ), 'alt', 'questions')
+<section class="gal" id="gallery" aria-labelledby="gal-h"><div class="wrap gal-h"><div><p class="scr">take a look</p><h2 class="h2" id="gal-h">Inside <span class="hollow">Clarus.</span></h2></div><p class="sec-p">A first look at the spaces we are building. These are design concepts, and the campus is under construction now.</p></div><div class="fan">{cards}</div></section>
+<div class="lbx" hidden role="dialog" aria-modal="true" aria-label="Picture"><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><figcaption><b></b><span></span></figcaption></figure><button type="button" class="lb-b lb-p" aria-label="Previous picture">{CH("m14.500 6-6 6 6 6")}</button><button type="button" class="lb-b lb-n" aria-label="Next picture">{CH("m9.500 6 6 6-6 6")}</button><button type="button" class="lb-b lb-x" aria-label="Close">{CH("M6.500 6.500l11 11M17.500 6.500l-11 11")}</button></div>'''
+NX = (ROOT / 'src/nexlyr.html').read_text().strip()
+FT = f'''<footer class="ad-ft"><div class="wrap"><div><img src="/assets/v2/brand/logo-dark.svg" width="1720" height="920" alt="The Clarus School" loading="lazy"><p>Sector 11-B, North Karachi, Karachi</p></div><a class="nx" href="https://nexlyr.solutions" target="_blank" rel="noopener">{NX}<span><small>Designed and built by</small><b>NEXLYR</b></span><span class="nx-c">Connect</span></a></div></footer>'''
 SUPPORT_CSS = ''.join(f'<link rel="stylesheet" href="/css/{c}.css?v={V}">' for c in ['v2', 'v2b', 'v2c', 'v2d', 'v2e', 'v2f', 'v2-pages', 'v2-admissions'])
 page = f'''<!doctype html>
 <html lang="en">
@@ -78,7 +81,7 @@ page = f'''<!doctype html>
 <!-- The brand reveal is 1 January 2027: until then this line keeps the page out of Google, then it stops by itself. -->
 <script>if(Date.now()<Date.parse('2027-01-01T00:00:00+05:00')){{var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.append(m)}}</script>
 <meta name="theme-color" content="#192559">
-<script>(function(){{var t;try{{t=localStorage.getItem('clarus-theme')}}catch(e){{}}if(t!=='dark')t='light';var d=document.documentElement;d.dataset.theme=t;d.classList.add('js')}})()</script>
+<script>document.documentElement.dataset.theme='light'</script>
 <link rel="canonical" href="{PG}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Clarus School"><meta property="og:locale" content="en_PK"><meta property="og:url" content="{PG}">
 <meta property="og:title" content="Admissions open 2027–28 · The Clarus School"><meta property="og:description" content="{D}">
@@ -93,15 +96,12 @@ page = f'''<!doctype html>
 </head>
 <body class="v2 v2p" data-page="register">
 <a class="skip" href="#register">Skip to the registration form</a>
-<div class="sbar" aria-hidden="true"><i class="sbar-t"><b></b></i></div>
 {defs}
-{nav('admissions').replace(' aria-current="page"', '').replace(' aria-current=page', '')}
 <main id="main">
 {body}
 </main>
-{foot()}
-<script src="/vendor/gsap/gsap.min.js"></script><script src="/vendor/gsap/ScrollTrigger.min.js"></script><script src="/vendor/lenis/lenis.min.js"></script>
-<script src="/js/school.js"></script><script src="/js/sfx3.js"></script><script src="/js/prefs.js"></script><script src="/js/v2-nav.js?v={V}"></script><script src="/js/v2-pages.js?v={V}"></script><script src="/js/admissions.js?v={V}"></script>
+{FT}
+<script src="/js/school.js" defer></script><script src="/js/admissions.js?v={V}" defer></script>
 </body>
 </html>
 '''
