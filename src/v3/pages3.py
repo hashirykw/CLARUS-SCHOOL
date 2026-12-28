@@ -9,7 +9,7 @@ def letter(i,l,x,c,r):
 hero=f'''<section class="hero" data-hero><div class="hero-s bg-navy"><svg class="band" aria-hidden="true" preserveAspectRatio="none"><path/><path class="gr"/></svg>
 <div class="hero-in"><h1 class="vh">The Clarus School, a junior school in North Karachi</h1><img class="hero-m" src="/assets/v2/brand/mark-dark.svg?v=9" width="754" height="582" alt="" fetchpriority="high">
 <svg class="hero-t" viewBox="0 0 1200 490" aria-hidden="true"><g class="hero-c"><text class="the" x="600" y="62">THE</text>{"".join(letter(i,*t) for i,t in enumerate(LET))}<text class="sch" x="600" y="448">SCHOOL</text></g></svg>
-<p class="hero-p">Playgroup to Grade 2<br>in the heart of North Karachi</p><span class="hero-y"></span></div>
+<p class="hero-p">Playgroup to Grade 2<br>Sector 11-B, North Karachi</p><span class="hero-y"></span></div>
 <svg class="trail" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path id="trail" d="M-40 420C90 300 120 470 220 400S260 210 170 190 150 90 300 110 380 60 420 40"/></svg>{jug("hero-j")}
 {kid("reach","hero-r")}{kid("wave","hero-l")}<a class="cue" href="#hello"><span>Scroll down</span><i></i></a></div></section>'''
 hello=sec('hello',f'''<div class="w two"><div class="two-p">{scr("sc-a")}{ph("blocks","Two pupils in Clarus uniform building with wooden blocks",1,-4,m="y:50,-50")}<span class="stk stk-a" data-m="r:-14,4"><svg viewBox="0 0 200 200"><path d="{splat(16)}"/></svg><b>School opens<em>April 2027</em></b></span>{scr("sc-b")}</div>
