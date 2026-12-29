@@ -136,6 +136,30 @@ function finish(title, text, ref) {
 }
 function again() { ['child', 'dd', 'mm', 'yy', 'gender', 'school', 'class', 'note'].forEach(f => { const el = E(f); el instanceof RadioNodeList ? $$(`[name=${f}]`).forEach(x => x.checked = false) : el.value = ''; }); $('#agree').checked = false; touched.clear(); far = cur = 0; $('#nav').style.display = $('.path').style.display = ''; paint(); swap($('#end'), steps[0], -1); }
 const wanted = new URLSearchParams(location.search).get('class'); if (wanted) { const r = $$('[name=class]', form).find(x => x.value === wanted); if (r) { r.checked = true; save(); } }
-$$('.dob select', form).forEach(s => { const w = document.createElement('span'); w.className = 'sw'; s.before(w); w.append(s); });
+/* date pickers: a paper card of crayon tiles instead of the browser's own list. The real select stays underneath, so keys, screen readers and the form all work as before */
+{
+  let shut = null; const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  $$('.dob select', form).forEach(s => {
+    const w = document.createElement('span'), hit = document.createElement('span'), card = document.createElement('span'), cols = { dd: 7, mm: 3, yy: 4 }[s.name] || 1;
+    w.className = 'sw'; s.before(w); w.append(s, hit); hit.className = 'sw-hit'; card.className = 'pk pk-' + s.name; card.hidden = true; card.setAttribute('aria-hidden', 'true'); card.style.setProperty('--n', cols); w.parentNode.append(card);
+    const tiles = [...s.options].slice(1).map((o, k) => { const b = document.createElement('span'); b.className = 'pk-t'; b.textContent = s.name === 'mm' ? o.text.slice(0, 3) : o.text; b.dataset.i = k + 1; card.append(b); return b; });
+    const mark = () => tiles.forEach((b, k) => b.classList.toggle('on', k + 1 === s.selectedIndex));
+    const set = k => { if (k === s.selectedIndex) return; s.selectedIndex = k; mark(); s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); };
+    const close = () => { card.hidden = true; w.classList.remove('open'); if (shut === close) shut = null; };
+    const open = () => { shut?.(); shut = close; mark(); card.hidden = false; w.classList.add('open'); const r = card.getBoundingClientRect(); if (r.bottom > innerHeight - 12) scrollBy({ top: r.bottom - innerHeight + 24, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+    hit.addEventListener('mousedown', e => e.preventDefault()); card.addEventListener('mousedown', e => e.preventDefault());
+    hit.addEventListener('click', () => { if (fine) s.focus({ preventScroll: true }); card.hidden ? open() : close(); });
+    card.addEventListener('click', e => { const b = e.target.closest('.pk-t'); if (b) { set(+b.dataset.i); close(); } });
+    s.addEventListener('blur', close);
+    s.addEventListener('keydown', e => {
+      const step = { ArrowDown: cols, ArrowUp: -cols, ArrowRight: 1, ArrowLeft: -1 }[e.key], up = !card.hidden;
+      if ([' ', 'Enter', 'F4'].includes(e.key)) { e.preventDefault(); up ? close() : open(); }
+      else if (e.key === 'Escape' && up) { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (step) { e.preventDefault(); if (!up) return open(); const k = s.selectedIndex; set(k < 1 ? 1 : k + step < 1 || k + step > tiles.length ? k : k + step); }
+      else if (up) setTimeout(mark);
+    });
+  });
+  document.addEventListener('pointerdown', e => { if (shut && !e.target.closest('.sw,.pk')) shut(); });
+}
 paint();
 })();
