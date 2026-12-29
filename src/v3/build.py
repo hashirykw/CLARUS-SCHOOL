@@ -2,7 +2,7 @@
 import re, os, sys, html, json, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='16'; SITE='https://www.theclarusschool.org.pk'
+V='17'; KEEP=lambda s:''.join(b if b[:1]=='<' else b.replace('Pre-Nursery','<nobr>Pre-Nursery</nobr>') for b in re.split(r'(<(?:script|style|title|svg)\b.*?</(?:script|style|title|svg)>|<[^>]+>)',s,flags=re.S)); SITE='https://www.theclarusschool.org.pk'
 KID=json.load(open(os.path.join(os.path.dirname(__file__),'kids.json')))  # sizes written by art-tools/pack2.py
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911),**{k:(960,768) for k in ('hands-on','parents-talk','staff-room','painting','dear-time','planting','music','robotics')}}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -52,12 +52,12 @@ FILTERS='''<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
 <filter id="pencil" x="-3%" y="-20%" width="106%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.400" xChannelSelector="R" yChannelSelector="G" result="r"/><feTurbulence type="fractalNoise" baseFrequency="1.100" numOctaves="1" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 0 0 0 -3.300" result="h"/><feComposite in="r" in2="h" operator="out"/></filter>
 <pattern id="gp" width="512" height="512" patternUnits="userSpaceOnUse"><image href="/assets/v3/tex/grain-dark.webp" width="512" height="512"/></pattern>'''+''.join(f'<path id="tl{i}" d="{t}"/>' for i,t in enumerate(TORN))+''.join(f'<path id="wb{i}" d="{wob(i+1)}"/>' for i in range(5))+'</defs></svg>'
 # what people see when a page is shared: title, line, picture description
-OG={'/':('The Clarus School','A new junior school in North Karachi, Playgroup to Grade 2. Admissions open 1 January 2027.','The Clarus School in crayon letters between a waving boy and a reaching girl. Admissions open 1 January 2027.'),
+OG={'/':('The Clarus School','A new junior school in North Karachi, Pre-Nursery to Grade 2. Admissions open 1 January 2027.','The Clarus School in crayon letters between a waving boy and a reaching girl. Admissions open 1 January 2027.'),
 '/our-school':('Our School | The Clarus School','Six values, four small steps and a firefly called the jugnu.','Our school: a boy with a magnifying glass and a girl stacking blocks. Every child has a spark.'),
-'/classes':('Our Classes | The Clarus School','Five classes for 2027–28, from Playgroup to Grade 2.','Our classes: five crayons between two children. Playgroup to Grade 2.'),
+'/classes':('Our Classes | The Clarus School','Five classes for 2027–28, from Pre-Nursery to Grade 2.','Our classes: five crayons between two children. Pre-Nursery to Grade 2.'),
 '/life':('Life at Clarus | The Clarus School','Lessons, robotics, music, art, sport and four houses.','Life at Clarus: a girl painting the sun and a boy running. Lessons, play and big days.'),
 '/gallery':('Our Scrapbook | The Clarus School','Children drawing, building and exploring, and a first look at the rooms.','Our scrapbook: taped photographs of children drawing, building and exploring.'),
-'/admissions':('Admissions 2027–28 | The Clarus School','Admissions open 1 January 2027, Playgroup to Grade 2. The form takes about three minutes.','A drawing pad that says Come and join us. Admissions open 1 January 2027.'),
+'/admissions':('Admissions 2027–28 | The Clarus School','Admissions open 1 January 2027, Pre-Nursery to Grade 2. The form takes about three minutes.','A drawing pad that says Come and join us. Admissions open 1 January 2027.'),
 '/find-us':('Find Us | The Clarus School','Sector 11-B, North Karachi. See the map and read answers for parents.','Find us: a boy walking along a hill path to the school. Sector 11-B, North Karachi.')}
 OGI={}
 def head(title,desc,path,img=''):
@@ -92,7 +92,7 @@ def chrome(path,dark=True):
     return f'''<a class="skip" href="#main">Skip to the page</a>{FILTERS}
 <a class="logo{"" if path=="/" else " logo-p"}{" logo-i" if path=="/admissions" else ""}" href="/v3/" aria-label="The Clarus School, home">{'<img src="/assets/v2/brand/mark-dark.svg?v=9" width="716" height="716" alt="">' if path=="/admissions" else f'<img src="/assets/v2/brand/logo-dark.svg?v=9" width="1720" height="920" alt="">'}</a>
 <button class="mb" type="button" aria-expanded="false" aria-controls="menu"><svg class="mb-p" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="{patch(6)}"/></svg><i aria-hidden="true">{wobl(3)}</i><b><span>Menu</span><span>Close</span></b><i aria-hidden="true">{wobl(4)}</i></button>
-<nav class="menu" id="menu" aria-label="Main" inert><div class="menu-p"><ul class="mg">{items}</ul><a class="menu-c" href="/v3/admissions">{ph("blocks","",2,-2,ar="16/10")}<b class="cut-t">Admissions open<br>1 January 2027</b><span>Playgroup to Grade 2</span></a></div></nav>
+<nav class="menu" id="menu" aria-label="Main" inert><div class="menu-p"><ul class="mg">{items}</ul><a class="menu-c" href="/v3/admissions">{ph("blocks","",2,-2,ar="16/10")}<b class="cut-t">Admissions open<br>1 January 2027</b><span>Pre-Nursery to Grade 2</span></a></div></nav>
 <a class="join" href="/v3/admissions"{" hidden" if path=="/admissions" else ""}><svg viewBox="0 0 200 200" aria-hidden="true"><path class="a" d="{splat(2)}"/><path class="b" d="{splat(9)}"/></svg><b>Join<br>Clarus</b></a>
 '''
 NXG=re.search(r'<a class="nx".*?<g [^>]*>(.*?)</g>',open('admission-form.html').read(),re.S)[1]
@@ -115,7 +115,7 @@ def page(name,title,desc,body,dark=True,js='',cls='',alt=None):
     if path not in OG:
         g=GOF[name][1]; g='life' if name!='gallery' and g=='life' else g; OG[path]=(title.replace(TT,'')+' | The Clarus School',desc,OG['/'+g][2]); OGI[path]=g
     s=head(title,desc,path)+f'<body class="{cls}">\n'+chrome(path,dark)+f'<main id="main">\n{body}\n</main>\n'+foot(js)
-    open(f'v3/{name}.html','w').write(s); PAGES.append(name)
+    s=KEEP(s); open(f'v3/{name}.html','w').write(s); PAGES.append(name)
 # ---------- shared content ----------
 VAL=[('Curiosity','The spark to discover','We encourage children to question, explore, investigate and develop a lifelong love for learning.','look','mist'),
 ('Clarity','The power to understand','We promote clear thinking, meaningful understanding, informed choices and purposeful learning.','read','sage'),
@@ -126,12 +126,12 @@ VAL=[('Curiosity','The spark to discover','We encourage children to question, ex
 WAY=[('Spark','Ignite curiosity','We spark a child’s interest and encourage every question.','star'),('Discover','Explore knowledge','Children explore, investigate and build real understanding.','rocket'),('Illuminate','Create clarity','Clear thinking, meaningful learning and informed choices.','sun'),('Shine','Unlock possibilities','The confidence to spot opportunities and discover their potential.','crown')]
 MOD=[('Robotics','robot','amber'),('Life skills','hands','mist'),('Music','drum','sage'),('Sports','ball','sand'),('Art &amp; craft','palette','ivory'),('DEAR Time','book','mist')]
 HOUSE=[('Luma','Light','Creativity and inspiration','#7FAF86'),('Nova','New star','Courage and new beginnings','#D9685E'),('Sophia','Wisdom','Knowledge and clarity','#6F9FD8'),('Solar','Sun','Energy and leadership','#F2BE4A')]
-CLS=[('Playgroup','Early Years 1','amber','fly','First days, first friends. Songs, stories, sand, paint and plenty of play, with time to settle in gently.',['Play and songs','Settling in','Sharing and turns']),
+CLS=[('Pre-Nursery','Early Years 1','amber','fly','First days, first friends. Songs, stories, sand, paint and plenty of play, with time to settle in gently.',['Play and songs','Settling in','Sharing and turns']),
 ('Nursery','Early Years 2','mist','build','Settling in, first friendships, listening and speaking, sorting and counting, and the first letter sounds.',['Jolly Phonics','Sorting and counting','Story time']),
 ('Kindergarten','Early Years 3','sage','read','Blending sounds into words, early writing, numbers and patterns, and the confidence to speak to a group.',['First words','Early writing','Numbers and patterns']),
 ('Grade 1','Primary 1','sand','paint','Fluent reading, sentence writing, number bonds and first investigations.',['Reading','English, Urdu and Maths','First investigations']),
 ('Grade 2','Primary 2','ivory','look','Paragraphs, problem-solving, clear thinking and sharing ideas aloud.',['Writing','Problem-solving','Speaking up'])]
-GAL=[('drawing-together','Drawing together',0),('reading-circle','The reading circle',1),('family-drawing','Her whole world',0),('blocks','Learning by building',0),('library-wall','The curved library wall',1),('show-and-tell','Show and tell',0),('little-theatre','The little theatre',1),('puzzle','Solving it together',0),('play-room','Playgroup room',1),('magnifier','Curious from day one',0),('classroom','Primary classroom',1),('story','Story time at home',0),('story-corner','The story corner',1),('at-the-table','Busy with crayons',0)]
+GAL=[('drawing-together','Drawing together',0),('reading-circle','The reading circle',1),('family-drawing','Her whole world',0),('blocks','Learning by building',0),('library-wall','The curved library wall',1),('show-and-tell','Show and tell',0),('little-theatre','The little theatre',1),('puzzle','Solving it together',0),('play-room','Pre-Nursery room',1),('magnifier','Curious from day one',0),('classroom','Primary classroom',1),('story','Story time at home',0),('story-corner','The story corner',1),('at-the-table','Busy with crayons',0)]
 NOTE='Room pictures are design concepts. The campus is being built now.'
 def badges(): 
     ic=''.join(f'<li style="--c:var(--{c});--i:{i}">{icon(ic)}<b>{n}</b></li>' for i,(n,ic,c) in enumerate(MOD)); return f'<ul class="badges">{ic}</ul>'
