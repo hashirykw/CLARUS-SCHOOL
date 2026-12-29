@@ -2,7 +2,7 @@
 import re, os, sys, html, json, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='15'; SITE='https://www.theclarusschool.org.pk'
+V='16'; SITE='https://www.theclarusschool.org.pk'
 KID=json.load(open(os.path.join(os.path.dirname(__file__),'kids.json')))  # sizes written by art-tools/pack2.py
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911),**{k:(960,768) for k in ('hands-on','parents-talk','staff-room','painting','dear-time','planting','music','robotics')}}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -29,6 +29,7 @@ def sprite(n):
 def ph(n,alt,t=1,r=-3,cls='',m='',ar='',eager=False):
     w,h=PH[n]; load='fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<figure class="ph {cls}" style="--t:var(--torn{t});--r:{r}deg;--ar:{ar or f"{w}/{h}"}"'+(f' data-m="{m}"' if m else '')+f'><span class="ph-3"><svg class="ph-l" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><use href="#tl{(t+1)%6}"/></svg><span class="ph-e"></span><span class="ph-c"><img src="/assets/v3/photo/{n}.webp?v={V}" srcset="/assets/v3/photo/{n}-m.webp?v={V} 640w, /assets/v3/photo/{n}.webp?v={V} {w}w" sizes="(max-width:900px) 60vw, 48vw" width="{w}" height="{h}" alt="{alt}" {load} decoding="async"></span></span></figure>'
+SKY='''<div class="sky" aria-hidden="true"><i style="left:4%;top:16%;--w:12px;--d:3.2s;--l:-3.6s"></i><i style="left:88%;top:10%;--w:11px;--d:2.8s;--l:-0.3s"></i><i style="left:33%;top:13%;--w:11px;--d:3.9s;--l:-1.4s"></i><i style="left:71%;top:30%;--w:9px;--d:3.0s;--l:-2.7s"></i><i style="left:12%;top:58%;--w:16px;--d:4.6s;--l:-4.1s"></i><i style="left:94%;top:52%;--w:16px;--d:3.0s;--l:-4.6s"></i><i style="left:47%;top:7%;--w:16px;--d:4.6s;--l:-1.0s"></i><i style="left:60%;top:64%;--w:16px;--d:3.2s;--l:-4.3s"></i><i style="left:22%;top:34%;--w:16px;--d:2.6s;--l:-3.0s"></i><i style="left:80%;top:72%;--w:11px;--d:3.8s;--l:-0.9s"></i><i style="left:6%;top:84%;--w:11px;--d:3.2s;--l:-4.7s"></i><i style="left:38%;top:48%;--w:16px;--d:2.4s;--l:-1.5s"></i><i style="left:55%;top:24%;--w:16px;--d:4.8s;--l:-2.5s"></i><b></b></div>'''
 def edge_(s,color,flip=False): return f'<svg class="edge{" edge-b" if flip else ""}" style="color:var(--{color})" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="{edge(s)}"/></svg>'
 def wobl(s=1): return f'<span class="wob" aria-hidden="true"><svg viewBox="0 0 800 14" preserveAspectRatio="none"><use href="#wb{s%5}"/></svg></span>'
 def h(t,cls='',tag='h2',s=1,line=True): return f'<{tag} class="cut {cls}">{t}</{tag}>'+(wobl(s) if line else '')
@@ -69,7 +70,7 @@ def head(title,desc,path,img=''):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#192559">
+<meta name="theme-color" content="#30478F">
 <link rel="canonical" href="{u}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Clarus School"><meta property="og:locale" content="en_PK"><meta property="og:url" content="{u}"><meta property="og:title" content="{OG[path][0]}"><meta property="og:description" content="{OG[path][1]}">
 <meta property="og:image" content="{SITE}/assets/v3/og/{OGI.get(path) or path.strip("/") or "home"}.jpg?v={V}"><meta property="og:image:secure_url" content="{SITE}/assets/v3/og/{OGI.get(path) or path.strip("/") or "home"}.jpg?v={V}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{OG[path][2]}">
