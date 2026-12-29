@@ -426,3 +426,18 @@ h1.cut{font-size:var(--h1)}h3.cut{font-size:clamp(2rem,4.4vw,3.9rem)}
 @media (max-width:900px){.ad-k{margin-bottom:-.6rem}}
 @media (hover:hover){.more:hover{color:var(--navy)}.more .wob{transform-origin:0 50%;transition:transform .55s var(--set)}.more:hover .wob{transform:scaleY(2.1) scaleX(1.04)}}
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active,.nxb:hover .btn,.nx3 a,.nx3 a:hover{transform:none!important;translate:none!important}.btn>span,.btn>svg,.nx3 .ico{animation:none!important}.btn::after{transition:none!important}}
+
+/* ---- date pickers on the form: paper card, crayon tiles ---- */
+.dob{position:relative}.sw-hit{position:absolute;inset:-4px;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}.sw.open::after{clip-path:inset(0);transition:clip-path .5s var(--io)}
+.pk{position:absolute;z-index:20;top:calc(100% + .9rem);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.15rem;width:min(100%,23rem);padding:1rem;isolation:isolate;background:#FCF9F2 url(/assets/v3/pad/paper.webp);background-size:384px;box-shadow:0 18px 34px -12px rgb(17 27 69/.45),0 3px 8px -2px rgb(17 27 69/.22);transform-origin:50% 0;animation:pk .42s var(--set)}
+.pk[hidden]{display:none}.pk::before{content:'';position:absolute;inset:-5px -6px;z-index:-1;pointer-events:none;border:14px solid transparent;border-image:url(/assets/v3/pad/box2.webp) 28 stretch}
+.pk-dd{left:0}.pk-mm{left:50%;margin-left:calc(min(100%,18rem)/-2);width:min(100%,18rem)}.pk-yy{right:0;width:min(100%,21rem)}
+.pk-t{position:relative;isolation:isolate;display:grid;place-items:center;min-height:2.75rem;font-weight:700;color:var(--navy);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--set)}
+.pk-t::before{content:'';position:absolute;inset:.12rem;z-index:-1;background:var(--mist);-webkit-mask:url(/assets/v3/tex/btn-fill.webp) center/100% 100%;mask:url(/assets/v3/tex/btn-fill.webp) center/100% 100%;transform:scale(0);transition:transform .3s var(--out)}
+.pk-t.on::before{background:var(--amber);transform:none}.pk-t:active{transform:scale(.88)}
+@media (hover:hover){.pk-t:hover{transform:scale(1.12) rotate(-3deg)}.pk-t:hover::before{transform:none}}
+@keyframes pk{from{transform:translateY(-.6rem) scale(.94) rotate(-.8deg)}}
+@media (prefers-reduced-motion:reduce){.pk{animation:none}.pk-t,.pk-t::before{transition:none}}
+/* no blue highlight on things you tap, brand colours where text can be selected */
+.btn,.pick label,.cls label,.path{-webkit-user-select:none;user-select:none}::selection{background:var(--amber);color:var(--navy)}
+@media (max-width:370px){.dob{gap:.6rem!important}.dob select{padding:.6rem 1.15rem .6rem .5rem;font-size:.94em;background-position:right .3rem center;background-size:.85rem}}
