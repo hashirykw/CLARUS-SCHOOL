@@ -28,4 +28,4 @@ After changing a CSS or JS file, raise `V` in `src/build.py` and rebuild, so vis
 
 Until then, both forms open a ready-written email to the school.
 
-The earlier designs (variants 1, 2 and 4) were removed on 1 January 2027. They are in the git history, tag `before-v3-only`.
+The earlier designs (variants 1, 2 and 4) were removed on 1 January 2027. They are in the git branch `before-v3-only`.
