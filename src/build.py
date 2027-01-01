@@ -2,7 +2,7 @@
 import re, os, sys, html, json, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='21'; KEEP=lambda s:''.join(b if b[:1]=='<' else b.replace('Pre-Nursery','<nobr>Pre-Nursery</nobr>') for b in re.split(r'(<(?:script|style|title|svg)\b.*?</(?:script|style|title|svg)>|<[^>]+>)',s,flags=re.S)); SITE='https://www.theclarusschool.org.pk'
+V='22'; KEEP=lambda s:''.join(b if b[:1]=='<' else b.replace('Pre-Nursery','<nobr>Pre-Nursery</nobr>') for b in re.split(r'(<(?:script|style|title|svg)\b.*?</(?:script|style|title|svg)>|<[^>]+>)',s,flags=re.S)); SITE='https://www.theclarusschool.org.pk'
 KID=json.load(open(os.path.join(os.path.dirname(__file__),'kids.json')))  # sizes written by art-tools/pack2.py
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911),**{k:(960,768) for k in ('hands-on','parents-talk','staff-room','painting','dear-time','planting','music','robotics')}}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -36,7 +36,9 @@ def h(t,cls='',tag='h2',s=1,line=True): return f'<{tag} class="cut {cls}">{t}</{
 def btn(t,href,cls='',ic=''): return f'<a class="btn {cls}" href="{href}">{d(ic) if ic else ""}<span>{t}</span></a>'
 MAIL='theclarusschool@gmail.com'; PHONE='03330 CLARUS'; TEL='+923330252787'; PHONE_D='0333 0252787'  # C2 L5 A2 R7 U8 S7 on a phone keypad
 INSTA='https://www.instagram.com/theclarusschool/'
-INDEX_ALL=False; INDEXED={'/admissions'}  # set INDEX_ALL=True to let Google list every page
+INDEX_ALL=True; INDEXED={'/admissions'}  # INDEX_ALL=False hides every page except INDEXED from Google
+WA='https://wa.me/'+TEL[1:]
+def whats(cls='b-line'): return btn('WhatsApp us',WA,cls,'').replace('<a ','<a target="_blank" rel="noopener" ')
 def call(cls='b-line',t=None): return btn(t or 'Call '+PHONE,'tel:'+TEL,cls,'')
 def mail(cls='b-navy',t='Email us'): return btn(t,'mailto:'+MAIL,cls,'')
 def scr(cls=''): return d('zig','draw '+cls)
@@ -72,7 +74,7 @@ def head(title,desc,path,img=''):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="{"index, follow, max-image-preview:large" if INDEX_ALL or path in INDEXED else "noindex"}">
+<meta name="robots" content="{"index, follow, max-image-preview:large" if path!="/404" and (INDEX_ALL or path in INDEXED) else "noindex"}">
 <meta name="theme-color" content="#30478F">
 <link rel="canonical" href="{u}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Clarus School"><meta property="og:locale" content="en_PK"><meta property="og:url" content="{u}"><meta property="og:title" content="{OG[path][0]}"><meta property="og:description" content="{OG[path][1]}">
@@ -103,7 +105,7 @@ NXL=f'<svg class="nxl" viewBox="0 0 631 1011" aria-hidden="true" shape-rendering
 def foot(js=''):
     maps=''.join(f'<li><h3><a href="/{u}">{t}</a></h3><ul>'+''.join(f'<li><a href="/{v}">{n}</a></li>' for n,v in sub)+'</ul></li>' for t,u,_,sub in GROUPS)
     return f'''<footer class="ft bg-navy">{edge_(52,"c-navy")}{kid("read","ft-kid")}<div class="w ft-g"><div class="ft-1"><img class="ft-logo" src="/assets/brand/logo-dark.svg?v=9" width="1720" height="920" alt="The Clarus School. Ignite. Illuminate. Inspire." loading="lazy"><p class="ft-q"><a href="/find-us">{icon("pin")}Map</a><a href="/admissions">{icon("cal")}Form</a><a href="tel:{TEL}" aria-label="Call {PHONE_D}">{icon("phone")}Call</a></p></div>
-<div class="ft-2"><h2 class="cut-t">Come and find us</h2><ul class="ft-a"><li>{icon("pin")}<p><b>Sector 11-B, North Karachi</b><br><a href="/find-us">See the map</a></p></li><li>{icon("cal")}<p><b>Admissions 2027–28</b><br>Open now, Pre-Nursery to&nbsp;Grade&nbsp;2</p></li><li>{icon("phone")}<p><b>Call us</b><br><a href="tel:{TEL}">{PHONE}</a> ({PHONE_D})</p></li><li>{icon("mail")}<p><b>Write to us</b><br><a class="em-a" href="mailto:{MAIL}">{MAIL}</a></p></li></ul></div>
+<div class="ft-2"><h2 class="cut-t">Come and find us</h2><ul class="ft-a"><li>{icon("pin")}<p><b>Sector 11-B, North Karachi</b><br><a href="/find-us">See the map</a></p></li><li>{icon("cal")}<p><b>Admissions 2027–28</b><br>Open now, Pre-Nursery to&nbsp;Grade&nbsp;2</p></li><li>{icon("phone")}<p><b>Call us</b><br><a href="tel:{TEL}">{PHONE}</a> ({PHONE_D})<br><a href="{WA}" target="_blank" rel="noopener">Message us on WhatsApp</a></p></li><li>{icon("mail")}<p><b>Write to us</b><br><a class="em-a" href="mailto:{MAIL}">{MAIL}</a></p></li></ul></div>
 <div class="ft-3"><p class="cut-t">Your child’s place starts here</p><p class="btns"><a class="btn b-navy" href="/admissions"><span>Fill in the form</span></a>{btn("Ask a question","/find-us#ask","b-line")}</p></div></div>
 <nav class="w ft-m" aria-label="All pages"><h2 class="cut-t">Look around</h2><ul>{maps}</ul></nav><p class="ft-c w">© The Clarus School. Ignite. Illuminate. Inspire. <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a></p>
 <a class="nxb" href="https://nexlyr.solutions" target="_blank" rel="noopener" aria-label="Designed and built by Nexlyr Solutions, opens in a new tab">{edge_(61,"c-amber")}<span class="nxb-i w">{NXL}<span class="nxb-t">Designed and built by <b>Nexlyr Solutions</b></span><span class="btn b-navy b-in"><span>Connect</span>{d("next")}</span></span></a></footer>
