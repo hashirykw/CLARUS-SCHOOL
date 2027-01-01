@@ -3,7 +3,7 @@
  * the rules in supabase/schema.sql decide what it can do. Never put a secret or service_role key here.
  * While they are empty, forms open a ready-written email to the school instead. */
 window.CLARUS = {
-  save: { url: '', key: '' },
+  save: { url: 'https://rylliqtbbuabzitonjzt.supabase.co', key: 'sb_publishable_M2C5rALZJXjDGXCuOnNDQQ_XS3whhmV' },
   email: 'theclarusschool@gmail.com',
   phone: '03330 CLARUS',
   tel: '+923330252787',

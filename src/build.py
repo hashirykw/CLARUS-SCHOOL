@@ -2,7 +2,7 @@
 import re, os, sys, html, json, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from shapes import *; from art import *; from icons import icon; from hillart import HILL2, HILLY
-V='20'; KEEP=lambda s:''.join(b if b[:1]=='<' else b.replace('Pre-Nursery','<nobr>Pre-Nursery</nobr>') for b in re.split(r'(<(?:script|style|title|svg)\b.*?</(?:script|style|title|svg)>|<[^>]+>)',s,flags=re.S)); SITE='https://www.theclarusschool.org.pk'
+V='21'; KEEP=lambda s:''.join(b if b[:1]=='<' else b.replace('Pre-Nursery','<nobr>Pre-Nursery</nobr>') for b in re.split(r'(<(?:script|style|title|svg)\b.*?</(?:script|style|title|svg)>|<[^>]+>)',s,flags=re.S)); SITE='https://www.theclarusschool.org.pk'
 KID=json.load(open(os.path.join(os.path.dirname(__file__),'kids.json')))  # sizes written by art-tools/pack2.py
 PH={'drawing-together':(1122,1024),'family-drawing':(1122,1080),'show-and-tell':(1122,953),'at-the-table':(1122,1122),'reading-circle':(1500,833),'blocks':(1200,797),'puzzle':(1200,797),'magnifier':(1200,1165),'story':(1200,800),'classroom':(894,1192),'play-room':(782,1043),'library-wall':(840,1120),'little-theatre':(600,799),'story-corner':(900,911),**{k:(960,768) for k in ('hands-on','parents-talk','staff-room','painting','dear-time','planting','music','robotics')}}
 TORN=[torn(s) for s in (3,8,14,21,33,41)]
@@ -108,7 +108,7 @@ def foot(js=''):
 <nav class="w ft-m" aria-label="All pages"><h2 class="cut-t">Look around</h2><ul>{maps}</ul></nav><p class="ft-c w">© The Clarus School. Ignite. Illuminate. Inspire. <a href="{INSTA}" target="_blank" rel="noopener">Instagram</a></p>
 <a class="nxb" href="https://nexlyr.solutions" target="_blank" rel="noopener" aria-label="Designed and built by Nexlyr Solutions, opens in a new tab">{edge_(61,"c-amber")}<span class="nxb-i w">{NXL}<span class="nxb-t">Designed and built by <b>Nexlyr Solutions</b></span><span class="btn b-navy b-in"><span>Connect</span>{d("next")}</span></span></a></footer>
 <div class="wipe" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="none"><path pathLength="1" d="M-60 90C300 10 760-40 1080 60 700 90 260 130-80 240 320 190 760 150 1080 210 700 260 240 320-80 400 340 350 780 310 1080 370 720 430 260 480-80 560 360 520 800 480 1080 540"/></svg></div>
-<script src="/js/school.js?v=9" defer></script><script src="/js/site.js?v={V}" defer></script>{js}
+<script src="/js/school.js?v={V}" defer></script><script src="/js/site.js?v={V}" defer></script>{js}
 </body>
 </html>
 '''
